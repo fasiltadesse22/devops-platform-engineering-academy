@@ -2,9 +2,9 @@
   "version": "1.0",
   "cluster": "1.1",
   "title": "Linux Execution and Diagnostic Primitives",
-  "academyVersion": "0.2",
+  "academyVersion": "0.3",
   "petclinicBaseline": "e8b747ab522721076cacb5cf688eb8a54ba8c5c9",
-  "status": "blueprint-available-lessons-planned",
+  "status": "blueprint-available-first-lesson-authored",
   "chapters": [
     {
       "id": "C01",
@@ -120,7 +120,7 @@
       "evidence": "Command, exact kernel version, UID, executable path, ps and /proc/<pid>/exe/comm/status observations with caveats on permissions.",
       "boundary": "Explain what can and cannot be inferred about JVM startup without Java-specific profiling; separate Spring framework from OS.",
       "mastery": "Derive the complete user-space→syscall→kernel causal path and identify one measurement that would falsify a proposed startup explanation.",
-      "status": "planned",
+      "status": "available",
       "order": 1
     },
     {

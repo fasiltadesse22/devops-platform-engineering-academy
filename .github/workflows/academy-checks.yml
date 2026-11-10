@@ -23,5 +23,7 @@ jobs:
         run: npm run lint
       - name: Curriculum data checks
         run: npm test
+      - name: Reproduce bounded Linux exec lab
+        run: bash labs/1.1.1/run-local.sh
       - name: Desktop browser smoke test
         run: npm run test:e2e

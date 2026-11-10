@@ -1,6 +1,6 @@
 # UI checkpoint V0.4 — expandable tree, continuous reading and theme
 
-**Date:** 2026-11-10. The React academy has a left-sidebar Phase → Cluster → Chapter → Part → Lesson-section tree, full continuous Part 1.1.1 reading, continuous blueprint part specifications, persistent dark/light appearance and improved type hierarchy. No curriculum text has been removed and no additional lessons are claimed. PetClinic remains unchanged. CI verification is recorded in PR and workflow after completion.
+**Date:** 2026-11-10. The React academy has a left-sidebar Phase → Cluster → Chapter → Part → Lesson-section tree, full continuous Part 1.1.1 reading, continuous blueprint part specifications, persistent dark/light appearance and improved type hierarchy. No curriculum text has been removed and no additional lessons are claimed. PetClinic remains unchanged. [PR #4](https://github.com/fasiltadesse22/devops-platform-engineering-academy/pull/4) merged into `main` (squash commit `9481ca2801a7f8861a74f99eeedb75e5b969a9e0`). [GitHub Actions run 42823800255](https://github.com/fasiltadesse22/devops-platform-engineering-academy/actions/runs/42823800255) passed TypeScript/Vite production build, lint, curriculum tests, isolated Linux lab and desktop Chromium smoke checks for the sidebar hierarchy, continuous reading, and theme persistence. Dark and light screenshots are attached to that workflow run.
 
 ---
 

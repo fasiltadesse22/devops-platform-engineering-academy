@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
-import { Activity, ArrowLeft, ArrowRight, BookOpenText, CheckCircle2, ChevronRight, ClipboardList, Code2, ExternalLink, FileText, GitBranch, Layers3, Network, PlayCircle, Search, ShieldCheck, TerminalSquare, TriangleAlert } from 'lucide-react';
+import { Activity, ArrowLeft, ArrowRight, BookOpenText, CheckCircle2, ChevronRight, ClipboardList, Code2, ExternalLink, FileText, GitBranch, Layers3, Network, PlayCircle, ShieldCheck, TerminalSquare, TriangleAlert } from 'lucide-react';
 import manuscript from '../../docs/lessons/cluster-1-1/PART_1_1_1_LINUX_EXECUTION_V1.md?raw';
 import evidence from '../../evidence/cluster-1-1/part-1-1-1/EXECUTION_EVIDENCE_V1.md?raw';
 import launcherSource from '../../labs/1.1.1/launcher.c?raw';
@@ -100,7 +100,7 @@ export default function Lesson111(){
     </div>}
     {mode==='labs'&&<div className="l111-mode-content">
       <div className="l111-subhead"><div><span className="l111-kicker">EVIDENCE-FIRST LABORATORY</span><h2>Inspect the real Linux experiment</h2><p>Standalone C lab actually ran in an isolated Debian Linux container. PetClinic, strace and systemd experiments remain unverified.</p></div></div>
-      <div className="l111-evidence-cards"><div><CheckCircle2 size={21}/><strong>Verified</strong><p>GCC compilation, ELF inspection, same-PID exec, §/proc§ observation and three errno failures.</p></div><div><TriangleAlert size={21}/><strong>Deferred</strong><p>§strace§ unavailable. PetClinic gateway not built or launched; no network or readiness observations.</p></div><div><ShieldCheck size={21}/><strong>Guardrails</strong><p>Disposable directory, fake token only, no real credentials or broad host-limit changes.</p></div></div>
+      <div className="l111-evidence-cards"><div><CheckCircle2 size={21}/><strong>Verified</strong><p>GCC compilation, ELF inspection, same-PID exec, /proc observation and three errno failures.</p></div><div><TriangleAlert size={21}/><strong>Deferred</strong><p>strace unavailable. PetClinic gateway not built or launched; no network or readiness observations.</p></div><div><ShieldCheck size={21}/><strong>Guardrails</strong><p>Disposable directory, fake token only, no real credentials or broad host-limit changes.</p></div></div>
       <div className="l111-lab-protocol"><h3>Experiment contract</h3><div className="l111-protocol-track">{['Predict','Setup','Execute','Observe','Interpret','Disprove','Verify','Conclude'].map((s,i)=><span key={s}><b>{i+1}</b>{s}</span>)}</div><p>Each part of the lab should say what is planned, what was observed, and what remains unknown. An illustrative React model is never runtime verification.</p></div>
       <div className="l111-code-preview"><div className="l111-code-top"><span><Code2 size={17}/> Reproducible lab source</span><div>{sources.map((s,i)=><button key={s.name} className={sourceIndex===i?'active':''} onClick={()=>setSourceIndex(i)}>{s.name}</button>)}</div></div><pre><code>{sources[sourceIndex].text}</code></pre></div>
       <button className="l111-evidence-toggle" aria-expanded={showEvidence} onClick={()=>setShowEvidence(x=>!x)}><FileText size={17}/> {showEvidence?'Hide':'Read'} complete captured evidence <ChevronRight size={15}/></button>

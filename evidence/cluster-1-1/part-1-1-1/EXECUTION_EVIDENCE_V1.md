@@ -4,6 +4,7 @@
 **System:** Debian GNU/Linux 13, Linux kernel 6.18.57 x86_64, Bash 5.2.37, GCC 14.2.0-19, OpenJDK 21.0.12.1. Execution inside an ephemeral container using UID 0 *inside that sandbox*, not on a production host. PID 1 in container was supervisord. Hardware/privilege restrictions differ from a typical local Linux VM.  
 **Application source:** PetClinic at `e8b747ab522721076cacb5cf688eb8a54ba8c5c9` was inspected, not built or run; no PetClinic changes.  
 **Source:** `labs/1.1.1/launcher.c` and `labs/1.1.1/target.c`; `run-local.sh` is a portable, cleanup-aware re-run helper.  
+**Additional independent reproduction:** [GitHub Actions run 42820430944](https://github.com/fasiltadesse22/devops-platform-engineering-academy/actions/runs/42820430944) compiled and executed the committed standalone lab in an Ubuntu Linux runner; this verifies the checked-in lab script, not PetClinic readiness. See workflow step `Reproduce bounded Linux exec lab`. The specific PID and binary hashes above belong to the original Debian sandbox and are not claimed to match the runner.
 **Unverified:** `strace` unavailable, no kernel syscall trace, no systemd lab, no running PetClinic, no HTTP health check.
 
 ## Executable metadata and shell lookup — actual

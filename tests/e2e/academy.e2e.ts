@@ -196,8 +196,9 @@ test('Part 1.1.3 state, timing, scheduling, native-thread and diagnostic interac
  await page.getByRole('group',{name:'Timeline example'}).getByRole('button',{name:'Event waiting'}).click();
  await expect(page.locator('.l113-timeline')).toContainText('480.11 ms');
  await tabs.getByRole('button',{name:'Scheduling explorer'}).click();
- await page.locator('#runnable-tasks').fill('4');
- await page.locator('#cpu-count').fill('1');
+ await page.locator('#runnable-tasks').focus();
+ await page.locator('#runnable-tasks').press('Home');
+ for(let i=0;i<3;i++)await page.locator('#runnable-tasks').press('ArrowRight');
  await expect(page.locator('.l113-queue-cards')).toContainText('25.0%');
  await tabs.getByRole('button',{name:'Thread inspector'}).click();
  await page.getByRole('group',{name:'Select observed Linux thread'}).getByRole('button',{name:/TID 471/}).click();

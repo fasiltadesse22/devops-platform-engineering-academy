@@ -1,6 +1,6 @@
 # Production DevOps, Cloud & Platform Engineering Academy
 
-React + TypeScript interactive learning academy (V0.4) for comprehensive Linux, infrastructure networking, Docker, Kubernetes, AWS/EKS, Terraform, GitOps, SRE, security and platform engineering.
+React + TypeScript interactive learning academy (V0.5) for comprehensive Linux, infrastructure networking, Docker, Kubernetes, AWS/EKS, Terraform, GitOps, SRE, security and platform engineering.
 
 **Academy:** https://github.com/fasiltadesse22/devops-platform-engineering-academy  
 **Cumulative project:** https://github.com/fasiltadesse22/spring-petclinic-microservices  
@@ -40,6 +40,6 @@ If the first page looks blank, check browser devtools console and the Vite termi
 
 **Learning status:** V0.4 retains the complete Cluster 1.1 blueprint and the first fully authored lesson (Part 1.1.1). The isolated C lab was executed; the PetClinic application was not run and learner mastery is not certified. Existing PetClinic operational assets are not treated as mastered or successfully deployed. React academy and PetClinic remain separate repositories.
 
-**UX:** Desktop-first continuous lesson/blueprint reading, sidebar tree, semantic dark/light palette, Source Sans 3 body type and Plus Jakarta Sans headings.
+**UX:** V0.5 retains the expandable sidebar and uninterrupted manuscripts, adding an editorial reading style: numbered section openers, roomier paragraphs, semantic key-fact callouts, readable lists, formatted code/diagram panels with copy controls, improved tables, and consistent light/dark typography. The authored technical content and evidence remain intact.
 
 **Scope:** Academy focuses on desktop browser reading. No mobile test gate is required for the Phase 0 release. All dynamic lesson pages in future must cite actual experiment commits, rather than inventing results.

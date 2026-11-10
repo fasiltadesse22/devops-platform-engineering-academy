@@ -101,3 +101,9 @@ code,pre,pre code{font-family:'JetBrains Mono',ui-monospace,SFMono-Regular,Conso
 @media(max-width:1100px){.content{padding:33px 29px 60px}.topbar{padding:0 29px}}
 @media(max-width:850px){.sidebar{transform:translateX(-100%)}.sidebar.sidebar-open{transform:translateX(0)}.main{margin-left:0}.topbar{gap:13px}.top-links{margin-left:auto}.theme-switch{padding:8px}.theme-switch span{display:none}.content{padding:27px 18px 65px}.reader-content{padding-top:35px}}
 @media(max-width:650px){.top-links{display:flex}.top-links>a{display:none}}
+
+/* The reader's main surface should be clean, generously spaced, and legible. */
+.study-reference-prose{max-width:980px;font-size:16px;line-height:1.87;padding:clamp(23px,3vw,48px);background:var(--surface)}
+.study-reference-prose .study-code{max-width:100%}
+.study-reference-prose .study-table-scroll{width:100%}
+:root[data-theme="light"] .l111-continuous,:root[data-theme="light"] .bp-flow-reader,:root[data-theme="light"] .study-reference-prose{box-shadow:0 10px 34px rgba(30,52,72,.06)}

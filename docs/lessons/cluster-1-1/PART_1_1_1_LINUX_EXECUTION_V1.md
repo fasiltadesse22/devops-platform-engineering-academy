@@ -31,7 +31,11 @@ terminal -> shell parsing  ->  execve() syscall entry  ->  ELF interpreter / C r
 
 ## 2. A command is not a program; a program is not a service
 
-A **command** is an instruction interpreted by a caller. For a shell, the command string is subject to quoting, parameter expansion, command substitution, redirects, pipes, shell functions, builtins, aliases, and path lookup. A **program** is stored executable content: an ELF image, an interpreted script, or another format accepted by a loader/interpreter. A **process** is kernel-managed execution context with identity, memory mappings, credentials, task state and owned/open resources. A **service** is an operational role—such as PetClinic API Gateway—whose process instance can change after a restart. A **workload** groups execution with deployment/configuration/resource expectations.
+- A **command** is an instruction interpreted by a caller. For a shell, the command string is subject to quoting, parameter expansion, command substitution, redirects, pipes, shell functions, builtins, aliases, and path lookup.
+- A **program** is stored executable content: an ELF image, an interpreted script, or another format accepted by a loader/interpreter.
+- A **process** is kernel-managed execution context with identity, memory mappings, credentials, task state and owned/open resources.
+- A **service** is an operational role—such as PetClinic API Gateway—whose process instance can change after a restart.
+- A **workload** groups execution with deployment/configuration/resource expectations.
 
 The consequences matter. The presence of `java` in PATH says something about *shell lookup*. A process listed by `ps` says it existed *at sample time*. Neither proves the API Gateway can handle a request.
 
@@ -129,7 +133,9 @@ Shell explicit replacement:
  Bash PID=100 ──execve("/usr/bin/java", ...)──> JVM launcher PID=100
 ```
 
-A shell can optimize commands, so “fork followed by exec” is not universal. **What remains after exec?** In the ordinary case, PID, cwd, umask, many resource limits and open descriptors survive. Open descriptors explicitly marked `FD_CLOEXEC` close across exec. Execution of setuid/setgid or capability-bearing binaries, `no_new_privs`, mount flags and security policy can affect credentials; caught signal handlers and several process attributes are reset. Memory mappings, stack, user-space globals and instruction pointer are replaced.
+A shell can optimize commands, so “fork followed by exec” is not universal.
+
+**What remains after exec?** In the ordinary case, PID, cwd, umask, many resource limits and open descriptors survive. Open descriptors explicitly marked `FD_CLOEXEC` close across exec. Execution of setuid/setgid or capability-bearing binaries, `no_new_privs`, mount flags and security policy can affect credentials; caught signal handlers and several process attributes are reset. Memory mappings, stack, user-space globals and instruction pointer are replaced.
 
 **Operational consequence:** a wrapper script that ends with `exec java ...` can preserve the wrapper's PID while discarding its own shell program image. A wrapper that launches `java ... &` and remains alive creates a different monitoring and signal-forwarding arrangement. Avoid an absolute recommendation without knowing supervision requirements.
 
@@ -214,7 +220,13 @@ Every executable invocation crosses multiple access gates. A caller must travers
 
 ## 9. PetClinic API Gateway: a source-grounded execution trace
 
-The authoritative PetClinic fork is pinned to commit [`e8b747ab522721076cacb5cf688eb8a54ba8c5c9`](https://github.com/fasiltadesse22/spring-petclinic-microservices/tree/e8b747ab522721076cacb5cf688eb8a54ba8c5c9). The root [`pom.xml`](https://github.com/fasiltadesse22/spring-petclinic-microservices/blob/e8b747ab522721076cacb5cf688eb8a54ba8c5c9/pom.xml) declares Java 17 and multiple Spring Boot modules. The [gateway's `application.yml`](https://github.com/fasiltadesse22/spring-petclinic-microservices/blob/e8b747ab522721076cacb5cf688eb8a54ba8c5c9/spring-petclinic-api-gateway/src/main/resources/application.yml) declares external Config Server imports and Spring Cloud Gateway routes using Eureka load-balanced `lb://` URIs. The [README](https://github.com/fasiltadesse22/spring-petclinic-microservices/blob/e8b747ab522721076cacb5cf688eb8a54ba8c5c9/README.md) documents local Maven startup and Docker Compose paths.
+The authoritative PetClinic fork is pinned to commit [`e8b747ab522721076cacb5cf688eb8a54ba8c5c9`](https://github.com/fasiltadesse22/spring-petclinic-microservices/tree/e8b747ab522721076cacb5cf688eb8a54ba8c5c9). 
+
+The root [`pom.xml`](https://github.com/fasiltadesse22/spring-petclinic-microservices/blob/e8b747ab522721076cacb5cf688eb8a54ba8c5c9/pom.xml) declares Java 17 and multiple Spring Boot modules. 
+
+The [gateway's `application.yml`](https://github.com/fasiltadesse22/spring-petclinic-microservices/blob/e8b747ab522721076cacb5cf688eb8a54ba8c5c9/spring-petclinic-api-gateway/src/main/resources/application.yml) declares external Config Server imports and Spring Cloud Gateway routes using Eureka load-balanced `lb://` URIs. 
+
+The [README](https://github.com/fasiltadesse22/spring-petclinic-microservices/blob/e8b747ab522721076cacb5cf688eb8a54ba8c5c9/README.md) documents local Maven startup and Docker Compose paths.
 
 **Not executed:** There is no verified built gateway JAR or running PetClinic endpoint from this lesson. The following is a *representative post-build command*, not a successful runtime transcript:
 

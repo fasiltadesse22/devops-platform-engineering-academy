@@ -1,6 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import ReactMarkdown from 'react-markdown';
-import remarkGfm from 'remark-gfm';
+import StudyMarkdown from './components/StudyMarkdown';
 import { Activity, ArrowLeft, ArrowRight, BookOpenText, CheckCircle2, ChevronDown, ChevronRight, CircleHelp, ClipboardList, Compass, ExternalLink, FileText, Layers, Menu, Moon, Network, Search, Server, ShieldCheck, Sun, X } from 'lucide-react';
 import { allClusters, getCluster, getPhase, roadmap, type Cluster } from './roadmap';
 import Cluster11Blueprint from './components/Cluster11Blueprint';
@@ -39,7 +38,7 @@ function StatusPill({status}:{status:Status}){
   return <span className={'status status-'+status}><span className="status-dot" />{status.replace('-', ' ')}</span>;
 }
 function DocumentViewer({ content }: {content:string}) {
-  return <div className="markdown prose"><ReactMarkdown remarkPlugins={[remarkGfm]}>{content}</ReactMarkdown></div>;
+  return <StudyMarkdown content={content} className="study-reference-prose"/>;
 }
 function Topology() {
   return <div className="topology" aria-label="Simplified PetClinic service dependency diagram">

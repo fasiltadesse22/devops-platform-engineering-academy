@@ -77,3 +77,44 @@ test('unwritten parts have planned status, no manufactured lesson',async({page})
   await expect(page.locator('.bp-flow-part.selected .bp-flow-status')).toContainText('Planned');
   await expect(page.locator('.bp-flow-part')).toHaveCount(24);
 });
+
+
+test('editorial lesson: paragraphs, section hierarchy, code, tables, and notes in two themes', async ({page}) => {
+  await page.goto('/');
+  await page.locator('.tree-part-name').filter({hasText:'1.1.1'}).click();
+  await expect(page.locator('.l111-document-section')).toHaveCount(19);
+  await expect(page.locator('.l111-essay-heading')).toHaveCount(18);
+  await expect(page.locator('.l111-document-section').nth(2).locator('.study-prose li').first()).toBeVisible();
+  const paragraphStyles=await page.locator('.l111-document-section').nth(2).locator('.study-prose p').first().evaluate(el=>{
+    const s=getComputedStyle(el);
+    return {margin:parseFloat(s.marginBottom),lineHeight:parseFloat(s.lineHeight),size:parseFloat(s.fontSize)};
+  });
+  expect(paragraphStyles.margin).toBeGreaterThan(20);
+  expect(paragraphStyles.lineHeight).toBeGreaterThan(28);
+  expect(paragraphStyles.size).toBeGreaterThan(15);
+  expect(await page.locator('.l111-continuous .study-note').count()).toBeGreaterThan(3);
+  expect(await page.locator('.l111-continuous .study-code').count()).toBeGreaterThan(8);
+  expect(await page.locator('.l111-continuous .study-table-scroll').count()).toBeGreaterThan(2);
+
+  for(const theme of ['light','dark'] as const){
+    const actual=await page.locator('html').getAttribute('data-theme');
+    if(actual!==theme)await page.getByRole('button',{name:actual==='light'?'Switch to dark mode':'Switch to light mode'}).click();
+    await expect(page.locator('html')).toHaveAttribute('data-theme',theme);
+    await page.locator('#lesson111-section-2').scrollIntoViewIfNeeded();
+    await page.screenshot({path:'test-results/academy-reader-'+theme+'.png',fullPage:false});
+    await expect(page.locator('.l111-essay-heading').nth(1)).toBeVisible();
+  }
+  await page.locator('.l111-modes').getByRole('button',{name:'Entire manuscript',exact:true}).click();
+  await expect(page.locator('.l111-full .study-prose')).toContainText('Handoff to Part 1.1.2');
+  expect(await page.locator('.l111-full .study-code').count()).toBeGreaterThan(0);
+});
+
+test('roadmap and full blueprint use formatted technical reading renderer',async({page})=>{
+  await page.goto('/');
+  await page.getByRole('navigation',{name:'Main navigation'}).getByRole('button',{name:'Complete master roadmap'}).click();
+  await expect(page.locator('.study-reference-prose h1')).toBeVisible();
+  await page.locator('.tree-overview').click();
+  await page.getByRole('button',{name:'Full authoritative blueprint'}).click();
+  await expect(page.locator('.bp-source .study-prose')).toBeVisible();
+  expect(await page.locator('.bp-source .study-code').count()).toBeGreaterThan(0);
+});

@@ -8,7 +8,9 @@
 **PetClinic fork:** unchanged at `e8b747ab522721076cacb5cf688eb8a54ba8c5c9`, source-inspected only; no application change justified.  
 **Verified isolated Linux experiments:** GCC C fork/private values, process image exec same PID, pthread Linux TID/TGID, `ps -T`, procfs task enumeration, deterministic reparenting to a subreaper. Separate Java class compiled and observed on OpenJDK 21.  
 **Blocked/deferred:** No actual PetClinic build/startup or Gateway thread profile; no forced PID reuse; no pidfd, clone3 or physical COW measurement.  
-**Verification status:** Feature PR/CI results to be updated after actual GitHub Actions verification; never infer success from authored code.  
+**Integration:** [PR #6](https://github.com/fasiltadesse22/devops-platform-engineering-academy/pull/6) merged into `main` as squash commit `c341ffe9da3e2c5d5e8a1fb1b8dbc4c3a5f2b825`.  
+**Verification:** [GitHub Actions run 42831734780](https://github.com/fasiltadesse22/devops-platform-engineering-academy/actions/runs/42831734780) succeeded: TypeScript production build, lint, curriculum/unit tests, bounded Linux identity C lab, optional Java sample step and desktop Chromium smoke tests (both lessons, explorer, continuous reading and theme). Earlier candidate runs failed on outdated lesson progression and ambiguous browser selectors, which were fixed before merge.  
+**Limit:** CI success does not establish PetClinic runtime readiness or learner mastery.  
 **Next part:** **1.1.3 — Runnable, sleeping and blocked: CPU time versus latency**.
 
 ### Source and experiment provenance

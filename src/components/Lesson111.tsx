@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
-import { Activity, ArrowLeft, ArrowRight, BookOpenText, CheckCircle2, ChevronRight, ClipboardList, Code2, ExternalLink, FileText, GitBranch, Layers3, Network, PlayCircle, ShieldCheck, TerminalSquare, TriangleAlert } from 'lucide-react';
+import { Activity, ArrowLeft, ArrowRight, BookOpenText, CheckCircle2, ChevronRight, ClipboardList, Code2, ExternalLink, FileText, GitBranch, Network, PlayCircle, ShieldCheck, TerminalSquare, TriangleAlert } from 'lucide-react';
 import { lesson111Manuscript as manuscript, lesson111Sections as sections } from '../lesson111Sections';
 import evidence from '../../evidence/cluster-1-1/part-1-1-1/EXECUTION_EVIDENCE_V1.md?raw';
 import launcherSource from '../../labs/1.1.1/launcher.c?raw';

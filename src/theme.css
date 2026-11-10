@@ -1,0 +1,50 @@
+/* Semantic design system. The content and all interactive components share these tokens. */
+:root {
+  --page:#0c1525;
+  --surface:#111e30;
+  --surface-alt:#15263a;
+  --surface-hover:#20374b;
+  --surface-deep:#0b1929;
+  --surface-accent:#183b3c;
+  --outline:#32495f;
+  --outline-strong:#52747b;
+  --ink:#edf5fc;
+  --ink-soft:#bfcede;
+  --ink-muted:#99adbf;
+  --accent:#8de5c3;
+  --accent-soft:#cdf8e6;
+  --accent-fill:#89e7c4;
+  --accent-on:#123b31;
+  --accent-line:#5bc69f;
+  --warning:#f8d6ae;
+  --warning-surface:#403028;
+  --warning-line:#9e754b;
+  --shadow:rgba(0,0,0,.23);
+  color-scheme:dark;
+}
+:root[data-theme="light"] {
+  --page:#f5f7fb;
+  --surface:#ffffff;
+  --surface-alt:#f1f5fa;
+  --surface-hover:#e5eef4;
+  --surface-deep:#e9eef5;
+  --surface-accent:#e7f6f0;
+  --outline:#d9e3eb;
+  --outline-strong:#a9c9c5;
+  --ink:#17283c;
+  --ink-soft:#34475e;
+  --ink-muted:#607288;
+  --accent:#076858;
+  --accent-soft:#d5f3e5;
+  --accent-fill:#c0ebdc;
+  --accent-on:#084f41;
+  --accent-line:#57ae93;
+  --warning:#815128;
+  --warning-surface:#fff2e1;
+  --warning-line:#d9b386;
+  --shadow:rgba(28,49,72,.08);
+  color-scheme:light;
+}
+html {scroll-behavior:smooth;background:var(--page)}
+body{background:var(--page);color:var(--ink)}
+::selection{background:var(--accent-fill);color:var(--accent-on)}

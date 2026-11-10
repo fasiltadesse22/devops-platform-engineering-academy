@@ -45,10 +45,10 @@ const guide = [
   { title: 'Collect provenance and counterfactuals', text: 'Record environment, process start identity, cgroup path, timestamp and commands. Explain what evidence would reject your hypothesis.' },
   { title: 'Separate blueprint from execution', text: 'This academy stage supplies experiment contracts, not runtime output. No PetClinic process was started, stopped or altered here.' }
 ];
-export default function Cluster11Blueprint({onOpenLesson}:{onOpenLesson:()=>void}) {
+export default function Cluster11Blueprint({onOpenLesson,initialPart='1.1.1'}:{onOpenLesson:()=>void;initialPart?:string}) {
   const [mode,setMode] = useState<Page>('explore');
-  const [activeChapter,setActiveChapter] = useState('C01');
-  const [activePart,setActivePart] = useState('1.1.1');
+  const [activeChapter,setActiveChapter] = useState(data.parts.find(p=>p.id===initialPart)?.chapter??'C01');
+  const [activePart,setActivePart] = useState(initialPart);
   const [activeStep,setActiveStep] = useState('launch');
   const [activeCase,setActiveCase] = useState(0);
   const [choice,setChoice] = useState<number|null>(null);

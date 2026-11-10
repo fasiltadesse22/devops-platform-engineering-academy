@@ -127,7 +127,7 @@ test('Part 1.1.2 complete continuous manuscript and left-tree anchor navigation'
   await expect(page.locator('.l112 .l111-document-section')).toHaveCount(24);
   await expect(page.locator('.l112 .l111-essay-heading')).toHaveCount(23);
   await page.getByRole('button',{name:'Expand Part 1.1.2 sections'}).click();
-  await page.locator('.tree-section').filter({hasText:'4. Parent-child ancestry'}).click();
+  await page.locator('.tree-section').filter({hasText:'Parent-child ancestry'}).click();
   await expect.poll(async()=>page.locator('#lesson112-section-4').evaluate(el=>Math.abs(el.getBoundingClientRect().top))).toBeLessThan(160);
   await expect(page.locator('.l112 .l111-document-section')).toHaveCount(24);
   await expect(page.locator('.tree-section.selected')).toContainText('Parent-child ancestry');

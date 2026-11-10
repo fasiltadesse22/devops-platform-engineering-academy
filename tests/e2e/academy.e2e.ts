@@ -142,7 +142,7 @@ test('Part 1.1.2 causal explorers, evidence, assessment and two themes',async({p
   await expect(page.locator('.l112-workers')).toContainText('TID 813');
   await page.getByRole('button',{name:'One JVM, four native tasks'}).click();
   await expect(page.locator('.l112-table-scroll tbody tr')).toHaveCount(4);
-  await page.getByRole('button',{name:'execve()'}).click();
+  await page.getByRole('group',{name:'Select Linux operation'}).getByRole('button',{name:'execve()',exact:true}).click();
   await expect(page.locator('.l112-resource')).toContainText('preserve identity');
   await page.locator('.l112 .l111-modes').getByRole('button',{name:'Practical evidence'}).click();
   await page.getByRole('button',{name:'Bounded runner'}).click();

@@ -33,6 +33,10 @@ test('desktop Part 1.1.1 deep lesson navigation, mechanism and evidence',async({
   await page.getByRole('button',{name:'Shell builtin'}).click();
   await expect(page.locator('.l111-builtin')).toContainText('cd');
   await page.getByRole('button',{name:'External command'}).click();
+  await page.getByRole('button',{name:'After execve · target'}).click();
+  await expect(page.locator('.l111-address-space')).toContainText('target ELF instructions');
+  await page.getByRole('button',{name:'Before execve · launcher'}).click();
+  await expect(page.locator('.l111-address-space')).toContainText('launcher ELF instructions');
   await page.locator('.l111-journey button').nth(3).click();
   await expect(page.locator('.l111-mechanism')).toContainText('execve');
   await page.getByRole('button',{name:'Practical evidence'}).click();

@@ -54,6 +54,7 @@ export default function Lesson111(){
   const [sourceIndex,setSourceIndex]=useState(0);
   const [layer,setLayer]=useState('kernel');
   const [showEvidence,setShowEvidence]=useState(false);
+  const [afterExec,setAfterExec]=useState(false);
   const current=sections[activeSection]??sections[0];
   const currentStep=steps[step];
   const quiz=cases[quizIndex];
@@ -96,6 +97,21 @@ export default function Lesson111(){
       <div className="l111-subhead"><div><span className="l111-kicker">OWNERSHIP MAP</span><h2>Kernel mode is not “everything Linux”</h2></div></div>
       <div className="l111-layer-diagram">{levels.map(x=><button key={x.id} className={layer===x.id?'active':''} onClick={()=>setLayer(x.id)}><span>{x.label}</span><small>{x.id==='kernel'?'syscall & ELF mapping':x.id==='user'?'Bash / loader / JVM':'Spring / HTTP readiness'}</small></button>)}</div>
       <div className="l111-layer-explain"><strong>{levels.find(x=>x.id===layer)?.label}</strong><p>{levels.find(x=>x.id===layer)?.description}</p><p>Compare this interactive orientation to the full mechanism explanations and actual shell/ELF observations in the guided reader.</p></div>
+      <section className="l111-image-model">
+        <div className="l111-subhead"><div><span className="l111-kicker">PROCESS-IMAGE TRANSITION · CONTROLLED C LAB</span><h2>Same kernel PID, new program image</h2><p>The launcher called execve on the target. Toggle to compare conceptual user-space mappings; the PID in this recorded sample stayed 473.</p></div></div>
+        <div className="l111-image-control"><button aria-pressed={!afterExec} className={!afterExec?'active':''} onClick={()=>setAfterExec(false)}>Before execve · launcher</button><button aria-pressed={afterExec} className={afterExec?'active':''} onClick={()=>setAfterExec(true)}>After execve · target</button></div>
+        <div className="l111-image-canvas">
+          <div className="l111-pid-banner">KERNEL TASK IDENTITY <strong>PID 473</strong><small>preserved across successful execve</small></div>
+          <div className="l111-address-space" aria-label="Schematic user-space address mappings">
+            <div className="l111-memory-row"><small>Initial stack</small><strong>{afterExec?'New argv/envp/auxv and target stack':'Launcher argv/envp and stack'}</strong></div>
+            <div className="l111-memory-row"><small>Dynamic loader / libraries</small><strong>{afterExec?'ELF interpreter for target':'ELF interpreter for launcher'}</strong></div>
+            <div className="l111-memory-row"><small>Executable text</small><strong>{afterExec?'target ELF instructions':'launcher ELF instructions'}</strong></div>
+            <div className="l111-memory-row"><small>Writable segments</small><strong>{afterExec?'target data + BSS':'launcher data + BSS'}</strong></div>
+          </div>
+          <div className="l111-mem-notes"><div><b>What survives?</b><p>PID, cwd, many resource limits and open FDs unless FD_CLOEXEC applies; credentials and signals have important exceptions.</p></div><div><b>What is replaced?</b><p>Prior executable code, mappings, stack and user-space runtime state. The kernel does not initialize Spring Boot here.</p></div></div>
+        </div>
+        <p className="l111-image-disclaimer">Schematic only; segment addresses are intentionally omitted because ASLR and loader behavior vary. The PID 473 shown is from the recorded lab, not the user's running machine.</p>
+      </section>
       <div className="l111-caution"><TriangleAlert size={18}/><span>These diagrams represent conceptual causal stages; they do not execute kernel syscalls or demonstrate a running PetClinic gateway.</span></div>
     </div>}
     {mode==='labs'&&<div className="l111-mode-content">

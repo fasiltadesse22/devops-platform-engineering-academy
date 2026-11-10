@@ -72,6 +72,7 @@ test('dark/light palette is applied globally and persisted',async({page})=>{
 
 test('future parts have planned status, no manufactured lesson',async({page})=>{
   await page.goto('/');
+  await page.getByRole('button',{name:'Expand C02'}).click();
   await page.locator('.tree-part-name').filter({hasText:'1.1.4'}).click();
   await expect(page.locator('.bp-flow-part.selected')).toContainText('Signals, termination');
   await expect(page.locator('.bp-flow-part.selected .bp-flow-status')).toContainText('Planned');
@@ -166,6 +167,7 @@ test('Parts 1.1.1 and 1.1.2 remain intact and Part 1.1.4 stays planned',async({p
   await page.goto('/');
   await page.locator('.tree-part-name').filter({hasText:'1.1.1'}).click();
   await expect(page.locator('.l111-document-section')).toHaveCount(19);
+  await page.getByRole('button',{name:'Expand C02'}).click();
   await page.locator('.tree-part-name').filter({hasText:'1.1.4'}).click();
   await expect(page.locator('.bp-flow-part.selected .bp-flow-status')).toContainText('Planned');
 });
@@ -233,6 +235,7 @@ test('Part 1.1.3 light and dark editorial readers preserve content and previous 
  await expect(page.locator('.l111-document-section')).toHaveCount(19);
  await page.locator('.tree-part-name').filter({hasText:'1.1.2'}).click();
  await expect(page.locator('.l112 .l111-document-section')).toHaveCount(24);
- await page.locator('.tree-part-name').filter({hasText:'1.1.4'}).click();
+ await page.getByRole('button',{name:'Expand C02'}).click();
+  await page.locator('.tree-part-name').filter({hasText:'1.1.4'}).click();
  await expect(page.locator('.bp-flow-part.selected .bp-flow-status')).toContainText('Planned');
 });

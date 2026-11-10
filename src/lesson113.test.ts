@@ -25,7 +25,7 @@ describe('Part 1.1.3 complete scope and classified observations',()=>{
   expect(evidence).toContain('contended-A');
   expect(evidence).toContain('task 471: R (running)');
   expect(evidence).toContain('response-wait pid=499');
-  expect(evidence).toContain('not built');
+  expect(evidence).toContain('No build, gateway launch');
   expect(source).toContain('CLOCK_THREAD_CPUTIME_ID');
   expect(source).toContain('sched_setaffinity');
   expect(runner).toContain('mktemp -d');

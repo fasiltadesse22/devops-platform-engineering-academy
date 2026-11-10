@@ -1,0 +1,482 @@
+{
+  "version": "1.0",
+  "baseline": "e8b747ab522721076cacb5cf688eb8a54ba8c5c9",
+  "phases": [
+    {
+      "id": 1,
+      "title": "Operational foundations: Linux, hosts and communication",
+      "outcome": "Independently trace execution and packet behavior on a Linux host before containers obscure the mechanics.",
+      "clusters": [
+        {
+          "id": "1.1",
+          "phase": 1,
+          "title": "Linux execution and diagnostic primitives",
+          "mechanisms": "Process lifecycle, PID 1, signals, exit status, systemd, procfs, cgroups visibility, permissions, file descriptors, ulimits, memory pressure, namespaces overview",
+          "project": "Trace PetClinic gateway process and JVM resource use on a Linux host; show open FDs, threads, signals and startup",
+          "failures": "Crash loops, orphaned child processes, exhausted descriptors, OOM kills; compare systemd-supervised and direct execution",
+          "evidence": "strace, ps, ss, lsof, procfs, journalctl, perf and JVM/OS metrics; explain kernel/userspace handoff",
+          "boundary": "Covers Linux processes and diagnostics without repeating Course 1 JVM internals"
+        },
+        {
+          "id": "1.2",
+          "phase": 1,
+          "title": "IP, subnetting, ethernet and routing",
+          "mechanisms": "IPv4/IPv6, CIDR, ARP/ND, L2 versus L3, interfaces, routing tables, longest-prefix matching, TTL/hop limit, gateways, ICMP",
+          "project": "Route browser to gateway and gateway to Customers; construct isolated host-network topology and predict next hops",
+          "failures": "Wrong routes, asymmetric paths, MTU/fragmentation and blackholes; static vs policy-based routing",
+          "evidence": "ip addr/route/neigh, ping, traceroute, tcpdump and route decision tables; packet loss evidence",
+          "boundary": "Foundation for Docker bridges, Pod CNI and AWS VPC routes"
+        },
+        {
+          "id": "1.3",
+          "phase": 1,
+          "title": "TCP, UDP, sockets, DNS and TLS",
+          "mechanisms": "Port binding, socket state, handshake/teardown, retransmission, flow/congestion control, TCP keepalive, UDP/datagrams, recursive DNS, caches, TLS identity and handshake",
+          "project": "Trace HTTP from gateway through Eureka target resolution, TCP establishment, HTTP request and response; capture DNS and TLS labs",
+          "failures": "SYN timeout versus reset, stale DNS, half-open connections, ephemeral-port exhaustion, broken certificate chain; HTTP/1.1 vs HTTP/2",
+          "evidence": "ss, dig, curl, openssl s_client, tcpdump and timing breakdown; correlate packets and application logs",
+          "boundary": "Course 1 owns Java HTTP implementation; Course 2 owns architectural retry/idempotency"
+        },
+        {
+          "id": "1.4",
+          "phase": 1,
+          "title": "Linux network forwarding, NAT and firewalls",
+          "mechanisms": "iptables/nftables, netfilter hooks, conntrack, SNAT/DNAT, forwarding, bridges, veth, network namespaces, resolv.conf, host firewall",
+          "project": "Rebuild two-namespaces-to-gateway packet journey using veth bridge and NAT; then identify Compose equivalents",
+          "failures": "Firewall denies, conntrack exhaustion, DNS failures, hairpin NAT, blocked forwarding; iptables vs nftables",
+          "evidence": "ip netns, nft list ruleset, conntrack, tcpdump both ends and packet-path diagrams",
+          "boundary": "Prerequisite to container bridge, CNI and VPC NAT"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "title": "Container execution and local environments",
+      "outcome": "Engineer portable, secure, observable OCI workloads and reproduce a multi-service environment.",
+      "clusters": [
+        {
+          "id": "2.1",
+          "phase": 2,
+          "title": "OCI images, builds and software artifacts",
+          "mechanisms": "OCI manifest/config/layers, tags vs digests, overlay filesystem, BuildKit, Maven layering, multi-stage builds, cross-platform targets and cache invalidation",
+          "project": "Rebuild inherited shared Dockerfile for a PetClinic module; inspect layers, digest, build reproducibility and amd64/arm64 choices",
+          "failures": "Non-reproducible latest tags, missing layers, bloated images, architecture mismatch; Dockerfile vs buildpacks/Jib",
+          "evidence": "docker image inspect/history, dive or equivalent, build logs, SBOM, checksum",
+          "boundary": "No blind reuse of existing PetClinic images"
+        },
+        {
+          "id": "2.2",
+          "phase": 2,
+          "title": "Container runtimes, namespaces and cgroups",
+          "mechanisms": "OCI runtime lifecycle, containerd, runc, mount/pid/net/user namespaces, cgroups v2 CPU/memory/PIDs, overlay mounts, seccomp and capabilities",
+          "project": "Run gateway with nonroot UID, CPU quota, memory budget and signal handling; compare container/host views",
+          "failures": "OOM kill vs JVM OOME, PID1 signal failure, permission denial, throttling, fork bombs; rootless vs rootful",
+          "evidence": "/sys/fs/cgroup, docker stats/inspect, nsenter, /proc and exit status evidence",
+          "boundary": "Linux prerequisites applied to containers"
+        },
+        {
+          "id": "2.3",
+          "phase": 2,
+          "title": "Docker networking, storage and Compose reliability",
+          "mechanisms": "Bridge networking, published ports, DNS aliases, NAT, volumes, bind mounts, health checks, depends_on, graceful stop and restart policies",
+          "project": "Reconstruct Compose service graph and config/discovery readiness, examine observability stack and state behavior",
+          "failures": "Eureka startup race, hidden data loss, bad health checks, hostname changes; Compose profiles vs multiple files",
+          "evidence": "docker compose config/ps/logs, packet capture, restart timeline, persistence before/after",
+          "boundary": "Establish measured reproducible local baseline"
+        },
+        {
+          "id": "2.4",
+          "phase": 2,
+          "title": "Container supply chain and runtime hardening",
+          "mechanisms": "Minimal bases, nonroot filesystem permissions, immutable tags, CVE context, distroless trade-offs, provenance, SBOM, image signing, runtime admission prerequisites",
+          "project": "Harden one PetClinic image without breaking Actuator/TLS; scan and record digest and user metadata",
+          "failures": "Base image CVEs, writable root, secrets in layers, untrusted registry; minimal vs debuggable images",
+          "evidence": "scans, image metadata, container runtime probes, signed provenance verification",
+          "boundary": "Progresses later into Kubernetes admission and CI attestations"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "title": "Kubernetes fundamentals and reconciliation",
+      "outcome": "Reason from the Kubernetes API, control-plane reconciliation and scheduling to healthy service delivery.",
+      "clusters": [
+        {
+          "id": "3.1",
+          "phase": 3,
+          "title": "Kubernetes API and control plane",
+          "mechanisms": "API resources, REST/watch, etcd persistence, desired/observed state, API server admission, controllers, control loops, scheduler and kubelet",
+          "project": "Map PetClinic gateway Deployment from submitted YAML through API validation, reconciliation, scheduling and startup",
+          "failures": "Controller lag, etcd outage, APIServer unavailability, eventual convergence; declarative vs imperative",
+          "evidence": "kubectl get -o yaml, events, API watch, control-plane logs in local sandbox",
+          "boundary": "Explain control plane before treating kubectl as magic"
+        },
+        {
+          "id": "3.2",
+          "phase": 3,
+          "title": "Workload controllers and Pod lifecycle",
+          "mechanisms": "Pod spec/status, init/sidecars, Deployment/ReplicaSet, rollout, probes, readiness gates, termination grace, restart semantics, Jobs/CronJobs",
+          "project": "Deploy Customers/Vets/Visits with readiness/liveness/startup probes; roll update while serving sample requests",
+          "failures": "CrashLoopBackOff, false liveness, late discovery, slow shutdown, incorrect rollout; blue/green vs rolling",
+          "evidence": "Pod conditions/events, rollout history, request error curves, logs",
+          "boundary": "Do not copy Compose startup ordering as Kubernetes truth"
+        },
+        {
+          "id": "3.3",
+          "phase": 3,
+          "title": "Scheduling, resources and cluster capacity",
+          "mechanisms": "Node lifecycle, requests/limits, QoS, scheduler filtering/scoring, affinity/anti-affinity, topology spread, taints/tolerations, disruption budgets",
+          "project": "Measure baseline memory/CPU; tune JVM services and use topology spread across nodes",
+          "failures": "Pending Pods, eviction, throttling, noisy neighbors, overcommit; bin packing vs spreading",
+          "evidence": "scheduler events, kubectl top, cgroup stats, pending reasons, availability during drain",
+          "boundary": "Prerequisite for HPA, Karpenter and cost"
+        },
+        {
+          "id": "3.4",
+          "phase": 3,
+          "title": "Kubernetes configuration, packaging basics and cluster diagnostics",
+          "mechanisms": "ConfigMaps, Secrets, projected volumes, Downward API, env/volume injection, kubectl apply/diff, Kustomize, namespaces, labels and selectors",
+          "project": "Run pinned Config Server then compare application settings via ConfigMaps and Secrets; debug boot sequence",
+          "failures": "Stale values, secret leaks, config drift, name/selector mismatch; central Config Server vs K8s native config",
+          "evidence": "Config diffs, rollout evidence, env/volume checks and sanitized screenshots",
+          "boundary": "Do not assume a Secret is automatically encrypted or safe"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "title": "Kubernetes production networking, state and security",
+      "outcome": "Diagnose and operate real inter-Pod traffic, durable state and hardened workloads under failure.",
+      "clusters": [
+        {
+          "id": "4.1",
+          "phase": 4,
+          "title": "Pod networking, CNI and service connectivity",
+          "mechanisms": "Pod IP model, veth/overlay vs routed modes, CNI ADD/DEL, dataplane routes, overlay encapsulation, CoreDNS, ClusterIP, EndpointSlices",
+          "project": "Trace gateway -> Customers inside Kubernetes; compare Eureka lb:// routing with ClusterIP DNS",
+          "failures": "Endpoint unready, MTU mismatches, DNS timeouts, hairpin routing; overlay vs native routing",
+          "evidence": "tcpdump in namespaces, CoreDNS logs, routes and EndpointSlice changes",
+          "boundary": "Course 3 owns network dataplane; Course 2 owns service communication policy"
+        },
+        {
+          "id": "4.2",
+          "phase": 4,
+          "title": "Traffic entry, load balancing and network policy",
+          "mechanisms": "kube-proxy iptables/IPVS or eBPF replacement, NodePort, LoadBalancer, Ingress, Gateway API, controllers, TLS termination, NetworkPolicy and CNI enforcement",
+          "project": "Publish PetClinic gateway, enforce default-deny then allow required flows; route /api paths and TLS",
+          "failures": "Black-holed traffic, broken health checks, wrong TLS chain, overly broad network policies; Ingress vs Gateway API",
+          "evidence": "curl path tests, policy matrices, proxy/dataplane traces, external endpoint reachability",
+          "boundary": "Map each external and east-west hop"
+        },
+        {
+          "id": "4.3",
+          "phase": 4,
+          "title": "Durable storage and stateful Kubernetes operations",
+          "mechanisms": "PV/PVC, storage classes, CSI provisioning, access modes, expansion, snapshots, StatefulSet identities, database transaction and recovery boundaries",
+          "project": "Migrate HSQLDB lab to MySQL with durable volume; restart/reschedule nodes; test schema initialization and restore",
+          "failures": "Lost writes, wrong PVC binding, volume attach delay, split-brain assumptions; in-cluster DB vs managed RDS",
+          "evidence": "durability checks, PVC and CSI events, backup checksum, integrity verification",
+          "boundary": "Not a database internals course; production data operations are core"
+        },
+        {
+          "id": "4.4",
+          "phase": 4,
+          "title": "Kubernetes workload and cluster security",
+          "mechanisms": "Authentication, RBAC, service accounts, admission, Pod Security Standards, capabilities, seccomp, audit logging, encryption at rest, secret injection",
+          "project": "Create least-privilege gateway/service identities, restrict workloads and verify blocked escalation",
+          "failures": "Overprivileged token, exposed dashboard, secret leakage, mutable tags; RBAC vs admission vs network policy",
+          "evidence": "kubectl auth can-i, admission denials, audit events, compliance tests",
+          "boundary": "Supply chain from image to deployed Pod"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "title": "AWS infrastructure and EKS engineering",
+      "outcome": "Provision auditable, secure and cost-controlled cloud infrastructure and map Kubernetes behavior onto AWS.",
+      "clusters": [
+        {
+          "id": "5.1",
+          "phase": 5,
+          "title": "AWS foundations, identity and account governance",
+          "mechanisms": "AWS regions/AZs, organizations/accounts, IAM principal/policy evaluation, STS, roles, condition keys, CloudTrail, tags, budgets and limits",
+          "project": "Design disposable PetClinic lab account; prove role assumption and deny unauthorized actions without long-lived keys",
+          "failures": "Credential leakage, wildcards, quota failures, region sprawl; IAM users vs roles and OIDC",
+          "evidence": "policy simulator, CloudTrail records, budget alarms, access analysis",
+          "boundary": "No actual paid AWS resources in Phase 0"
+        },
+        {
+          "id": "5.2",
+          "phase": 5,
+          "title": "VPC networking and secure ingress/egress",
+          "mechanisms": "CIDR planning, AZ subnet placement, route tables, internet/NAT gateways, endpoints, SG/NACL differences, ALB/NLB, Route53, ACM/TLS",
+          "project": "Draw and provision candidate PetClinic network: public ingress with private workloads, NAT/endpoint alternatives",
+          "failures": "Wrong subnet labels, costly NAT, SG deny, cross-AZ paths, DNS split-horizon; single vs multi-AZ",
+          "evidence": "flow logs, reachability analyzer, route traces, TLS probes and estimated cost",
+          "boundary": "Connect Linux packet-path fundamentals to AWS dataplane"
+        },
+        {
+          "id": "5.3",
+          "phase": 5,
+          "title": "Terraform lifecycle and infrastructure architecture",
+          "mechanisms": "Providers, resources/data sources, state, planning, graphs, refresh/drift, remote backends/locks, modules, workspaces, imports, policy gates",
+          "project": "Create versioned Terraform modules for VPC, IAM, ECR and EKS scaffolding with remote-state discipline",
+          "failures": "State corruption, accidental destroy, dependency cycles, environment drift; modules vs copy-paste",
+          "evidence": "terraform validate/plan/show, backend lock evidence, drift detection, policy results",
+          "boundary": "Introduce IaC before expensive cloud implementation"
+        },
+        {
+          "id": "5.4",
+          "phase": 5,
+          "title": "Amazon EKS and AWS workload identity",
+          "mechanisms": "Managed control plane, EKS APIs, node groups, Fargate trade-offs, VPC CNI/IPAM, IRSA/EKS Pod Identity, ECR, ALB Controller, autoscaler boundaries",
+          "project": "Deploy containerized PetClinic to ephemeral EKS, with ECR and least-privilege workload access",
+          "failures": "CNI IP exhaustion, bootstrap failure, OIDC trust misconfiguration, image pull errors; managed vs self-managed nodes",
+          "evidence": "EKS diagnostics, node logs, VPC CNI counters, IAM auth tests, deployment SLO probe",
+          "boundary": "Distinguish cloud control plane from worker nodes"
+        },
+        {
+          "id": "5.5",
+          "phase": 5,
+          "title": "Production cloud data, availability and network security",
+          "mechanisms": "RDS topology, multi-AZ behavior, database authentication, backups, cloud KMS, Secrets Manager, private endpoints, WAF, DDoS baseline and account isolation",
+          "project": "Move persistent PetClinic data from in-cluster MySQL lab to RDS; verify private-only access and restore",
+          "failures": "Failover write interruption, DNS stale IP, backup gap, mis-scoped secret; managed DB vs StatefulSet",
+          "evidence": "DB connection probes, RDS events, restoration evidence, security tests, cost controls",
+          "boundary": "Infrastructure owns recovery; Course 2 owns application data semantics"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "title": "Delivery platforms, Terraform and GitOps",
+      "outcome": "Build reproducible artifact and desired-state promotion paths with controls and auditable rollback.",
+      "clusters": [
+        {
+          "id": "6.1",
+          "phase": 6,
+          "title": "CI pipelines and reproducible builds",
+          "mechanisms": "Pipeline stages, Maven reactor, caches, tests, artifact immutability, parallel jobs, matrix builds, flaky tests, GitHub Actions permissions",
+          "project": "Audit inherited Maven workflow then create test, image, SBOM, scan and immutable digest artifacts for all applicable modules",
+          "failures": "Cache poisoning, failing tests, race conditions, unsafe PR credentials; hosted vs self-hosted runners",
+          "evidence": "CI run and artifact metadata, test reports, digest provenance",
+          "boundary": "Avoid simply accepting existing workflow as mastery"
+        },
+        {
+          "id": "6.2",
+          "phase": 6,
+          "title": "Container registries and supply-chain promotion",
+          "mechanisms": "ECR permissions, OIDC federation, SBOM, provenance, signing, SLSA concepts, vulnerability gate policies, artifact promotion across environments",
+          "project": "Push signed immutable PetClinic images to ECR from least-privilege workflow; deploy digest not tag",
+          "failures": "Credential theft, mutable tag drift, supply-chain compromise, flaky scans; fail-closed vs risk-accepted gating",
+          "evidence": "OIDC claims, signature verification, SBOM and attestation references",
+          "boundary": "Trace source commit -> build -> deployed digest"
+        },
+        {
+          "id": "6.3",
+          "phase": 6,
+          "title": "Helm, desired state and release management",
+          "mechanisms": "Chart structure, templates, values schemas, hooks, release histories, Kustomize overlays, configuration provenance, chart testing",
+          "project": "Package multi-service PetClinic in maintainable Helm charts with dev/staging/prod values and safe defaults",
+          "failures": "Template injection, value leakage, incompatible chart upgrades, rollback with DB migration; Helm vs Kustomize",
+          "evidence": "helm lint/template/diff, schema tests and rollout verification",
+          "boundary": "Avoid environment-specific YAML duplication"
+        },
+        {
+          "id": "6.4",
+          "phase": 6,
+          "title": "Argo CD and GitOps operations",
+          "mechanisms": "Declarative desired state, reconciliation, Application/ApplicationSet, sync waves, drift, self-heal, sync windows, multi-env promotion, Argo RBAC",
+          "project": "Provision GitOps delivery for PetClinic with controlled image promotion and automated drift detection",
+          "failures": "Controller access failure, accidental destructive sync, secret exposure, failed hook; pull vs push CD",
+          "evidence": "Argo sync history, drift detection, deployment provenance, rollback drill",
+          "boundary": "No silent deployment from unreviewed PRs"
+        },
+        {
+          "id": "6.5",
+          "phase": 6,
+          "title": "Infrastructure workflow and policy engineering",
+          "mechanisms": "Terraform plan review, speculative plans, locks, cost estimation, security scanning, OPA/Conftest/Kyverno, GitHub environments, approval paths",
+          "project": "Create pull-request-driven IaC plans; enforce least privilege, restricted network paths and spend gates before apply",
+          "failures": "Concurrent state edits, unreviewed destroy, policy bypass; checkov/tfsec and runtime policy distinctions",
+          "evidence": "policy decision reports, plan artifacts, approval logs, drift reconciliation",
+          "boundary": "Staff-level governance built into workflows"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "title": "Observability, SRE, security and recovery",
+      "outcome": "Operate to objectives; prevent, detect, diagnose and recover from failure with evidence.",
+      "clusters": [
+        {
+          "id": "7.1",
+          "phase": 7,
+          "title": "Metrics, logs, tracing and telemetry pipelines",
+          "mechanisms": "OpenTelemetry signals, collection agents/collector, metrics taxonomy, exemplars, cardinality, tracing context, log correlation, retention and sampling",
+          "project": "Measure existing Micrometer/Zipkin/Prometheus/Grafana, then engineer correlated logs/metrics/traces and collector pipeline",
+          "failures": "Dropped spans, wrong service labels, metric explosion, missing logs during restart; push vs pull",
+          "evidence": "trace exemplars, dashboard queries, collector health, log/trace links",
+          "boundary": "Telemetry must answer operational questions"
+        },
+        {
+          "id": "7.2",
+          "phase": 7,
+          "title": "SLOs, alerting and incident operations",
+          "mechanisms": "SLI design, error budgets, burn rates, multiwindow alerts, incident roles, on-call hygiene, runbooks, postmortems and toil metrics",
+          "project": "Define gateway availability/latency SLO with synthetic traffic; trigger and triage realistic failure",
+          "failures": "Alert fatigue, false positives, silent incidents, missing high-cardinality context; symptom vs cause alerts",
+          "evidence": "alert history, incident timeline, decision log, error-budget calculation",
+          "boundary": "Separate business guarantees from observable service reliability"
+        },
+        {
+          "id": "7.3",
+          "phase": 7,
+          "title": "Chaos, resilience, performance and capacity testing",
+          "mechanisms": "Fault injection hypotheses, load models, saturation metrics, latency percentiles, HPA/VPA boundaries, performance profiles, graceful degradation",
+          "project": "Inject config/discovery outage, kill Pods, throttle CPU, degrade network; run JMeter baseline and compare protections",
+          "failures": "Retry storms, false health probes, split-brain assumptions, load-generator bottleneck; synchronous vs asynchronous failure paths",
+          "evidence": "requests/errors over time, saturation curves, recovery measurement and experiment report",
+          "boundary": "Respect Course 2 correctness boundaries"
+        },
+        {
+          "id": "7.4",
+          "phase": 7,
+          "title": "Backups, disaster recovery and operational continuity",
+          "mechanisms": "RPO/RTO, snapshot consistency, PITR, backup isolation, restore drills, zonal/regional failures, failover, dependency recovery orders",
+          "project": "Recover MySQL-backed PetClinic data and cluster/config state in an isolated environment with integrity checks",
+          "failures": "Backups that cannot restore, stale DNS, missing secrets, incomplete config dependency; multi-AZ vs multi-region",
+          "evidence": "timed restoration, checksums, RPO/RTO measurement and runbook corrections",
+          "boundary": "Never claim recovery from backup creation alone"
+        },
+        {
+          "id": "7.5",
+          "phase": 7,
+          "title": "Security operations and operational threat modeling",
+          "mechanisms": "Threat modeling, IAM review, workload identity, certificate lifecycle, secret rotation, vulnerability response, detection, audit and incident containment",
+          "project": "Threat-model public gateway and CI->EKS path; rotate credentials, remediate vulnerable image, inspect audit trail",
+          "failures": "Token exfiltration, privileged container escape, log secret leakage, missed patch; security vs availability tradeoff",
+          "evidence": "threat model, remediations, access revocation proof, audit logs",
+          "boundary": "Platform security across software supply chain"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "title": "Scaling, capacity, cost and Staff-level platform engineering",
+      "outcome": "Engineer reusable, efficient and governed platform capabilities and demonstrate transfer to a different application.",
+      "clusters": [
+        {
+          "id": "8.1",
+          "phase": 8,
+          "title": "Autoscaling and Karpenter capacity engineering",
+          "mechanisms": "HPA metrics/control law, VPA recommendations, Karpenter NodePools/NodeClaims, consolidation, disruption, Spot/on-demand, topology and scale-to-zero limits",
+          "project": "Load PetClinic, trigger HPA and node scale; compare cost and latency of managed node group versus Karpenter",
+          "failures": "Unschedulable Pods, insufficient IP space, oscillation, Spot interruption, interruption budgets; HPA vs cluster autoscaling",
+          "evidence": "node lifecycle timeline, latency distributions, savings estimate, eviction events",
+          "boundary": "Scaling evidence must include user-visible service impact"
+        },
+        {
+          "id": "8.2",
+          "phase": 8,
+          "title": "FinOps, capacity planning and efficiency",
+          "mechanisms": "Unit economics, resource utilization, AWS cost allocation, right-sizing, reservations/Savings Plans concepts, network egress, storage/observability cost",
+          "project": "Attribute per-environment PetClinic cost, reduce idle spend, evaluate NAT and AZ data transfer, optimize monitoring retention",
+          "failures": "Unbounded dashboards, idle EKS clusters, overprovisioned JVM heap, expensive NAT; efficiency vs availability",
+          "evidence": "cost reports, utilization, cost/per-request estimates, budget alerts",
+          "boundary": "Every cloud lab has teardown and budget protection"
+        },
+        {
+          "id": "8.3",
+          "phase": 8,
+          "title": "Internal developer platforms and golden paths",
+          "mechanisms": "Platform APIs, self-service templates, paved roads, scorecards, developer experience, multi-tenancy, control-plane abstraction, policy inheritance",
+          "project": "Create reusable PetClinic service deployment template with CI/CD, service identity, observability, alert and IaC conventions",
+          "failures": "Platform lock-in, hidden complexity, overly permissive self-service, opaque ownership; Backstage-style catalog vs thin templates",
+          "evidence": "new service provision exercise, time-to-first-deploy, policy checks, operational ownership evidence",
+          "boundary": "Staff scope: explain interfaces, adoption, governance and trade-offs"
+        },
+        {
+          "id": "8.4",
+          "phase": 8,
+          "title": "Production readiness review and transfer challenge",
+          "mechanisms": "Architecture review, operational readiness, risk register, SLO/cost/security acceptance, incident game day, migration runbook, independent transfer",
+          "project": "Deploy second unfamiliar Spring Boot application using reusable capabilities without copying PetClinic-specific manifests",
+          "failures": "Assumed portability, missed external config, secret drift, untracked data, architecture coupling; reuse vs bespoke exceptions",
+          "evidence": "independent deployment, failure experiment, acceptance review, documented deviations",
+          "boundary": "Capstone proves transferable platform expertise"
+        }
+      ]
+    }
+  ],
+  "edges": [
+    [
+      "1.2",
+      "1.4"
+    ],
+    [
+      "1.4",
+      "2.3"
+    ],
+    [
+      "1.1",
+      "2.2"
+    ],
+    [
+      "2.2",
+      "3.3"
+    ],
+    [
+      "1.3",
+      "4.1"
+    ],
+    [
+      "2.1",
+      "2.4"
+    ],
+    [
+      "3.1",
+      "3.2"
+    ],
+    [
+      "3.2",
+      "4.3"
+    ],
+    [
+      "3.4",
+      "6.3"
+    ],
+    [
+      "5.2",
+      "5.4"
+    ],
+    [
+      "5.3",
+      "5.4"
+    ],
+    [
+      "6.3",
+      "6.4"
+    ],
+    [
+      "7.1",
+      "7.2"
+    ],
+    [
+      "7.2",
+      "7.3"
+    ],
+    [
+      "7.3",
+      "7.4"
+    ],
+    [
+      "8.1",
+      "8.4"
+    ],
+    [
+      "8.3",
+      "8.4"
+    ]
+  ]
+}

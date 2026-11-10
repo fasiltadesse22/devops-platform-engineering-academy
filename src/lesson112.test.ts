@@ -13,9 +13,9 @@ describe('Cluster 1.1 / Part 1.1.2 scope and evidence integrity',()=>{
      expect(lesson112Manuscript.toLowerCase()).toContain(term.toLowerCase());
    }
  });
- it('marks only 1.1.1 and 1.1.2 available, leaves the next 22 planned',()=>{
-   expect(bp.parts.filter(p=>p.status==='available').map(p=>p.id)).toEqual(['1.1.1','1.1.2']);
-   expect(bp.parts.slice(2).every(p=>p.status==='planned')).toBe(true);
+ it('marks only 1.1.1 and 1.1.2 available, leaves the later parts planned',()=>{
+   expect(bp.parts.filter(p=>p.status==='available').map(p=>p.id)).toEqual(['1.1.1','1.1.2','1.1.3']);
+   expect(bp.parts.slice(3).every(p=>p.status==='planned')).toBe(true);
  });
  it('keeps actual C results separate from PetClinic runtime claims',()=>{
    for(const term of ['fork-parent private_value=42','fork-child private_value=99','thread-task-count=4','grandchild-after','OpenJDK','not built or launched'])expect(evidence).toContain(term);

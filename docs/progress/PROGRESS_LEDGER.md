@@ -1,3 +1,20 @@
+# Course 3 checkpoint — Part 1.1.3 / Academy V0.7
+
+**Date:** 2026-11-10.  
+**Academy inherited SHA:** \`603bf6705c8c56e44debb8d81dc4efe66c99e758\`.  
+**Authoritative roadmap and Cluster 1.1 blueprint:** unchanged.  
+**PetClinic fork:** \`e8b747ab522721076cacb5cf688eb8a54ba8c5c9\`, inspected and unchanged.  
+**Content:** 27 in-depth mechanism sections with continuous V0.5 editorial formatting, expandable part/section tree, task-state explorer, 500 ms illustrative CPU/wait timelines, simplified scheduling simulation, thread-state inspector, real evidence comparison and 8 adversarial cases.  
+**Experiment source:** \`labs/1.1.3/task_states.c\`, \`labs/1.1.3/run-local.sh\`.  
+**Actual local experimental evidence:** \`evidence/cluster-1-1/part-1-1-3/EXECUTION_EVIDENCE_V1.md\` (2026-11-10, Debian 13, Linux 6.18.57, GCC 14.2.0).  
+**Project decision:** no artificial PetClinic business/controller modification; Linux kernel task-state behavior is more directly verifiable in the companion lab.  
+**Remaining gaps:** no actual gateway startup, no D-state induction, no production scheduling policy trace, no request span evidence, no cgroup throttling measurement.  
+**Status:** Parts 1.1.1–1.1.3 authored/available, Parts 1.1.4–1.1.24 planned. Human learner mastery unassessed.  
+**Integration and CI:** pending actual feature PR verification; record confirmed results after execution.  
+**Next scope:** Part 1.1.4 — Signals, termination and observable exit outcomes.
+
+---
+
 # Course 3 checkpoint — Part 1.1.2 / Academy V0.6
 
 **Date:** 2026-11-10.  

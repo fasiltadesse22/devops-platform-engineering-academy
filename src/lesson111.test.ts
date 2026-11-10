@@ -3,10 +3,11 @@ import manuscript from '../docs/lessons/cluster-1-1/PART_1_1_1_LINUX_EXECUTION_V
 import evidence from '../evidence/cluster-1-1/part-1-1-1/EXECUTION_EVIDENCE_V1.md?raw';
 import blueprint from './data/cluster11Blueprint.json';
 describe('Part 1.1.1 complete lesson provenance',()=>{
-  it('preserves Part 1.1.1 availability as Part 1.1.2 is added',()=>{
+  it('preserves Part 1.1.1 availability as Parts 1.1.2/1.1.3 are added',()=>{
     expect(blueprint.parts[0].status).toBe('available');
     expect(blueprint.parts[1].status).toBe('available');
-    expect(blueprint.parts.slice(2).every(p=>p.status==='planned')).toBe(true);
+    expect(blueprint.parts[2].status).toBe('available');
+    expect(blueprint.parts.slice(3).every(p=>p.status==='planned')).toBe(true);
   });
   it('renders all authored sections and mandated mechanisms',()=>{
     expect(manuscript.split(/(?=^## \d+\.\s)/m)).toHaveLength(19);

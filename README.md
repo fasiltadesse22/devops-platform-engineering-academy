@@ -1,6 +1,6 @@
 # Production DevOps, Cloud & Platform Engineering Academy
 
-React + TypeScript interactive learning academy (V0.5) for comprehensive Linux, infrastructure networking, Docker, Kubernetes, AWS/EKS, Terraform, GitOps, SRE, security and platform engineering.
+React + TypeScript interactive learning academy (V0.6) for comprehensive Linux, infrastructure networking, Docker, Kubernetes, AWS/EKS, Terraform, GitOps, SRE, security and platform engineering.
 
 **Academy:** https://github.com/fasiltadesse22/devops-platform-engineering-academy  
 **Cumulative project:** https://github.com/fasiltadesse22/spring-petclinic-microservices  
@@ -40,6 +40,14 @@ If the first page looks blank, check browser devtools console and the Vite termi
 
 **Learning status:** V0.4 retains the complete Cluster 1.1 blueprint and the first fully authored lesson (Part 1.1.1). The isolated C lab was executed; the PetClinic application was not run and learner mastery is not certified. Existing PetClinic operational assets are not treated as mastered or successfully deployed. React academy and PetClinic remain separate repositories.
 
-**UX:** V0.5 retains the expandable sidebar and uninterrupted manuscripts, adding an editorial reading style: numbered section openers, roomier paragraphs, semantic key-fact callouts, readable lists, formatted code/diagram panels with copy controls, improved tables, and consistent light/dark typography. The authored technical content and evidence remain intact.
+**UX:** V0.6 retains the expandable sidebar and uninterrupted manuscripts, adding an editorial reading style: numbered section openers, roomier paragraphs, semantic key-fact callouts, readable lists, formatted code/diagram panels with copy controls, improved tables, and consistent light/dark typography. The authored technical content and evidence remain intact.
 
 **Scope:** Academy focuses on desktop browser reading. No mobile test gate is required for the Phase 0 release. All dynamic lesson pages in future must cite actual experiment commits, rather than inventing results.
+
+## Part 1.1.2 — Linux task identity (Academy V0.6)
+
+- [Complete 23-section technical manuscript](docs/lessons/cluster-1-1/PART_1_1_2_PROCESS_IDENTITY_V1.md)
+- [Actual bounded process/thread laboratory evidence](evidence/cluster-1-1/part-1-1-2/EXECUTION_EVIDENCE_V1.md)
+- [Reproducible Linux C lab](labs/1.1.2/run-local.sh), [C source](labs/1.1.2/identity.c) and [separate Java sample](labs/1.1.2/JavaThreadIdentity.java)
+- Read in the existing sidebar under **Cluster 1.1 → C01 → Part 1.1.2**; all sections use the V0.5 continuous editorial renderer and light/dark themes.
+- Linux C experiments verified in an isolated container; Java sample independently observed on OpenJDK 21. **No actual PetClinic gateway started and no user mastery is claimed.**

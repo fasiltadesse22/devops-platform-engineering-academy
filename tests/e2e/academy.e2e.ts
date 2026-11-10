@@ -70,10 +70,10 @@ test('dark/light palette is applied globally and persisted',async({page})=>{
   await page.screenshot({path:'test-results/academy-'+opposite+'.png',fullPage:false});
 });
 
-test('unwritten parts have planned status, no manufactured lesson',async({page})=>{
+test('future parts have planned status, no manufactured lesson',async({page})=>{
   await page.goto('/');
-  await page.locator('.tree-part-name').filter({hasText:'1.1.2'}).click();
-  await expect(page.locator('.bp-flow-part.selected')).toContainText('Process identity');
+  await page.locator('.tree-part-name').filter({hasText:'1.1.3'}).click();
+  await expect(page.locator('.bp-flow-part.selected')).toContainText('Runnable, sleeping');
   await expect(page.locator('.bp-flow-part.selected .bp-flow-status')).toContainText('Planned');
   await expect(page.locator('.bp-flow-part')).toHaveCount(24);
 });
@@ -117,4 +117,55 @@ test('roadmap and full blueprint use formatted technical reading renderer',async
   await page.getByRole('button',{name:'Full authoritative blueprint'}).click();
   await expect(page.locator('.bp-source .study-prose')).toBeVisible();
   expect(await page.locator('.bp-source .study-code').count()).toBeGreaterThan(0);
+});
+
+
+test('Part 1.1.2 complete continuous manuscript and left-tree anchor navigation',async({page})=>{
+  await page.goto('/');
+  await page.locator('.tree-part-name').filter({hasText:'1.1.2'}).click();
+  await expect(page.locator('.l112-header h1')).toContainText('Linux process identity');
+  await expect(page.locator('.l112 .l111-document-section')).toHaveCount(24);
+  await expect(page.locator('.l112 .l111-essay-heading')).toHaveCount(23);
+  await page.getByRole('button',{name:'Expand Part 1.1.2 sections'}).click();
+  await page.locator('.tree-section').filter({hasText:'Parent-child ancestry'}).click();
+  await expect.poll(async()=>page.locator('#lesson112-section-4').evaluate(el=>Math.abs(el.getBoundingClientRect().top))).toBeLessThan(160);
+  await expect(page.locator('.l112 .l111-document-section')).toHaveCount(24);
+  await expect(page.locator('.tree-section.selected')).toContainText('Parent-child ancestry');
+  await expect(page.locator('#lesson112-section-23')).toContainText('Synthesis');
+});
+
+test('Part 1.1.2 causal explorers, evidence, assessment and two themes',async({page})=>{
+  await page.goto('/');
+  await page.locator('.tree-part-name').filter({hasText:'1.1.2'}).click();
+  await page.locator('.l112 .l111-modes').getByRole('button',{name:'Identity explorers'}).click();
+  await page.getByRole('button',{name:/pthread workers/}).click();
+  await expect(page.locator('.l112-workers')).toContainText('TID 813');
+  await page.getByRole('button',{name:'One JVM, four native tasks'}).click();
+  await expect(page.locator('.l112-table-scroll tbody tr')).toHaveCount(4);
+  await page.getByRole('group',{name:'Select Linux operation'}).getByRole('button',{name:'execve()',exact:true}).click();
+  await expect(page.locator('.l112-resource')).toContainText('preserve identity');
+  await page.locator('.l112 .l111-modes').getByRole('button',{name:'Practical evidence'}).click();
+  await page.getByRole('button',{name:'Bounded runner'}).click();
+  await expect(page.locator('.l112 .l111-code-preview')).toContainText('subreaper');
+  await page.getByRole('button',{name:'Show complete actual evidence'}).click();
+  await expect(page.locator('.l112 .study-prose')).toContainText('thread-task-count=4');
+  await page.locator('.l112 .l111-modes').getByRole('button',{name:'Diagnostic assessment'}).click();
+  await page.locator('.l112 .l111-answers button').nth(1).click();
+  await expect(page.locator('.l112 .l111-feedback')).toContainText('Mechanistically supported');
+  await page.locator('.l112 .l111-modes').getByRole('button',{name:'Entire manuscript'}).click();
+  await expect(page.locator('.l112 .l111-full .study-prose')).toContainText('Senior/Staff-level engineering judgment');
+  for(const desired of ['light','dark']){
+    const current=await page.locator('html').getAttribute('data-theme');
+    if(current!==desired)await page.getByRole('button',{name:current==='dark'?'Switch to light mode':'Switch to dark mode'}).click();
+    await expect(page.locator('html')).toHaveAttribute('data-theme',desired);
+    await page.screenshot({path:'test-results/academy-112-'+desired+'.png',fullPage:false});
+  }
+});
+
+test('Part 1.1.1 remains intact and later Part 1.1.3 stays planned',async({page})=>{
+  await page.goto('/');
+  await page.locator('.tree-part-name').filter({hasText:'1.1.1'}).click();
+  await expect(page.locator('.l111-document-section')).toHaveCount(19);
+  await page.locator('.tree-part-name').filter({hasText:'1.1.3'}).click();
+  await expect(page.locator('.bp-flow-part.selected .bp-flow-status')).toContainText('Planned');
 });

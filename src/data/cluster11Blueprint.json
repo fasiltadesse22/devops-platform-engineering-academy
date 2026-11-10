@@ -2,9 +2,9 @@
   "version": "1.0",
   "cluster": "1.1",
   "title": "Linux Execution and Diagnostic Primitives",
-  "academyVersion": "0.3",
+  "academyVersion": "0.6",
   "petclinicBaseline": "e8b747ab522721076cacb5cf688eb8a54ba8c5c9",
-  "status": "blueprint-available-first-lesson-authored",
+  "status": "blueprint-available-two-lessons-authored",
   "chapters": [
     {
       "id": "C01",
@@ -136,7 +136,7 @@
       "evidence": "Timestamped ps/pstree snapshots, PPID/PGID/SID and /proc task listing; note process exit between sampling points.",
       "boundary": "Compare /proc kernel task view to JVM thread identifiers only as a boundary mapping, not JVM internals.",
       "mastery": "Rebuild a task ancestry story from evidence and explain failure modes of naive PID-based automation.",
-      "status": "planned",
+      "status": "available",
       "order": 2
     },
     {

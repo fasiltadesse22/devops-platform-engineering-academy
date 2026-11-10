@@ -25,6 +25,17 @@ jobs:
         run: npm test
       - name: Reproduce bounded Linux exec lab
         run: bash labs/1.1.1/run-local.sh
+      - name: Reproduce bounded Linux task identity lab
+        run: bash labs/1.1.2/run-local.sh
+      - name: Standalone Java thread identity (when JDK available)
+        run: |
+          if command -v javac >/dev/null && command -v java >/dev/null; then
+            d=$(mktemp -d); trap 'rm -rf "$d"' EXIT
+            javac -d "$d" labs/1.1.2/JavaThreadIdentity.java
+            java -cp "$d" JavaThreadIdentity
+          else
+            echo 'SKIPPED: JDK unavailable on CI runner; standalone Java evidence is separately recorded.'
+          fi
       - name: Desktop browser smoke test
         run: npm run test:e2e
       - name: Upload desktop appearance screenshots

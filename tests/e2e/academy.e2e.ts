@@ -31,7 +31,7 @@ test('complete Part 1.1.1 is continuous and navigable from the left sidebar',asy
   await expect(page.locator('.tree-section.selected')).toContainText('Process creation');
   await expect(page.locator('.l111-document-section')).toHaveCount(19);
   await page.getByRole('button',{name:'Mechanism explorer'}).click();
-  await page.getByRole('button',{name:'Shell builtin'}).click();
+  await page.locator('.l111-paths').getByRole('button',{name:'Shell builtin',exact:true}).click();
   await expect(page.locator('.l111-builtin')).toContainText('cd');
   await page.getByRole('button',{name:'External command'}).click();
   await page.locator('.l111-journey button').nth(3).click();

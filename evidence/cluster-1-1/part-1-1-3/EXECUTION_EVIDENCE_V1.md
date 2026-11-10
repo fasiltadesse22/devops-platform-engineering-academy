@@ -123,7 +123,7 @@ A read of \`/proc/loadavg\` yielded \`0.04 0.02 0.00 1/169 500\` during the orig
 
 ## Replication and acceptance
 
-Run \`bash labs/1.1.3/run-local.sh\` on an owned, disposable Linux VM/container with GCC, Bash, coreutils, procps and Python-free tooling. Inspect actual output, kernel/clock version and exit status; compare signs and qualitative relationships, **not fixed numeric PIDs or durations**. Some restricted runners may disallow setting affinity even within their allowed CPUs; in that case record that branch as **blocked** instead of claiming success. CI verification of the repository-committed script must be recorded after the GitHub Actions run actually completes.
+Run \`bash labs/1.1.3/run-local.sh\` on an owned, disposable Linux VM/container with GCC, Bash, coreutils, procps and Python-free tooling. Inspect actual output, kernel/clock version and exit status; compare signs and qualitative relationships, **not fixed numeric PIDs or durations**. Some restricted runners may disallow setting affinity even within their allowed CPUs; in that case record that branch as **blocked** instead of claiming success. [GitHub Actions run 42884552386](https://github.com/fasiltadesse22/devops-platform-engineering-academy/actions/runs/42884552386) independently recompiled and ran the committed bounded C task-state lab successfully on its Linux runner. The exact PID and time values in the evidence record belong to the earlier isolated Debian execution, not the runner. Build, lint, curriculum checks and desktop Chromium checks also passed.
 
 ## References
 

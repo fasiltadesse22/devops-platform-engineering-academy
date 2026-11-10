@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useState } from 'react';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import { AlertTriangle, ArrowRight, BookOpenText, CheckCircle2, ChevronDown, ChevronRight, ClipboardCheck, FileText, GitBranch, Layers, ListTree, Search, Server, ShieldAlert, Terminal } from 'lucide-react';
@@ -45,29 +45,42 @@ const guide = [
   { title: 'Collect provenance and counterfactuals', text: 'Record environment, process start identity, cgroup path, timestamp and commands. Explain what evidence would reject your hypothesis.' },
   { title: 'Separate blueprint from execution', text: 'This academy stage supplies experiment contracts, not runtime output. No PetClinic process was started, stopped or altered here.' }
 ];
-export default function Cluster11Blueprint({onOpenLesson}:{onOpenLesson:()=>void}) {
+export default function Cluster11Blueprint({onOpenLesson,initialPart='1.1.1',focusPart=false}:{onOpenLesson:()=>void;initialPart?:string;focusPart?:boolean}) {
   const [mode,setMode] = useState<Page>('explore');
-  const [activeChapter,setActiveChapter] = useState('C01');
-  const [activePart,setActivePart] = useState('1.1.1');
+  const [activeChapter,setActiveChapter] = useState(data.parts.find(p=>p.id===initialPart)?.chapter??'C01');
+  const [activePart,setActivePart] = useState(initialPart);
   const [activeStep,setActiveStep] = useState('launch');
   const [activeCase,setActiveCase] = useState(0);
   const [choice,setChoice] = useState<number|null>(null);
   const [showChecklist,setShowChecklist] = useState(false);
   const [checklist,setChecklist] = useState<number[]>([]);
-  const chapter = data.chapters.find(c=>c.id===activeChapter) ?? data.chapters[0];
   const selected = data.parts.find(p=>p.id===activePart) ?? data.parts[0];
-  const partIndex = data.parts.findIndex(p=>p.id===selected.id);
-  const descendants = useMemo(()=>data.parts.filter(p=>p.prerequisites.includes(selected.id)),[selected.id]);
   const currentStep = processSteps.find(s=>s.id===activeStep) ?? processSteps[0];
   const scenario = diagnosticCases[activeCase];
-  const choosePart=(id:string)=>{const p=data.parts.find(x=>x.id===id);if(!p)return;setActivePart(id);setActiveChapter(p.chapter)};
-  const chooseChapter=(id:string)=>{const ch=data.chapters.find(c=>c.id===id);if(!ch)return;setActiveChapter(id);setActivePart(ch.parts[0])};
+  const scrollPart=(id:string)=>document.getElementById('bp-part-'+id.replaceAll('.','-'))?.scrollIntoView({behavior:'smooth',block:'start'});
+  const choosePart=(id:string)=>{
+    const part=data.parts.find(x=>x.id===id);
+    if(!part)return;
+    setActivePart(id);setActiveChapter(part.chapter);
+    scrollPart(id);
+  };
+  const chooseChapter=(id:string)=>{
+    const chapter=data.chapters.find(c=>c.id===id);
+    if(!chapter)return;
+    setActiveChapter(id);setActivePart(chapter.parts[0]);
+    document.getElementById('bp-chapter-'+id)?.scrollIntoView({behavior:'smooth',block:'start'});
+  };
+  useEffect(()=>{
+    if(!focusPart)return;
+    const frame=window.requestAnimationFrame(()=>scrollPart(initialPart));
+    return ()=>window.cancelAnimationFrame(frame);
+  },[initialPart,focusPart]);
   return <div className="blueprint-page">
     <header className="bp-hero">
       <div className="bp-eyebrow"><span className="bp-live-dot"/> CLUSTER 1.1 · DEEP-LEARNING BLUEPRINT V1.0</div>
       <h1>Linux execution & <span>diagnostic primitives</span></h1>
       <p>Understand how the kernel creates, schedules, supervises, constrains and terminates the processes behind a production Spring service. This is the complete learning plan—not executed lessons.</p>
-      <div className="bp-hero-meta"><span><Layers size={15}/> 7 chapters</span><span><BookOpenText size={15}/> 24 planned parts</span><span><ShieldAlert size={15}/> 0 executed lessons</span></div>
+      <div className="bp-hero-meta"><span><Layers size={15}/> 7 chapters</span><span><BookOpenText size={15}/> 24 scoped parts</span><span><ShieldAlert size={15}/> 1 authored lesson · mastery unassessed</span></div>
       <div className="bp-switch" role="group" aria-label="Blueprint reading mode"><button className={mode==='explore'?'selected':''} onClick={()=>setMode('explore')}><ListTree size={16}/> Interactive explorer</button><button className={mode==='source'?'selected':''} onClick={()=>setMode('source')}><FileText size={16}/> Full authoritative blueprint</button></div>
     </header>
 
@@ -77,27 +90,30 @@ export default function Cluster11Blueprint({onOpenLesson}:{onOpenLesson:()=>void
         <div className="bp-chapter-rail">{data.chapters.map((ch,i)=><button key={ch.id} aria-pressed={activeChapter===ch.id} onClick={()=>chooseChapter(ch.id)} className={'bp-chapter-tile '+(ch.id===activeChapter?'active':'')}><span className="bp-chapter-number">{String(i+1).padStart(2,'0')}</span><span className="bp-chapter-name">{ch.title}</span><span className="bp-chapter-parts">{ch.parts.length} parts <ChevronRight size={14}/></span></button>)}</div>
       </section>
 
-      <section className="bp-reader" aria-label="Chapter and part blueprints">
-        <div className="bp-reader-nav"><div className="bp-reader-heading"><span>CHAPTER {chapter.id}</span><strong>{chapter.title}</strong></div>{chapter.parts.map(id=>{const part=data.parts.find(p=>p.id===id)!;return <button key={id} className={selected.id===id?'active':''} onClick={()=>choosePart(id)}><span>{id}</span><strong>{part.title}</strong><ChevronRight size={15}/></button>})}<div className="bp-reader-footer"><span>Blueprint available</span><span>Part 1.1.1 authored · next parts planned</span></div></div>
-        <article className="bp-part-contract">
-          <div className="bp-kicker">PART {selected.id} · LEARNING SCOPE CONTRACT</div>
-          <h2>{selected.title}</h2>
-          <p className="bp-lead">{chapter.question}</p>
-          {selected.id==='1.1.1'?<div className="bp-status"><span>LESSON AUTHORED</span> Full learning manuscript, interactive models and bounded Linux evidence now available. PetClinic runtime remains unverified. <button className="bp-cluster-access" onClick={onOpenLesson}>Study complete Part 1.1.1 lesson <ArrowRight size={16}/></button></div>:<div className="bp-status"><span>PLANNED</span> Exact lesson content, code experiments and observed evidence will be created during part execution.</div>}
-          <div className="bp-sections">
-            <section><h3><Layers size={17}/> Internal mechanisms</h3><p>{selected.mechanisms}</p></section>
-            <section><h3><Terminal size={17}/> Planned experiment · not executed</h3><p>{selected.plannedExperiment}</p></section>
-            <section><h3><AlertTriangle size={17}/> Failure / misconception to disprove</h3><p>{selected.failureTest}</p></section>
-            <section><h3><Search size={17}/> Required evidence and diagnostic confidence</h3><p>{selected.evidence}</p></section>
-            <section><h3><ShieldAlert size={17}/> Architecture and boundary</h3><p>{selected.boundary}</p></section>
-            <section><h3><CheckCircle2 size={17}/> Staff-level exit test</h3><p>{selected.mastery}</p></section>
-          </div>
-          <div className="bp-dependencies">
-            <div><div className="bp-dep-heading"><GitBranch size={16}/> Must understand first</div>{selected.prerequisites.length?selected.prerequisites.map(id=><button key={id} onClick={()=>choosePart(id)}>{id} · {data.parts.find(p=>p.id===id)?.title}<ArrowRight size={14}/></button>):<p>This is the entry foundation. No preceding part is required.</p>}</div>
-            <div><div className="bp-dep-heading"><GitBranch size={16}/> Immediately unlocks</div>{descendants.length?descendants.map(p=><button key={p.id} onClick={()=>choosePart(p.id)}>{p.id} · {p.title}<ArrowRight size={14}/></button>):<p>Downstream lessons may depend indirectly on this skill.</p>}</div>
-          </div>
-          <div className="bp-part-pagination"><button disabled={partIndex===0} onClick={()=>choosePart(data.parts[partIndex-1]?.id)}><ChevronRight size={16} className="bp-back-chevron"/> Previous part</button><button disabled={partIndex===data.parts.length-1} onClick={()=>choosePart(data.parts[partIndex+1]?.id)}>Next part <ChevronRight size={16}/></button></div>
-        </article>
+      <section className="bp-flow-reader" aria-label="Continuous chapter and part blueprint">
+        <div className="bp-flow-intro"><span className="bp-kicker">CONTINUOUS LEARNING CONTRACT</span><h2>All 24 part specifications, in reading order</h2><p>Use the expandable course tree in the left sidebar to jump to any chapter or part. Future lessons remain labeled planned; Part 1.1.1 is authored and available separately.</p></div>
+        {data.chapters.map((chapter,index)=><section key={chapter.id} id={'bp-chapter-'+chapter.id} className="bp-flow-chapter">
+          <div className="bp-flow-chapter-head"><span>CHAPTER {String(index+1).padStart(2,'0')} · {chapter.id}</span><h2>{chapter.title}</h2><p>{chapter.question}</p><div className="bp-flow-outcome"><strong>Learning outcome:</strong> {chapter.outcome}</div></div>
+          {chapter.parts.map(partId=>{
+            const part=data.parts.find(p=>p.id===partId)!;
+            const next=data.parts.filter(p=>p.prerequisites.includes(part.id));
+            return <article key={part.id} id={'bp-part-'+part.id.replaceAll('.','-')} className={'bp-flow-part '+(selected.id===part.id?'selected':'')}>
+              <div className="bp-flow-title"><div><span className="bp-kicker">PART {part.id} · SCOPE CONTRACT</span><h3>{part.title}</h3></div><span className={'bp-flow-status '+(part.status==='available'?'available':'')}>{part.status==='available'?'Lesson available':'Planned'}</span></div>
+              {part.id==='1.1.1'&&<div className="bp-flow-cta">The complete Part 1.1.1 learning manuscript and its verified isolated Linux experiments are available. PetClinic runtime remains unverified. <button onClick={onOpenLesson}>Read full interactive lesson <ArrowRight size={15}/></button></div>}
+              <div className="bp-flow-sections">
+                <section><h4><Layers size={16}/> Internal mechanisms</h4><p>{part.mechanisms}</p></section>
+                <section><h4><Terminal size={16}/> Experiment specification</h4><p>{part.plannedExperiment}</p></section>
+                <section><h4><AlertTriangle size={16}/> Failure/misconception</h4><p>{part.failureTest}</p></section>
+                <section><h4><Search size={16}/> Evidence required</h4><p>{part.evidence}</p></section>
+                <section><h4><ShieldAlert size={16}/> Architecture boundary</h4><p>{part.boundary}</p></section>
+                <section><h4><CheckCircle2 size={16}/> Senior/Staff exit test</h4><p>{part.mastery}</p></section>
+              </div>
+              <div className="bp-flow-dependencies"><GitBranch size={15}/><span>Prerequisites: {part.prerequisites.length?part.prerequisites.map((dep,i)=><button key={dep} onClick={()=>choosePart(dep)}>{dep}{i<part.prerequisites.length-1?',':''}</button>):'Entry foundation'}.</span>
+                {next.length>0&&<span>Unlocks: {next.map((later,i)=><button key={later.id} onClick={()=>choosePart(later.id)}>{later.id}{i<next.length-1?',':''}</button>)}</span>}
+              </div>
+            </article>;
+          })}
+        </section>)}
       </section>
 
       <section className="bp-visual-section"><div className="bp-section-head"><div><span className="bp-kicker">CONCEPTUAL MODEL · NOT A LIVE KERNEL SIMULATOR</span><h2>What happens to a Linux task?</h2></div></div><p className="bp-section-intro">Select a step to see the mechanism, common wrong inference and the observation a future lesson must obtain. This is an illustrative path; actual Linux tasks may loop between states or follow different branches.</p>

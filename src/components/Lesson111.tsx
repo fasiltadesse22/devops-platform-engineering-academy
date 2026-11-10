@@ -1,8 +1,8 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
-import { Activity, ArrowLeft, ArrowRight, BookOpenText, CheckCircle2, ChevronRight, ClipboardList, Code2, ExternalLink, FileText, GitBranch, Layers3, Network, PlayCircle, ShieldCheck, TerminalSquare, TriangleAlert } from 'lucide-react';
-import manuscript from '../../docs/lessons/cluster-1-1/PART_1_1_1_LINUX_EXECUTION_V1.md?raw';
+import { Activity, ArrowLeft, ArrowRight, BookOpenText, CheckCircle2, ChevronRight, ClipboardList, Code2, ExternalLink, FileText, GitBranch, Network, PlayCircle, ShieldCheck, TerminalSquare, TriangleAlert } from 'lucide-react';
+import { lesson111Manuscript as manuscript, lesson111Sections as sections } from '../lesson111Sections';
 import evidence from '../../evidence/cluster-1-1/part-1-1-1/EXECUTION_EVIDENCE_V1.md?raw';
 import launcherSource from '../../labs/1.1.1/launcher.c?raw';
 import targetSource from '../../labs/1.1.1/target.c?raw';
@@ -12,10 +12,6 @@ import './lesson111.css';
 type Mode = 'guide'|'model'|'labs'|'quiz'|'source';
 type Path = 'external'|'builtin'|'replace';
 type Step = { id:string;title:string;actor:'User'|'Kernel'|'Native runtime'|'Java & Spring';mechanism:string;before:string;after:string;proof:string;caution:string };
-const sections = manuscript.split(/(?=^## \d+\.\s)/m).map((markdown,index)=>{
-  const match=/^## (\d+)\.\s+(.+)/m.exec(markdown);
-  return {id:index,title:match?.[2]??'Lesson orientation',markdown};
-});
 const steps:Step[]=[
   {id:'parse',title:'Interpret command',actor:'User',mechanism:'Bash interprets quoting, expansions, redirects, functions and builtins; the user-space caller decides whether an external executable is needed.',before:'Typed shell command',after:'Arguments and execution plan',proof:'type / command -v / inspection of shell state',caution:'Not every command needs a new process.'},
   {id:'lookup',title:'Resolve executable',actor:'User',mechanism:'For unqualified external command names, Bash searches PATH. execve itself does not search PATH. An explicit pathname bypasses this lookup.',before:'Name such as java',after:'Candidate executable pathname',proof:'command -v java; readlink -f',caution:'Command-not-found and ENOENT are not the same source of error.'},
@@ -44,9 +40,9 @@ const levels=[
 ];
 const sources=[{name:'C launcher source',text:launcherSource},{name:'C target source',text:targetSource},{name:'Safe runner script',text:runnerSource}];
 function Markdown({value}:{value:string}) {return <div className="markdown l111-markdown"><ReactMarkdown remarkPlugins={[remarkGfm]}>{value}</ReactMarkdown></div>}
-export default function Lesson111(){
+export default function Lesson111({sectionRequest,onSectionVisible}:{sectionRequest?:{id:string;nonce:number};onSectionVisible?:(id:string)=>void}){
   const [mode,setMode]=useState<Mode>('guide');
-  const [activeSection,setActiveSection]=useState(0);
+  const activeSectionRef=useRef('lesson111-section-0');
   const [path,setPath]=useState<Path>('external');
   const [step,setStep]=useState(0);
   const [quizIndex,setQuizIndex]=useState(0);
@@ -55,28 +51,59 @@ export default function Lesson111(){
   const [layer,setLayer]=useState('kernel');
   const [showEvidence,setShowEvidence]=useState(false);
   const [afterExec,setAfterExec]=useState(false);
-  const current=sections[activeSection]??sections[0];
+
   const currentStep=steps[step];
   const quiz=cases[quizIndex];
-  const go=(index:number)=>{setActiveSection(index);setMode('guide');window.scrollTo({top:0,behavior:'instant'})};
+  const go=(index:number)=>{
+    const target=sections[index]?.id;
+    if(!target)return;
+    setMode('guide');
+    window.requestAnimationFrame(()=>document.getElementById(target)?.scrollIntoView({behavior:'smooth',block:'start'}));
+  };
+  useEffect(()=>{
+    if(!sectionRequest?.nonce)return;
+    setMode('guide');
+    const frame=window.requestAnimationFrame(()=>document.getElementById(sectionRequest.id)?.scrollIntoView({behavior:'smooth',block:'start'}));
+    return ()=>window.cancelAnimationFrame(frame);
+  },[sectionRequest?.id,sectionRequest?.nonce]);
+  useEffect(()=>{
+    if(mode!=='guide')return;
+    let frame=0;
+    const update=()=>{
+      frame=0;
+      let current=sections[0].id;
+      for(const section of sections){
+        const element=document.getElementById(section.id);
+        if(element&&element.getBoundingClientRect().top<=185)current=section.id;
+      }
+      if(current!==activeSectionRef.current){
+        activeSectionRef.current=current;
+        onSectionVisible?.(current);
+      }
+    };
+    const onScroll=()=>{if(!frame)frame=window.requestAnimationFrame(update)};
+    update();
+    window.addEventListener('scroll',onScroll,{passive:true});
+    return ()=>{window.removeEventListener('scroll',onScroll);if(frame)window.cancelAnimationFrame(frame)};
+  },[mode,onSectionVisible]);
   return <div className="l111">
     <header className="l111-header">
       <div className="l111-eyebrow"><span className="l111-dot"/> PART 1.1.1 · COMPLETE LEARNING MANUSCRIPT V1</div>
       <h1>From shell command to <em>executing Linux workload</em></h1>
       <p>Trace every execution boundary from Bash to the Linux kernel, ELF loader, JVM, Spring Boot, and a verifiably ready service. Source-grounded PetClinic context, recorded Linux labs, interactive mechanisms and Staff-level diagnosis.</p>
-      <div className="l111-meta"><span><BookOpenText size={16}/> {sections.length} reading segments</span><span><CheckCircle2 size={16}/> Standalone Linux lab verified</span><span><TriangleAlert size={16}/> PetClinic not run</span></div>
+      <div className="l111-meta"><span><BookOpenText size={16}/> {sections.length} continuous sections</span><span><CheckCircle2 size={16}/> Standalone Linux lab verified</span><span><TriangleAlert size={16}/> PetClinic not run</span></div>
       <div className="l111-modes" role="group" aria-label="Lesson mode">
         {([['guide','Guided deep reading',BookOpenText],['model','Mechanism explorer',Network],['labs','Practical evidence',TerminalSquare],['quiz','Reasoning assessment',Activity],['source','Entire manuscript',FileText]] as const).map(([m,name,Icon])=><button key={m} className={mode===m?'active':''} aria-pressed={mode===m} onClick={()=>setMode(m)}><Icon size={16}/>{name}</button>)}
       </div>
     </header>
-    {mode==='guide'&&<div className="l111-reading-layout">
-      <aside className="l111-contents"><div className="l111-contents-title"><Layers3 size={16}/> Reading navigator</div>{sections.map((s,i)=><button key={s.id} onClick={()=>go(i)} className={i===activeSection?'active':''}><span>{String(i).padStart(2,'0')}</span><span>{s.title}</span></button>)}<p>Position is a reading aid, not a mastery or completion score.</p></aside>
-      <article className="l111-reading">
-        <div className="l111-reading-label">SECTION {activeSection} OF {sections.length-1} · UNABRIDGED SOURCE</div>
-        <Markdown value={current.markdown}/>
-        <div className="l111-reading-actions"><button disabled={activeSection===0} onClick={()=>go(activeSection-1)}><ArrowLeft size={16}/> Previous section</button><button disabled={activeSection===sections.length-1} onClick={()=>go(activeSection+1)}>Next section <ArrowRight size={16}/></button></div>
-      </article>
-    </div>}
+    {mode==='guide'&&<article className="l111-reading l111-continuous" aria-label="Continuous lesson reader">
+      <div className="l111-reading-label">CONTINUOUS READING · ALL {sections.length} SECTIONS · UNABRIDGED SOURCE</div>
+      {sections.map((section,index)=><section key={section.id} id={section.id} className="l111-document-section" aria-label={section.title}>
+        <Markdown value={section.markdown}/>
+        {index<sections.length-1&&<div className="l111-section-divider"><span>{String(index+1).padStart(2,'0')} / {String(sections.length-1).padStart(2,'0')}</span><span>Continue reading</span></div>}
+      </section>)}
+      <div className="l111-finish-reading"><BookOpenText size={20}/><div><strong>All sections are available without page switching.</strong><p>Use the expandable course tree on the left to jump to any section. Reading position is not a mastery score.</p></div></div>
+    </article>}
     {mode==='source'&&<section className="l111-full"><div className="l111-subhead"><div><span className="l111-kicker">SINGLE SOURCE OF TRUTH</span><h2>Entire lesson, no sections omitted</h2></div><span>{manuscript.split('\n').length} source lines</span></div><Markdown value={manuscript}/></section>}
     {mode==='model'&&<div className="l111-mode-content">
       <div className="l111-subhead"><div><span className="l111-kicker">CONCEPTUAL MODEL · NOT A KERNEL SIMULATOR</span><h2>Walk the execution journey</h2><p>Select a legitimate launch path, then inspect the mechanism and proof for each stage. A builtin need not create a process or invoke execve.</p></div></div>

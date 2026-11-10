@@ -1,0 +1,606 @@
+{
+  "version": "1.0",
+  "cluster": "1.1",
+  "title": "Linux Execution and Diagnostic Primitives",
+  "academyVersion": "0.2",
+  "petclinicBaseline": "e8b747ab522721076cacb5cf688eb8a54ba8c5c9",
+  "status": "blueprint-available-lessons-planned",
+  "chapters": [
+    {
+      "id": "C01",
+      "title": "Linux execution model, process identity and scheduling",
+      "question": "How does a Linux host turn code into running, sleeping and terminating processes, and what can an observer prove?",
+      "outcome": "Explain user/kernel boundaries, executable loading, process/thread identity, scheduling states and waiting without conflating CPU usage with response latency.",
+      "prerequisites": "Basic command-line navigation, files, environment variables, and client/server vocabulary; introduce missing fundamentals within chapter.",
+      "parts": [
+        "1.1.1",
+        "1.1.2",
+        "1.1.3"
+      ],
+      "visual": "User ↔ syscall boundary ↔ kernel; task/parent/thread tree; runnable/sleeping state transitions",
+      "checkpoint": "Draw the gateway's inferred process/thread tree, distinguish identity from state, explain an idle process with high request latency."
+    },
+    {
+      "id": "C02",
+      "title": "Lifecycle control, PID 1 and service supervision",
+      "question": "Who owns process startup, shutdown, exit status, child reaping and restart policy?",
+      "outcome": "Distinguish process death, loss of readiness, zombie/orphan states, signal behavior and supervision strategies; connect startup races to evidence.",
+      "prerequisites": "C01 task identity, parent/child links and kernel/user transitions.",
+      "parts": [
+        "1.1.4",
+        "1.1.5",
+        "1.1.6",
+        "1.1.7"
+      ],
+      "visual": "Process lifecycle graph including exit/wait/reaping; supervisor restart decision; application startup dependency timeline",
+      "checkpoint": "Analyze a stopped or crash-looping gateway, choose a safe supervisor behavior and show what evidence differentiates failure modes."
+    },
+    {
+      "id": "C03",
+      "title": "File descriptors, kernel objects and resource ceilings",
+      "question": "What does a process actually own when it opens files, pipes and sockets, and what happens at capacity?",
+      "outcome": "Correlate FD table, open-file descriptions, socket endpoints, inheritance and process/system limits; diagnose resource leaks.",
+      "prerequisites": "C01 process identity and C02 inheritance/exit/reaping.",
+      "parts": [
+        "1.1.8",
+        "1.1.9",
+        "1.1.10"
+      ],
+      "visual": "Process FD table → open-file description → inode/socket/pipe; soft/hard limit threshold",
+      "checkpoint": "Distinguish EMFILE from ENFILE, demonstrate that socket count and FD count differ, and propose a safe exhaustion experiment."
+    },
+    {
+      "id": "C04",
+      "title": "Memory pressure, cgroups and CPU contention",
+      "question": "How do allocation, reclaim, OOM policy, quotas and contention affect the Linux host and a JVM service?",
+      "outcome": "Explain memory mappings, RSS/VSZ, page faults and pressure; distinguish kernel OOM, cgroup OOM, JVM OOME, throttling and blocked work.",
+      "prerequisites": "C01 scheduler/task states and C03 resource accounting.",
+      "parts": [
+        "1.1.11",
+        "1.1.12",
+        "1.1.13",
+        "1.1.14"
+      ],
+      "visual": "Virtual memory → page mappings → resident pages; host vs cgroup budget; CPU scheduler queue",
+      "checkpoint": "Produce a causal hypothesis and measurement plan for a slow or abruptly terminated PetClinic gateway without assuming a memory leak."
+    },
+    {
+      "id": "C05",
+      "title": "Identity, least privilege and isolation boundaries",
+      "question": "Which kernel access controls and namespace boundaries determine what a process can see or do?",
+      "outcome": "Reason about UID/GID and directory/file permissions, capabilities and syscall restrictions, and why process isolation is not identical to security.",
+      "prerequisites": "C01 process credentials, C03 file objects and C04 resource accounting.",
+      "parts": [
+        "1.1.15",
+        "1.1.16",
+        "1.1.17"
+      ],
+      "visual": "Credential → DAC/ACL → capability/LSM decisions; host vs PID/mount/UTS/net/user namespace matrix",
+      "checkpoint": "Explain a permission-denied failure with ownership and execution-bit evidence; identify the containment limits of a container boundary."
+    },
+    {
+      "id": "C06",
+      "title": "Observability and forensic workflow",
+      "question": "How do we move from ambiguous symptoms to kernel-level evidence and a falsifiable diagnosis?",
+      "outcome": "Combine procfs, process and socket tools, journald, syscall tracing and perf without confusing snapshots, samples, counters and traces.",
+      "prerequisites": "C01–C05 model of process, lifecycle, resources and security.",
+      "parts": [
+        "1.1.18",
+        "1.1.19",
+        "1.1.20",
+        "1.1.21"
+      ],
+      "visual": "Symptoms → competing hypotheses → least-invasive probes → corroboration → decision; trace timeline with confidence labels",
+      "checkpoint": "Draft a minimal-intrusion diagnostic plan whose findings would distinguish CPU saturation, blocking, FD pressure and failed startup."
+    },
+    {
+      "id": "C07",
+      "title": "PetClinic baseline, controlled failures and Staff-level synthesis",
+      "question": "Can we independently profile and triage a Spring service on Linux, defend decisions and preserve reproducible evidence?",
+      "outcome": "Prepare a repeatable gateway operating profile, incident game days, runbook, evidence bundle and handoff to container internals without modifying PetClinic during blueprint creation.",
+      "prerequisites": "C01–C06; pinned PetClinic source commit and external configuration provenance.",
+      "parts": [
+        "1.1.22",
+        "1.1.23",
+        "1.1.24"
+      ],
+      "visual": "Host → systemd/process → gateway JVM → FDs/sockets → /proc and metrics; hypothesis/measurement/decision ladder",
+      "checkpoint": "Produce a reversible diagnostic experiment plan with evidence manifest, Staff-level oral defense and explicit deferred work."
+    }
+  ],
+  "parts": [
+    {
+      "id": "1.1.1",
+      "title": "From shell command to executing Linux workload",
+      "chapter": "C01",
+      "prerequisites": [],
+      "mechanisms": "ELF loading, execve, address space, system calls, privilege boundary, libc/JVM as user-space program, kernel ownership of tasks and I/O; the difference between command, program, process and service.",
+      "plannedExperiment": "Compare inferred stages of launching a gateway JAR with a tiny deterministic shell process; annotate when kernel transitions happen; use read-only /proc and command-line evidence.",
+      "failureTest": "Confuse a Java method call with a kernel syscall, or claim a process is a container or that systemd is the kernel.",
+      "evidence": "Command, exact kernel version, UID, executable path, ps and /proc/<pid>/exe/comm/status observations with caveats on permissions.",
+      "boundary": "Explain what can and cannot be inferred about JVM startup without Java-specific profiling; separate Spring framework from OS.",
+      "mastery": "Derive the complete user-space→syscall→kernel causal path and identify one measurement that would falsify a proposed startup explanation.",
+      "status": "planned",
+      "order": 1
+    },
+    {
+      "id": "1.1.2",
+      "title": "Process identity, ancestry, fork/exec and thread ownership",
+      "chapter": "C01",
+      "prerequisites": [
+        "1.1.1"
+      ],
+      "mechanisms": "PID/PPID, task identity, process group/session, fork/clone/exec inheritance, per-thread TID, /proc/<pid>/task, reparenting, PID reuse and race conditions in sampling.",
+      "plannedExperiment": "Construct a parent/child process tree using a disposable launcher; inspect ps -ef, pstree, /proc pid task; correlate main gateway PID with threads without assuming thread-per-request.",
+      "failureTest": "Mistake PID reuse for survival, assume a thread is a separate service, or infer a parent from a stale snapshot.",
+      "evidence": "Timestamped ps/pstree snapshots, PPID/PGID/SID and /proc task listing; note process exit between sampling points.",
+      "boundary": "Compare /proc kernel task view to JVM thread identifiers only as a boundary mapping, not JVM internals.",
+      "mastery": "Rebuild a task ancestry story from evidence and explain failure modes of naive PID-based automation.",
+      "status": "planned",
+      "order": 2
+    },
+    {
+      "id": "1.1.3",
+      "title": "Runnable, sleeping and blocked: CPU time versus latency",
+      "chapter": "C01",
+      "prerequisites": [
+        "1.1.2"
+      ],
+      "mechanisms": "Linux task states R/S/D/T/Z, runnable queues, involuntary/voluntary context switching, wait channels, CPU scheduler concepts and why a blocked thread can still hold a request.",
+      "plannedExperiment": "Run CPU-bound and I/O-waiting disposable processes, compare ps STAT, %CPU, load average and /proc sched indicators under controlled conditions.",
+      "failureTest": "Claim high latency necessarily implies high CPU; assume D state is killable immediately; equate load average with CPU percentage.",
+      "evidence": "Time-correlated state/CPU/threads counts, measurement interval, context-switch changes and observed queue symptoms.",
+      "boundary": "Keep deep scheduler policies and JVM executor design for their dedicated areas; focus on observable kernel state.",
+      "mastery": "Distinguish CPU contention from waiting with at least two independent signals and uncertainty limits.",
+      "status": "planned",
+      "order": 3
+    },
+    {
+      "id": "1.1.4",
+      "title": "Signals, termination and observable exit outcomes",
+      "chapter": "C02",
+      "prerequisites": [
+        "1.1.2"
+      ],
+      "mechanisms": "Signals SIGTERM/SIGINT/SIGHUP/SIGKILL/SIGSTOP, default actions, masks/handlers, delivery to threads/processes, exit status convention and shells' 128+signal representation.",
+      "plannedExperiment": "Send controlled TERM then KILL only to disposable owned processes; record timeout, handler cleanup, exit status and journal/log path; draft future gateway shutdown test.",
+      "failureTest": "Believe SIGKILL runs shutdown hooks, assume kill command necessarily terminates immediately, or treat every nonzero exit as an OOM.",
+      "evidence": "Signal sent, target PID/start time, wait exit status, timestamps, stderr and any child status; no sensitive data.",
+      "boundary": "Contrast graceful vs immediate termination and note that HTTP draining is application-level behavior.",
+      "mastery": "Identify signal vs application failure vs kernel kill from evidence and explain why abrupt kill sacrifices cleanup.",
+      "status": "planned",
+      "order": 4
+    },
+    {
+      "id": "1.1.5",
+      "title": "PID 1, zombies, orphans and child reaping",
+      "chapter": "C02",
+      "prerequisites": [
+        "1.1.4"
+      ],
+      "mechanisms": "wait/waitpid, exit status retention and zombie task, orphan reparenting, init/subreapers, PID 1 responsibilities and altered signal handling for namespace PID 1.",
+      "plannedExperiment": "Use a harmless short-lived child/parent lab to observe PPID/STAT and wait; compare host PID 1 and namespace PID 1 conceptually.",
+      "failureTest": "Assume an orphan is always a zombie, SIGKILL can reap zombies, or a process becomes unkillable solely because PPID changes.",
+      "evidence": "ps task tree and state before/after parent wait; environment note on init and namespace assumptions.",
+      "boundary": "Container PID 1/entrypoint semantics get fuller treatment in Cluster 2.2; teach just enough boundary here.",
+      "mastery": "Account for a stuck shutdown or growing zombie count without conflating process count with thread count.",
+      "status": "planned",
+      "order": 5
+    },
+    {
+      "id": "1.1.6",
+      "title": "systemd supervision, units and restart semantics",
+      "chapter": "C02",
+      "prerequisites": [
+        "1.1.4",
+        "1.1.5"
+      ],
+      "mechanisms": "systemd service types, ExecStart, dependencies and ordering, Wants/Requires vs After, Restart, RestartSec, StartLimit*, environment, working directories, cgroups, journal units.",
+      "plannedExperiment": "In a Linux VM with systemd, create a disposable non-privileged service to compare direct shell launch, status, restart and journal outputs; PetClinic gateway remains a planned target.",
+      "failureTest": "Assume After guarantees dependency readiness, Restart always repairs application faults, or systemd is available on every Linux/container host.",
+      "evidence": "systemctl cat/show/status, systemctl list-dependencies, journalctl -u, failure counter, unit file digest and timestamped restarts.",
+      "boundary": "Compare systemd-based host supervision to Compose/Kubernetes in later clusters; avoid adopting systemd as application architecture.",
+      "mastery": "Defend service type and restart/backoff for a fault scenario, including safeguards against thrash.",
+      "status": "planned",
+      "order": 6
+    },
+    {
+      "id": "1.1.7",
+      "title": "Startup readiness, crash loops and graceful shutdown contracts",
+      "chapter": "C02",
+      "prerequisites": [
+        "1.1.6"
+      ],
+      "mechanisms": "Boot vs ready distinction, dependency availability, timeouts, retry loops and restart escalation, JVM process exit vs HTTP readiness, shutdown signals, in-flight requests and health checks.",
+      "plannedExperiment": "Build a startup timeline for Config Server → Eureka → API Gateway from source-inspected configs; plan to compare app health, PID presence and gateway response under restart.",
+      "failureTest": "Treat process running as service ready, Compose depends_on as application dependency correctness, or a restarted PID as proof of recovery.",
+      "evidence": "Readiness probes, HTTP timestamps, process and unit lifecycle evidence (future runtime); record failures and external config revision.",
+      "boundary": "Domain retry/idempotency belongs to Course 2; here diagnose process supervision and health boundaries.",
+      "mastery": "Write an operational startup/shutdown specification with a falsifiable readiness criterion.",
+      "status": "planned",
+      "order": 7
+    },
+    {
+      "id": "1.1.8",
+      "title": "File descriptor tables, shared open files, pipes and sockets",
+      "chapter": "C03",
+      "prerequisites": [
+        "1.1.2"
+      ],
+      "mechanisms": "FD numbering, per-process descriptor table vs shared open-file description, reference counts, inode/socket/pipe object, close-on-exec, inheritance, dup/dup2, select/poll abstraction preview.",
+      "plannedExperiment": "Inspect /proc/<pid>/fd and fdinfo for disposable readers, pipes and listener; visualize mapping of two FDs to one open-file description.",
+      "failureTest": "Assume FD numbers are globally unique, closed descriptor always closes underlying object, or each socket equals one request.",
+      "evidence": "/proc fd/fdinfo listing, inode targets, lsof filtered by PID; source/target process relationship and permissions.",
+      "boundary": "Deep socket states and TCP belong to Cluster 1.3; this part stays in process resource ownership.",
+      "mastery": "Predict what survives fork/exec and how FD leakage can occur across subprocess boundaries.",
+      "status": "planned",
+      "order": 8
+    },
+    {
+      "id": "1.1.9",
+      "title": "Limits, ulimit inheritance and FD exhaustion",
+      "chapter": "C03",
+      "prerequisites": [
+        "1.1.8"
+      ],
+      "mechanisms": "RLIMIT_NOFILE soft/hard, /proc/<pid>/limits, shell ulimit, systemd LimitNOFILE, global fs.file-max and file-nr, EMFILE vs ENFILE, leak and burst dynamics.",
+      "plannedExperiment": "In an isolated lab, lower soft limit and exhaust only test process FDs; observe failure with limit counter, restore environment and show effect of reopening resources.",
+      "failureTest": "Raise limits blindly without locating leak, assume root always escapes limits, or conflate file-system disk full with EMFILE.",
+      "evidence": "Limit before/after, FD counts over time, syscall error/errno, cleanup proof, resource consumption.",
+      "boundary": "Application connection pooling is Course 1; infrastructure diagnosis of inherited constraints is Course 3.",
+      "mastery": "Distinguish process limit from system-wide ceiling and defend mitigation versus permanent fix.",
+      "status": "planned",
+      "order": 9
+    },
+    {
+      "id": "1.1.10",
+      "title": "Socket and FD ownership across the PetClinic request path",
+      "chapter": "C03",
+      "prerequisites": [
+        "1.1.8",
+        "1.1.9"
+      ],
+      "mechanisms": "Listening sockets vs accepted connections, socket inode/FD ownership, connection state snapshot, port binding, shared listener possible, network namespace identification preview.",
+      "plannedExperiment": "Plan inspection of gateway listener (8080), customers (8081), and Config/Eureka ports; relate ss -lntp to lsof -p and /proc fd on a Linux host.",
+      "failureTest": "Treat a published host port as identical to the process's listening socket, mistake TIME_WAIT for an FD leak, or count sessions as files one-to-one.",
+      "evidence": "ss -lntp, lsof and /proc evidence with host/network-namespace labels; compare same PID consistently.",
+      "boundary": "Packet flow, SYN state and DNS belong to Cluster 1.3, Docker port mapping to Cluster 2.3.",
+      "mastery": "Explain why socket count and FD count may diverge and how to test port ownership safely.",
+      "status": "planned",
+      "order": 10
+    },
+    {
+      "id": "1.1.11",
+      "title": "Virtual memory, resident memory and page faults",
+      "chapter": "C04",
+      "prerequisites": [
+        "1.1.3"
+      ],
+      "mechanisms": "Virtual address space, mmap/brk basics, virtual size versus RSS/PSS, anonymous/file-backed pages, page cache, minor/major faults, shared memory accounting and /proc status/smaps_rollup.",
+      "plannedExperiment": "Compare resident and virtual measurements for a controlled memory allocator and a resting gateway JVM if available; annotate non-heap and page cache without internal JVM detour.",
+      "failureTest": "Assume VSZ is RAM used, treat cache as unreclaimable leak, or add per-process RSS to equal unique physical RAM.",
+      "evidence": "/proc/<pid>/status, smaps_rollup, ps RSS/VSZ, system memory summary with sampled intervals.",
+      "boundary": "Course 1 owns JVM heap/GC deep dive; relate OS counters to JVM only where necessary.",
+      "mastery": "Explain apparent memory growth under stable heap with multiple plausible hypotheses and discriminating counters.",
+      "status": "planned",
+      "order": 11
+    },
+    {
+      "id": "1.1.12",
+      "title": "Memory reclaim, pressure and OOM classification",
+      "chapter": "C04",
+      "prerequisites": [
+        "1.1.11"
+      ],
+      "mechanisms": "Reclaim, swap, page faults, PSI memory pressure, oom_score/oom_score_adj, global kernel OOM, cgroup OOM, JVM OutOfMemoryError and distinct termination evidence.",
+      "plannedExperiment": "In isolated bounded cgroup/VM, create controlled pressure and observe kernel logs and memory.events; compare with a JVM-thrown OOME case without exhausting host.",
+      "failureTest": "Assume every exit 137 proves OOM, or all OOM events originate in JVM heap; infer a leak from one snapshot.",
+      "evidence": "Kernel/journal OOM event, cgroup memory.events, service exit, max memory, pressure counters, command timestamps.",
+      "boundary": "Resource policy and throttling depth in 1.1.13; JVM tuning belongs to Course 1.",
+      "mastery": "Categorize OOM cause, reclaim state, kill victim and mitigation using independent kernel and application evidence.",
+      "status": "planned",
+      "order": 12
+    },
+    {
+      "id": "1.1.13",
+      "title": "cgroups v2 accounting, hierarchy and resource enforcement",
+      "chapter": "C04",
+      "prerequisites": [
+        "1.1.11",
+        "1.1.12"
+      ],
+      "mechanisms": "Unified hierarchy, cgroup membership from /proc/<pid>/cgroup, memory.current/max/high/events, cpu.stat, cpu.max, pids.current/max, io.stat and delegated control.",
+      "plannedExperiment": "Read an owned process's cgroup hierarchy, then in sandbox restrict memory/CPU/pids and measure counters; compare host memory availability to effective cgroup limit.",
+      "failureTest": "Assume cgroup scope and host scope are interchangeable, or memory.max exactly equals JVM -Xmx.",
+      "evidence": "cgroup path, controller files, before/after counters, kernel version, cgroup v1/v2 check.",
+      "boundary": "Container runtime namespace/cgroup creation is Cluster 2.2; here learn observer and enforcement semantics.",
+      "mastery": "Explain a process killed while host reports free memory, using hierarchical limit evidence.",
+      "status": "planned",
+      "order": 13
+    },
+    {
+      "id": "1.1.14",
+      "title": "CPU saturation, pressure, load averages and perf hypotheses",
+      "chapter": "C04",
+      "prerequisites": [
+        "1.1.3",
+        "1.1.13"
+      ],
+      "mechanisms": "Runnable tasks, CPU usage versus capacity, load average interpretation, context switches, CPU pressure and throttling, on-CPU sampling versus off-CPU waiting.",
+      "plannedExperiment": "Compare CPU-bound and sleep-bound test programs using ps/top, vmstat, /proc/pressure/cpu, cgroup cpu.stat; plan safe perf sample.",
+      "failureTest": "Assume low utilization proves no performance issue, or high load means CPU alone is bottleneck; use perf without permission/context safeguards.",
+      "evidence": "Time-aligned CPU/time/pressure/throttle metrics and evidence of runnable backlog with stated measurement resolution.",
+      "boundary": "Detailed kernel perf analysis and JVM profiler use are cross-reference, not mandatory detours.",
+      "mastery": "Propose at least two explanations for latency and a sequence of minimally invasive tests.",
+      "status": "planned",
+      "order": 14
+    },
+    {
+      "id": "1.1.15",
+      "title": "UID, GID, file modes, ownership, umask and traversal",
+      "chapter": "C05",
+      "prerequisites": [
+        "1.1.8"
+      ],
+      "mechanisms": "Effective/real UID and GID, supplementary groups, discretionary access control, owner/group/other permissions, directory execute traversal, umask, setuid distinctions and mounts.",
+      "plannedExperiment": "Create disposable owned files/dirs and restricted service user; show read versus traverse denial; compare service unit User= with shell identity.",
+      "failureTest": "Assume root inside a namespace is host root, file read bit grants directory traversal, or chmod always overrides ACL/mount policy.",
+      "evidence": "id, stat, namei -l, getfacl if installed, error/errno, directory metadata and mount options.",
+      "boundary": "Docker USER and Kubernetes securityContext are later applications; avoid premature container hardening lab.",
+      "mastery": "Explain a failed gateway config file read with identity, ownership and path traversal evidence.",
+      "status": "planned",
+      "order": 15
+    },
+    {
+      "id": "1.1.16",
+      "title": "Capabilities, privilege boundaries and syscall filtering preview",
+      "chapter": "C05",
+      "prerequisites": [
+        "1.1.15"
+      ],
+      "mechanisms": "Traditional root checks vs per-thread capabilities, permitted/effective/bounding/ambient sets, no_new_privs, seccomp overview, LSM placement and privilege escalation risks.",
+      "plannedExperiment": "Inspect CapEff/CapBnd from /proc/<pid>/status and controlled permission failure; map privileged bind or ptrace restrictions to correct authority.",
+      "failureTest": "Conflate effective UID 0 with unrestricted kernel privilege, assume seccomp implements filesystem ACLs, or test destructive ptrace on shared system.",
+      "evidence": "capsh/getpcaps where available, /proc status, kernel permission denial and remediation rationale.",
+      "boundary": "Full namespace/LSM/container security policy is in 2.2/2.4/4.4; conceptual boundary here.",
+      "mastery": "Differentiate DAC denial, missing capability, seccomp refusal and LSM policy as distinct hypotheses.",
+      "status": "planned",
+      "order": 16
+    },
+    {
+      "id": "1.1.17",
+      "title": "Namespaces: identity and isolation, not yet orchestration",
+      "chapter": "C05",
+      "prerequisites": [
+        "1.1.2",
+        "1.1.16"
+      ],
+      "mechanisms": "Namespace families PID, mount, network, UTS, IPC, user, cgroup and time, /proc/<pid>/ns handles, setns/unshare at concept level, nested PID numbering and mount view differences.",
+      "plannedExperiment": "Compare symbolic namespace IDs for host process and sandbox child where permitted; diagram which resources each namespace changes and what remains shared.",
+      "failureTest": "Assume all namespaces are security boundaries, namespace creates own kernel, or host PID always visible inside namespace.",
+      "evidence": "readlink /proc/*/ns/* outputs, process identity contextualized by namespace, permission and host context.",
+      "boundary": "Deeper mechanics of container runtime creation belongs to Cluster 2.2; network namespace packet paths to 1.4/2.3.",
+      "mastery": "Explain why two observers can report different PIDs for one task without contradiction.",
+      "status": "planned",
+      "order": 17
+    },
+    {
+      "id": "1.1.18",
+      "title": "procfs as a structured but transient evidence surface",
+      "chapter": "C06",
+      "prerequisites": [
+        "1.1.2",
+        "1.1.11",
+        "1.1.13"
+      ],
+      "mechanisms": "/proc hierarchy, /proc/<pid>/status/stat/cmdline/environ/fd/task/limits/cgroup, procfs permissions, races, PID reuse, atomicity limits and snapshots.",
+      "plannedExperiment": "Create evidence collection plan for gateway process metadata while preserving sensitive environment variables; correlate timestamps and process starttime.",
+      "failureTest": "Treat one /proc read as an atomic full process snapshot, expose secrets from /proc environ, or ignore rapid process exit.",
+      "evidence": "Sanitized /proc keys, ps/process starttime, timestamps, access errors and redaction log.",
+      "boundary": "Further JVM observability tools belong to Course 1; kernel interfaces are course focus.",
+      "mastery": "Produce a safe process evidence bundle with provenance and no leaked secrets.",
+      "status": "planned",
+      "order": 18
+    },
+    {
+      "id": "1.1.19",
+      "title": "strace: syscall timelines and permission-safe diagnosis",
+      "chapter": "C06",
+      "prerequisites": [
+        "1.1.1",
+        "1.1.18"
+      ],
+      "mechanisms": "ptrace attach permissions, strace -f -tt -T -e trace filters, syscall entry/exit, errno, signal and file/network trace categories, observer overhead and lost context.",
+      "plannedExperiment": "Trace a disposable subprocess reading a file, waiting on I/O and exiting; plan read-only gateway strace only with explicit safe context.",
+      "failureTest": "Confuse strace time with application latency, assume attaching in production is zero-cost, or parse errno as business-level exception.",
+      "evidence": "Trace sample, command, PID, kernel version, overhead estimate, filter rationale and hypothesized syscall cause.",
+      "boundary": "Network handshake deep analysis later; strace is an evidence tool, not complete packet capture.",
+      "mastery": "Translate a concrete syscall error to an OS-layer hypothesis with at least one corroborating probe.",
+      "status": "planned",
+      "order": 19
+    },
+    {
+      "id": "1.1.20",
+      "title": "journald and timeline reconstruction across service restarts",
+      "chapter": "C06",
+      "prerequisites": [
+        "1.1.6",
+        "1.1.18"
+      ],
+      "mechanisms": "systemd-journald metadata, unit/PID/boot IDs, realtime versus monotonic timestamps, journalctl -u --since -o, rate limits, persistent vs volatile storage and missing-log traps.",
+      "plannedExperiment": "Correlate controlled supervised test service restarts, exit statuses and app log entries; construct incident timeline without assuming log order across hosts.",
+      "failureTest": "Assume no journal entry means no event, or compare wall-clock timestamps from skewed systems as if exact.",
+      "evidence": "journalctl with _BOOT_ID/_PID/unit fields, service status and timeline with uncertainty/error bars.",
+      "boundary": "Distributed log aggregation in Cluster 7.1; this part is local host diagnostics.",
+      "mastery": "Produce an incident timeline and explicitly explain observational gaps.",
+      "status": "planned",
+      "order": 20
+    },
+    {
+      "id": "1.1.21",
+      "title": "perf and layered diagnosis: counters, samples and corroboration",
+      "chapter": "C06",
+      "prerequisites": [
+        "1.1.3",
+        "1.1.14",
+        "1.1.19"
+      ],
+      "mechanisms": "perf stat counters vs perf record sampling, CPU cycles/instructions, sampling bias, symbols and frame pointers, syscalls vs scheduler events, permissions (perf_event_paranoid), observer effect.",
+      "plannedExperiment": "In an isolated Linux VM, profile CPU-only disposable test, compare with blocking test, triangulate ps/pressure and sampled perf output.",
+      "failureTest": "Claim sampled stack proves wall time, compare percentage across incompatible sampling conditions, or demand privileged perf on shared machines.",
+      "evidence": "Exact perf command, permissions/denials, sample counts, CPU model, duration, CPU vs wall time and alternate hypothesis.",
+      "boundary": "JVM async-profiler and GC profiling stay in Course 1; Cluster 7.1 covers production telemetry pipeline.",
+      "mastery": "Select least-invasive diagnostic order with defensible escalation to perf/strace.",
+      "status": "planned",
+      "order": 21
+    },
+    {
+      "id": "1.1.22",
+      "title": "Reproducible PetClinic gateway host execution baseline",
+      "chapter": "C07",
+      "prerequisites": [
+        "1.1.7",
+        "1.1.10",
+        "1.1.18"
+      ],
+      "mechanisms": "JDK/Maven/environment inventory, repo commit and config-service external SHA provenance, dependency startup ordering, gateway listener/process map, health signals and diagnostics safeguards.",
+      "plannedExperiment": "Plan a Linux-host baseline for spring-petclinic-api-gateway with Config Server and Eureka; optional GenAI disabled; capture process tree, FD counts, memory and startup checkpoints.",
+      "failureTest": "Assume README startup success, hide an upstream config error, use secret-bearing logs or infer readiness from open port alone.",
+      "evidence": "Pinned commit, exact boot logs, Java/Maven/systemd versions, sanitizer, gateway HTTP probe, screenshot only after real run.",
+      "boundary": "No PetClinic changes in V0.2. Code/config edits begin only during subsequent lesson execution with verification.",
+      "mastery": "Write an executable runbook that another engineer could follow, with stop and cleanup instructions.",
+      "status": "planned",
+      "order": 22
+    },
+    {
+      "id": "1.1.23",
+      "title": "Safe Linux fault game day: restart, FD, memory and blocked work",
+      "chapter": "C07",
+      "prerequisites": [
+        "1.1.9",
+        "1.1.12",
+        "1.1.20",
+        "1.1.21"
+      ],
+      "mechanisms": "Hypothesis design, fault isolation, blast radius, signal test, FD exhaustion, cgroup OOM, CPU contention, supervisor restart, rollback and repeatability.",
+      "plannedExperiment": "Specify four disposable sandbox incidents, runbook guardrails, before/after observations, rollback and decision criteria; later apply selected safe scenarios to gateway.",
+      "failureTest": "Kill production PID, exhaust host-wide resources, treat a process restart as recovery or conflate OOM and manual SIGKILL.",
+      "evidence": "Hypothesis/evidence matrix, run ID, executor, OS kernel, cgroup limits, artifacts, cleanup confirmation and failure classification.",
+      "boundary": "No actual faults injected in blueprint. Later labs require explicit environment and permission safety checks.",
+      "mastery": "Differentiate at least four superficially similar incidents with minimal, discriminating evidence.",
+      "status": "planned",
+      "order": 23
+    },
+    {
+      "id": "1.1.24",
+      "title": "Staff-level incident diagnosis, architecture judgment and handoff",
+      "chapter": "C07",
+      "prerequisites": [
+        "1.1.22",
+        "1.1.23"
+      ],
+      "mechanisms": "Differential diagnosis, confidence levels, uncertainty, runbook design, risk assessment, SLO blast radius, supervision/limit trade-offs and knowledge transfer to containers.",
+      "plannedExperiment": "Design mock incident review: gateway exits sporadically, increased FD count, OOM-like exit, retry bursts; propose triage, rollback and next-step infrastructure decisions.",
+      "failureTest": "Make a confident assertion from one graph, skip counterfactual testing, or optimize one service at expense of wider risk.",
+      "evidence": "Evidence chain from raw observation to causal statement, architecture decision record, mitigation vs permanent fix and operator handoff.",
+      "boundary": "Cross-links forward to container lifecycle 2.2, scheduling 3.3, SRE 7.2 without teaching those full clusters here.",
+      "mastery": "Defend diagnosis before an adversarial panel and explicitly identify evidence that would change the recommendation.",
+      "status": "planned",
+      "order": 24
+    }
+  ],
+  "conceptGraph": [
+    [
+      "1.1.1",
+      "1.1.2"
+    ],
+    [
+      "1.1.2",
+      "1.1.3"
+    ],
+    [
+      "1.1.2",
+      "1.1.4"
+    ],
+    [
+      "1.1.4",
+      "1.1.5"
+    ],
+    [
+      "1.1.5",
+      "1.1.6"
+    ],
+    [
+      "1.1.6",
+      "1.1.7"
+    ],
+    [
+      "1.1.2",
+      "1.1.8"
+    ],
+    [
+      "1.1.8",
+      "1.1.9"
+    ],
+    [
+      "1.1.9",
+      "1.1.10"
+    ],
+    [
+      "1.1.3",
+      "1.1.11"
+    ],
+    [
+      "1.1.11",
+      "1.1.12"
+    ],
+    [
+      "1.1.12",
+      "1.1.13"
+    ],
+    [
+      "1.1.13",
+      "1.1.14"
+    ],
+    [
+      "1.1.8",
+      "1.1.15"
+    ],
+    [
+      "1.1.15",
+      "1.1.16"
+    ],
+    [
+      "1.1.16",
+      "1.1.17"
+    ],
+    [
+      "1.1.13",
+      "1.1.18"
+    ],
+    [
+      "1.1.18",
+      "1.1.19"
+    ],
+    [
+      "1.1.6",
+      "1.1.20"
+    ],
+    [
+      "1.1.14",
+      "1.1.21"
+    ],
+    [
+      "1.1.7",
+      "1.1.22"
+    ],
+    [
+      "1.1.21",
+      "1.1.23"
+    ],
+    [
+      "1.1.23",
+      "1.1.24"
+    ]
+  ]
+}

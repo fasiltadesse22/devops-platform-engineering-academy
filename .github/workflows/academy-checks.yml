@@ -23,3 +23,5 @@ jobs:
         run: npm run lint
       - name: Curriculum data checks
         run: npm test
+      - name: Desktop browser smoke test
+        run: npm run test:e2e

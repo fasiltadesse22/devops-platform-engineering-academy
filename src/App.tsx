@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
-import { Activity, ArrowLeft, ArrowRight, BookOpenText, CheckCircle2, ChevronDown, ChevronRight, CircleHelp, ClipboardList, Cloud, Compass, ExternalLink, FileText, GitBranch, Layers, ListTree, Menu, Network, Search, Server, ShieldCheck, X } from 'lucide-react';
+import { Activity, ArrowLeft, ArrowRight, BookOpenText, CheckCircle2, ChevronDown, ChevronRight, CircleHelp, ClipboardList, Compass, ExternalLink, FileText, Layers, Menu, Network, Search, Server, ShieldCheck, X } from 'lucide-react';
 import { allClusters, getCluster, getPhase, roadmap, type Cluster } from './roadmap';
 import masterRoadmap from '../docs/roadmap/MASTER_ROADMAP_V1.md?raw';
 import traceability from '../docs/roadmap/COVERAGE_TRACEABILITY_MATRIX_V1.md?raw';

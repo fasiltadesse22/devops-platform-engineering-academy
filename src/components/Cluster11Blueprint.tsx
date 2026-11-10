@@ -45,7 +45,7 @@ const guide = [
   { title: 'Collect provenance and counterfactuals', text: 'Record environment, process start identity, cgroup path, timestamp and commands. Explain what evidence would reject your hypothesis.' },
   { title: 'Separate blueprint from execution', text: 'This academy stage supplies experiment contracts, not runtime output. No PetClinic process was started, stopped or altered here.' }
 ];
-export default function Cluster11Blueprint() {
+export default function Cluster11Blueprint({onOpenLesson}:{onOpenLesson:()=>void}) {
   const [mode,setMode] = useState<Page>('explore');
   const [activeChapter,setActiveChapter] = useState('C01');
   const [activePart,setActivePart] = useState('1.1.1');
@@ -78,12 +78,12 @@ export default function Cluster11Blueprint() {
       </section>
 
       <section className="bp-reader" aria-label="Chapter and part blueprints">
-        <div className="bp-reader-nav"><div className="bp-reader-heading"><span>CHAPTER {chapter.id}</span><strong>{chapter.title}</strong></div>{chapter.parts.map(id=>{const part=data.parts.find(p=>p.id===id)!;return <button key={id} className={selected.id===id?'active':''} onClick={()=>choosePart(id)}><span>{id}</span><strong>{part.title}</strong><ChevronRight size={15}/></button>})}<div className="bp-reader-footer"><span>Blueprint available</span><span>No lessons executed</span></div></div>
+        <div className="bp-reader-nav"><div className="bp-reader-heading"><span>CHAPTER {chapter.id}</span><strong>{chapter.title}</strong></div>{chapter.parts.map(id=>{const part=data.parts.find(p=>p.id===id)!;return <button key={id} className={selected.id===id?'active':''} onClick={()=>choosePart(id)}><span>{id}</span><strong>{part.title}</strong><ChevronRight size={15}/></button>})}<div className="bp-reader-footer"><span>Blueprint available</span><span>Part 1.1.1 authored · next parts planned</span></div></div>
         <article className="bp-part-contract">
           <div className="bp-kicker">PART {selected.id} · LEARNING SCOPE CONTRACT</div>
           <h2>{selected.title}</h2>
           <p className="bp-lead">{chapter.question}</p>
-          <div className="bp-status"><span>PLANNED</span> Exact lesson content, code experiments and observed evidence will be created during part execution.</div>
+          {selected.id==='1.1.1'?<div className="bp-status"><span>LESSON AUTHORED</span> Full learning manuscript, interactive models and bounded Linux evidence now available. PetClinic runtime remains unverified. <button className="bp-cluster-access" onClick={onOpenLesson}>Study complete Part 1.1.1 lesson <ArrowRight size={16}/></button></div>:<div className="bp-status"><span>PLANNED</span> Exact lesson content, code experiments and observed evidence will be created during part execution.</div>}
           <div className="bp-sections">
             <section><h3><Layers size={17}/> Internal mechanisms</h3><p>{selected.mechanisms}</p></section>
             <section><h3><Terminal size={17}/> Planned experiment · not executed</h3><p>{selected.plannedExperiment}</p></section>

@@ -10,7 +10,9 @@
 **Project decision:** no artificial PetClinic business/controller modification; Linux kernel task-state behavior is more directly verifiable in the companion lab.  
 **Remaining gaps:** no actual gateway startup, no D-state induction, no production scheduling policy trace, no request span evidence, no cgroup throttling measurement.  
 **Status:** Parts 1.1.1–1.1.3 authored/available, Parts 1.1.4–1.1.24 planned. Human learner mastery unassessed.  
-**Integration and CI:** pending actual feature PR verification; record confirmed results after execution.  
+**Integration:** [PR #7](https://github.com/fasiltadesse22/devops-platform-engineering-academy/pull/7) merged into `main` as squash commit `30dbf2b4d3f4d970dd79873150fa39ffd08a8548`.  
+**Verified quality gate:** [GitHub Actions run 42884552386](https://github.com/fasiltadesse22/devops-platform-engineering-academy/actions/runs/42884552386) succeeded: TypeScript/Vite production build, lint, unit/curriculum tests, Part 1.1.1 Linux exec lab, Part 1.1.2 native-thread identity lab, Part 1.1.3 bounded CPU/wait/latency lab, standalone Java step, and desktop Chromium browser checks. Earlier candidate runs failed on a text assertion and on browser tests assuming collapsed Chapter C02 was expanded; both were corrected before merge.  
+**Evidence boundary:** successful CI does not imply actual PetClinic gateway runtime, a kernel D-state experiment, real HTTP p99, or independent human mastery.  
 **Next scope:** Part 1.1.4 — Signals, termination and observable exit outcomes.
 
 ---

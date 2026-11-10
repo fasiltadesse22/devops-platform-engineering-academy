@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react';
-import ReactMarkdown from 'react-markdown';
-import remarkGfm from 'remark-gfm';
+import StudyMarkdown from './StudyMarkdown';
 import { AlertTriangle, ArrowRight, BookOpenText, CheckCircle2, ChevronDown, ChevronRight, ClipboardCheck, FileText, GitBranch, Layers, ListTree, Search, Server, ShieldAlert, Terminal } from 'lucide-react';
 import data from '../data/cluster11Blueprint.json';
 import fullBlueprint from '../../docs/blueprints/CLUSTER_1_1_LINUX_EXECUTION_BLUEPRINT_V1.md?raw';
@@ -84,7 +83,7 @@ export default function Cluster11Blueprint({onOpenLesson,initialPart='1.1.1',foc
       <div className="bp-switch" role="group" aria-label="Blueprint reading mode"><button className={mode==='explore'?'selected':''} onClick={()=>setMode('explore')}><ListTree size={16}/> Interactive explorer</button><button className={mode==='source'?'selected':''} onClick={()=>setMode('source')}><FileText size={16}/> Full authoritative blueprint</button></div>
     </header>
 
-    {mode==='source'?<section className="bp-source"><div className="bp-source-header"><span><FileText size={16}/> Complete source document</span><span>{fullBlueprint.split('\n').length.toLocaleString()} lines · no abridgement</span></div><div className="markdown"><ReactMarkdown remarkPlugins={[remarkGfm]}>{fullBlueprint}</ReactMarkdown></div></section>:<>
+    {mode==='source'?<section className="bp-source"><div className="bp-source-header"><span><FileText size={16}/> Complete source document</span><span>{fullBlueprint.split('\n').length.toLocaleString()} lines · no abridgement</span></div><StudyMarkdown content={fullBlueprint} className="blueprint-source-prose"/></section>:<>
       <section className="bp-overview" aria-label="Blueprint learning path">
         <div className="bp-section-head"><div><span className="bp-kicker">DEPENDENCY-FIRST DESIGN</span><h2>Seven chapters, one causal learning path</h2></div><span className="bp-planned-label">Scope ready · lessons planned</span></div>
         <div className="bp-chapter-rail">{data.chapters.map((ch,i)=><button key={ch.id} aria-pressed={activeChapter===ch.id} onClick={()=>chooseChapter(ch.id)} className={'bp-chapter-tile '+(ch.id===activeChapter?'active':'')}><span className="bp-chapter-number">{String(i+1).padStart(2,'0')}</span><span className="bp-chapter-name">{ch.title}</span><span className="bp-chapter-parts">{ch.parts.length} parts <ChevronRight size={14}/></span></button>)}</div>

@@ -31,3 +31,24 @@
 .bp-flow-dependencies button:hover{text-decoration:underline}
 @media(max-width:960px){.bp-flow-sections{grid-template-columns:1fr}}
 @media(max-width:650px){.bp-flow-reader{padding:17px}.bp-flow-title{flex-direction:column;gap:0}.bp-flow-title h3{margin-bottom:9px}.bp-flow-status{margin-bottom:14px}}
+
+/* Make the complete blueprint a readable technical syllabus, not a dense data grid. */
+.bp-flow-reader{background:var(--surface);padding:clamp(25px,3.4vw,45px)}
+.bp-flow-intro{max-width:790px;margin-bottom:46px}
+.bp-flow-intro h2{font-size:clamp(23px,2.7vw,31px);line-height:1.36}
+.bp-flow-intro p{font-size:15px;line-height:1.85}
+.bp-flow-chapter{margin-top:60px;padding-top:32px}
+.bp-flow-chapter-head{max-width:790px;margin-bottom:35px}
+.bp-flow-chapter-head h2{font-size:clamp(25px,2.7vw,33px);line-height:1.34;letter-spacing:-.035em}
+.bp-flow-chapter-head p{font-size:15px;line-height:1.87;margin:15px 0 18px}
+.bp-flow-outcome{font-size:14px;line-height:1.75;padding:17px 20px}
+.bp-flow-part{max-width:870px;margin:0 auto 25px;padding:clamp(22px,3vw,35px);background:var(--surface-alt);border-color:var(--outline)}
+.bp-flow-title h3{font-size:clamp(19px,2vw,25px);max-width:690px;line-height:1.42}
+.bp-flow-sections{grid-template-columns:1fr;max-width:790px;margin:18px auto 0;gap:12px}
+.bp-flow-sections section{background:var(--surface);padding:18px 21px;border-left:3px solid var(--outline-strong)}
+.bp-flow-sections section:first-child{border-left-color:var(--accent-line)}
+.bp-flow-sections h4{font-size:14px;margin-bottom:9px;font-family:'Plus Jakarta Sans',sans-serif;letter-spacing:-.01em}
+.bp-flow-sections p{font-size:14.5px;line-height:1.86;color:var(--ink-soft)}
+.bp-flow-dependencies{max-width:790px;margin:22px auto 0;padding-top:17px;line-height:1.75}
+.bp-source .study-prose{max-width:960px;padding:clamp(23px,3vw,45px);font-size:15.5px;line-height:1.88}
+@media(max-width:680px){.bp-flow-reader{padding:18px}.bp-flow-part{padding:19px}.bp-flow-sections section{padding:15px}.bp-flow-sections p{font-size:14px}}

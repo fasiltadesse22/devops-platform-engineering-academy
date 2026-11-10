@@ -1,3 +1,9 @@
+# Academy reading-design checkpoint V0.5 — editorial technical learning
+
+**Date:** 2026-11-10. Improved readability of continuously rendered technical content without changing course scope. Shared Markdown presentation now distinguishes sections, paragraphs, technical notes, labs, code diagrams, lists, and tables through typography and semantic colors in both themes. The condensed definition paragraph in Part 1.1.1 was reformatted into five separate existing definitions; no conceptual content intentionally removed. All roadmap, blueprint, manuscript, experiments and sidebar navigation remain. PetClinic unchanged. Verification and integration references will be recorded in the PR.
+
+---
+
 # UI checkpoint V0.4 — expandable tree, continuous reading and theme
 
 **Date:** 2026-11-10. The React academy has a left-sidebar Phase → Cluster → Chapter → Part → Lesson-section tree, full continuous Part 1.1.1 reading, continuous blueprint part specifications, persistent dark/light appearance and improved type hierarchy. No curriculum text has been removed and no additional lessons are claimed. PetClinic remains unchanged. [PR #4](https://github.com/fasiltadesse22/devops-platform-engineering-academy/pull/4) merged into `main` (squash commit `9481ca2801a7f8861a74f99eeedb75e5b969a9e0`). [GitHub Actions run 42823800255](https://github.com/fasiltadesse22/devops-platform-engineering-academy/actions/runs/42823800255) passed TypeScript/Vite production build, lint, curriculum tests, isolated Linux lab and desktop Chromium smoke checks for the sidebar hierarchy, continuous reading, and theme persistence. Dark and light screenshots are attached to that workflow run.

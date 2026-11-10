@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import ReactMarkdown from 'react-markdown';
-import remarkGfm from 'remark-gfm';
+import StudyMarkdown from './StudyMarkdown';
 import { Activity, ArrowLeft, ArrowRight, BookOpenText, CheckCircle2, ChevronRight, ClipboardList, Code2, ExternalLink, FileText, GitBranch, Network, PlayCircle, ShieldCheck, TerminalSquare, TriangleAlert } from 'lucide-react';
 import { lesson111Manuscript as manuscript, lesson111Sections as sections } from '../lesson111Sections';
 import evidence from '../../evidence/cluster-1-1/part-1-1-1/EXECUTION_EVIDENCE_V1.md?raw';
@@ -39,7 +38,7 @@ const levels=[
 {id:'application',label:'Application readiness',description:'Even after the kernel successfully installs a Java image, services must initialize and respond.'}
 ];
 const sources=[{name:'C launcher source',text:launcherSource},{name:'C target source',text:targetSource},{name:'Safe runner script',text:runnerSource}];
-function Markdown({value}:{value:string}) {return <div className="markdown l111-markdown"><ReactMarkdown remarkPlugins={[remarkGfm]}>{value}</ReactMarkdown></div>}
+function Markdown({value}:{value:string}) {return <StudyMarkdown content={value} className="l111-markdown"/>;}
 export default function Lesson111({sectionRequest,onSectionVisible}:{sectionRequest?:{id:string;nonce:number};onSectionVisible?:(id:string)=>void}){
   const [mode,setMode]=useState<Mode>('guide');
   const activeSectionRef=useRef('lesson111-section-0');
@@ -97,11 +96,24 @@ export default function Lesson111({sectionRequest,onSectionVisible}:{sectionRequ
       </div>
     </header>
     {mode==='guide'&&<article className="l111-reading l111-continuous" aria-label="Continuous lesson reader">
-      <div className="l111-reading-label">CONTINUOUS READING · ALL {sections.length} SECTIONS · UNABRIDGED SOURCE</div>
-      {sections.map((section,index)=><section key={section.id} id={section.id} className="l111-document-section" aria-label={section.title}>
-        <Markdown value={section.markdown}/>
-        {index<sections.length-1&&<div className="l111-section-divider"><span>{String(index+1).padStart(2,'0')} / {String(sections.length-1).padStart(2,'0')}</span><span>Continue reading</span></div>}
-      </section>)}
+      <div className="l111-reading-intro">
+        <span className="l111-reading-label">YOUR READING EDITION · COMPLETE TECHNICAL MANUSCRIPT</span>
+        <h2>Explore each mechanism with clarity.</h2>
+        <p>All {sections.length} sections appear in one uninterrupted reading flow. Navigate using the course tree; examples, diagrams, evidence and assessment stay in their original learning order.</p>
+        <div className="l111-reading-track"><span>Foundations</span><span>Execution mechanisms</span><span>Experiments</span><span>Engineering judgment</span></div>
+      </div>
+      {sections.map((section,index)=>{
+        const body=index===0?section.markdown:section.markdown.replace(/^## \d+\.\s+[^\n]+\n\n?/,'');
+        const kind=index===0?'Orientation':index<=2?'Foundations':index<=8?'Mechanisms':index<=10?'Project and lab setup':index<=15?'Practical labs':'Engineering mastery';
+        return <section key={section.id} id={section.id} className={'l111-document-section l111-essay-section '+(index===0?'l111-orientation':'')} aria-label={section.title}>
+          {index>0?<header className="l111-essay-heading">
+            <span className="l111-essay-number">{String(section.number).padStart(2,'0')}</span>
+            <div><span className="l111-essay-kind">{kind} · Part 1.1.1</span><h2>{section.title}</h2></div>
+          </header>:<span className="l111-essay-kind">Before you begin</span>}
+          <Markdown value={body}/>
+          {index<sections.length-1&&<div className="l111-section-divider"><span>{String(index+1).padStart(2,'0')} / {String(sections.length-1).padStart(2,'0')}</span><span>Continue reading</span></div>}
+        </section>;
+      })}
       <div className="l111-finish-reading"><BookOpenText size={20}/><div><strong>All sections are available without page switching.</strong><p>Use the expandable course tree on the left to jump to any section. Reading position is not a mastery score.</p></div></div>
     </article>}
     {mode==='source'&&<section className="l111-full"><div className="l111-subhead"><div><span className="l111-kicker">SINGLE SOURCE OF TRUTH</span><h2>Entire lesson, no sections omitted</h2></div><span>{manuscript.split('\n').length} source lines</span></div><Markdown value={manuscript}/></section>}

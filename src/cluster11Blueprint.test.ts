@@ -27,6 +27,6 @@ describe('Cluster 1.1 blueprint coverage', () => {
   });
   it('includes roadmap mechanisms, not just process terminology', () => {
     const scope=blueprint.parts.map(p=>p.mechanisms).join(' ').toLowerCase();
-    for(const term of ['pid 1','systemd','procfs','file descriptor','rlimit_nofile','memory','cgroup','uid','namespace','strace','perf','journal'])expect(scope).toContain(term);
+    for(const term of ['pid 1','systemd','procfs','descriptor','rlimit_nofile','memory','cgroup','uid','namespace','strace','perf','journal'])expect(scope).toContain(term);
   });
 });

@@ -2,9 +2,9 @@
   "version": "1.0",
   "cluster": "1.1",
   "title": "Linux Execution and Diagnostic Primitives",
-  "academyVersion": "0.6",
+  "academyVersion": "0.7",
   "petclinicBaseline": "e8b747ab522721076cacb5cf688eb8a54ba8c5c9",
-  "status": "blueprint-available-two-lessons-authored",
+  "status": "blueprint-available-three-lessons-authored",
   "chapters": [
     {
       "id": "C01",
@@ -152,7 +152,7 @@
       "evidence": "Time-correlated state/CPU/threads counts, measurement interval, context-switch changes and observed queue symptoms.",
       "boundary": "Keep deep scheduler policies and JVM executor design for their dedicated areas; focus on observable kernel state.",
       "mastery": "Distinguish CPU contention from waiting with at least two independent signals and uncertainty limits.",
-      "status": "planned",
+      "status": "available",
       "order": 3
     },
     {

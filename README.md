@@ -21,6 +21,7 @@ Open **http://localhost:5173/** in a desktop browser. It contains the full maste
 npm run build
 npm run lint
 npm test
+npm run test:e2e  # requires installed Google Chrome
 npm run preview
 ```
 

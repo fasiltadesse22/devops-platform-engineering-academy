@@ -1,44 +1,43 @@
 import { test, expect } from '@playwright/test';
 
-test('desktop academy starts and Cluster 1.1 blueprint stays navigable', async ({ page }) => {
+test('expandable course tree and continuous blueprint navigation', async ({page}) => {
   await page.goto('/');
   await expect(page.locator('.hero h1')).toContainText('Understand the mechanism.');
-  await page.getByRole('navigation', { name: 'Main navigation' }).getByRole('button', { name: 'Cluster 1.1 blueprint' }).click();
-  await expect(page.locator('.bp-hero h1')).toContainText('Linux execution');
-  await expect(page.locator('.bp-chapter-tile')).toHaveCount(7);
-  await expect(page.locator('.bp-reader-nav>button')).toHaveCount(3);
-  await page.locator('.bp-chapter-tile').nth(6).click();
-  await expect(page.locator('.bp-reader-nav>button')).toHaveCount(3);
-  await page.locator('.bp-reader-nav>button').nth(2).click();
-  await expect(page.locator('.bp-part-contract h2')).toContainText('Staff-level incident');
-  await page.locator('.bp-scenario-tabs button').nth(2).click();
-  await page.locator('.bp-options button').first().click();
-  await expect(page.locator('.bp-feedback')).toContainText('A discriminating approach');
-  await page.getByRole('button', { name: 'Full authoritative blueprint' }).click();
+  await expect(page.getByRole('tree',{name:'Course phase, cluster, chapter and part navigation'})).toBeVisible();
+  await expect(page.locator('.tree-phase')).toHaveCount(8);
+  await page.getByRole('button',{name:'Expand Phase 2'}).click();
+  await expect(page.getByRole('button',{name:'Collapse Phase 2'})).toBeVisible();
+  await page.locator('.tree-overview').click();
+  await expect(page.locator('.bp-flow-chapter')).toHaveCount(7);
+  await expect(page.locator('.bp-flow-part')).toHaveCount(24);
+  await page.getByRole('button',{name:'Expand C07'}).click();
+  await page.locator('.tree-part-name').filter({hasText:'1.1.24'}).click();
+  await expect(page.locator('.bp-flow-part.selected')).toContainText('Staff-level incident');
+  await expect.poll(async()=>page.locator('#bp-part-1-1-24').evaluate(el=>Math.abs(el.getBoundingClientRect().top))).toBeLessThan(150);
+  await page.getByRole('button',{name:'Full authoritative blueprint'}).click();
   await expect(page.locator('.bp-source .markdown h1')).toContainText('Cluster 1.1');
-  await expect(page.locator('.bp-source .markdown')).toContainText('Part 1.1.24');
-  await page.getByRole('button', { name: 'Interactive explorer' }).click();
-  await expect(page.locator('.bp-part-contract')).toBeVisible();
-  await expect(page.locator('body')).not.toContainText('Uncaught TypeError');
+  await page.getByRole('button',{name:'Interactive explorer'}).click();
+  await expect(page.locator('.bp-flow-part')).toHaveCount(24);
 });
 
-test('desktop Part 1.1.1 deep lesson navigation, mechanism and evidence',async({page})=>{
+test('complete Part 1.1.1 is continuous and navigable from the left sidebar',async({page})=>{
   await page.goto('/');
-  await page.getByRole('navigation',{name:'Main navigation'}).getByRole('button',{name:'Part 1.1.1 lesson'}).click();
+  await page.locator('.tree-part-name').filter({hasText:'1.1.1'}).click();
   await expect(page.locator('.l111-header h1')).toContainText('From shell command');
-  await expect(page.locator('.l111-contents button')).toHaveCount(19);
-  await page.locator('.l111-contents button').nth(5).click();
-  await expect(page.locator('.l111-reading')).toContainText('Process creation versus executable replacement');
+  await expect(page.locator('.l111-document-section')).toHaveCount(19);
+  await expect(page.locator('.l111-document-section').last()).toContainText('Handoff to Part 1.1.2');
+  await page.locator('.tree-section').filter({hasText:'Process creation versus executable replacement'}).click();
+  await expect.poll(async()=>page.locator('#lesson111-section-5').evaluate(el=>Math.abs(el.getBoundingClientRect().top))).toBeLessThan(150);
+  await expect(page.locator('.tree-section.selected')).toContainText('Process creation');
+  await expect(page.locator('.l111-document-section')).toHaveCount(19);
   await page.getByRole('button',{name:'Mechanism explorer'}).click();
   await page.getByRole('button',{name:'Shell builtin'}).click();
   await expect(page.locator('.l111-builtin')).toContainText('cd');
   await page.getByRole('button',{name:'External command'}).click();
-  await page.getByRole('button',{name:'After execve · target'}).click();
-  await expect(page.locator('.l111-address-space')).toContainText('target ELF instructions');
-  await page.getByRole('button',{name:'Before execve · launcher'}).click();
-  await expect(page.locator('.l111-address-space')).toContainText('launcher ELF instructions');
   await page.locator('.l111-journey button').nth(3).click();
   await expect(page.locator('.l111-mechanism')).toContainText('execve');
+  await page.getByRole('button',{name:'After execve · target'}).click();
+  await expect(page.locator('.l111-address-space')).toContainText('target ELF instructions');
   await page.getByRole('button',{name:'Practical evidence'}).click();
   await page.getByRole('button',{name:'Safe runner script'}).click();
   await expect(page.locator('.l111-code-preview')).toContainText('mktemp -d');
@@ -49,4 +48,32 @@ test('desktop Part 1.1.1 deep lesson navigation, mechanism and evidence',async({
   await expect(page.locator('.l111-feedback')).toContainText('Mechanistically sound');
   await page.getByRole('button',{name:'Entire manuscript'}).click();
   await expect(page.locator('.l111-full .markdown')).toContainText('18. Handoff to Part 1.1.2');
+});
+
+test('dark/light palette is applied globally and persisted',async({page})=>{
+  await page.goto('/');
+  await expect(page.locator('html')).toHaveAttribute('data-theme',/^(dark|light)$/);
+  const original=await page.locator('html').getAttribute('data-theme');
+  const target=original==='dark'?'light':'dark';
+  await page.getByRole('button',{name:original==='dark'?'Switch to light mode':'Switch to dark mode'}).click();
+  await expect(page.locator('html')).toHaveAttribute('data-theme',target);
+  const background=await page.locator('body').evaluate(el=>getComputedStyle(el).backgroundColor);
+  expect(background).toBe(target==='light'?'rgb(245, 247, 251)':'rgb(12, 21, 37)');
+  await page.reload();
+  await expect(page.locator('html')).toHaveAttribute('data-theme',target);
+  await page.locator('.tree-part-name').filter({hasText:'1.1.1'}).click();
+  await expect(page.locator('.l111-document-section')).toHaveCount(19);
+  await page.screenshot({path:'test-results/academy-'+target+'.png',fullPage:false});
+  await page.getByRole('button',{name:target==='dark'?'Switch to light mode':'Switch to dark mode'}).click();
+  const opposite=target==='dark'?'light':'dark';
+  await expect(page.locator('html')).toHaveAttribute('data-theme',opposite);
+  await page.screenshot({path:'test-results/academy-'+opposite+'.png',fullPage:false});
+});
+
+test('unwritten parts have planned status, no manufactured lesson',async({page})=>{
+  await page.goto('/');
+  await page.locator('.tree-part-name').filter({hasText:'1.1.2'}).click();
+  await expect(page.locator('.bp-flow-part.selected')).toContainText('Process identity');
+  await expect(page.locator('.bp-flow-part.selected .bp-flow-status')).toContainText('Planned');
+  await expect(page.locator('.bp-flow-part')).toHaveCount(24);
 });

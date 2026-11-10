@@ -1,6 +1,6 @@
 # Production DevOps, Cloud & Platform Engineering Academy
 
-React + TypeScript interactive learning academy (V0.3) for comprehensive Linux, infrastructure networking, Docker, Kubernetes, AWS/EKS, Terraform, GitOps, SRE, security and platform engineering.
+React + TypeScript interactive learning academy (V0.4) for comprehensive Linux, infrastructure networking, Docker, Kubernetes, AWS/EKS, Terraform, GitOps, SRE, security and platform engineering.
 
 **Academy:** https://github.com/fasiltadesse22/devops-platform-engineering-academy  
 **Cumulative project:** https://github.com/fasiltadesse22/spring-petclinic-microservices  
@@ -15,7 +15,7 @@ npm install
 npm run dev
 ```
 
-Open **http://localhost:5173/** in a desktop browser. It contains the full master roadmap, searchable phase/cluster explorer, prerequisites, Cluster 1.1 blueprint and Part 1.1.1 interactive lesson, PetClinic evolution and evidence/source links.
+Open **http://localhost:5173/** on desktop. The left sidebar now has an **expandable Phase → Cluster → Chapter → Part → Section tree**. Selecting a section scrolls the continuously rendered lesson without swapping sections. The top-bar toggle offers persistent dark and light themes. All roadmap, blueprint, labs, reference resources, and interactive learning remain available.
 
 ```bash
 npm run build
@@ -38,6 +38,8 @@ If the first page looks blank, check browser devtools console and the Vite termi
 - [Dual-repository execution contract](docs/contracts/DUAL_REPOSITORY_EXECUTION_CONTRACT_V1.md)
 - [Progress ledger](docs/progress/PROGRESS_LEDGER.md)
 
-**Learning status:** V0.3 contains the complete Cluster 1.1 blueprint and the first fully authored lesson (Part 1.1.1). The isolated C lab was executed; the PetClinic application was not run and learner mastery is not certified. Existing PetClinic operational assets are not treated as mastered or successfully deployed. React academy and PetClinic remain separate repositories.
+**Learning status:** V0.4 retains the complete Cluster 1.1 blueprint and the first fully authored lesson (Part 1.1.1). The isolated C lab was executed; the PetClinic application was not run and learner mastery is not certified. Existing PetClinic operational assets are not treated as mastered or successfully deployed. React academy and PetClinic remain separate repositories.
+
+**UX:** Desktop-first continuous lesson/blueprint reading, sidebar tree, semantic dark/light palette, Source Sans 3 body type and Plus Jakarta Sans headings.
 
 **Scope:** Academy focuses on desktop browser reading. No mobile test gate is required for the Phase 0 release. All dynamic lesson pages in future must cite actual experiment commits, rather than inventing results.

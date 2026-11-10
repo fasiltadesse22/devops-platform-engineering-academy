@@ -100,6 +100,7 @@ function App() {
   const [selectedId,setSelectedId]=useState('1.1');
   const [sidebarOpen,setSidebarOpen]=useState(false);
   const [blueprintPart,setBlueprintPart]=useState('1.1.1');
+  const [focusBlueprintPart,setFocusBlueprintPart]=useState(false);
   const [sectionRequest,setSectionRequest]=useState<{id:string;nonce:number}>({id:'lesson111-section-0',nonce:0});
   const [activeSection,setActiveSection]=useState('lesson111-section-0');
   const [theme,setTheme]=useState<'dark'|'light'>(()=>{
@@ -119,7 +120,13 @@ function App() {
   const open=(next:View)=>{setView(next);setSidebarOpen(false);window.scrollTo({top:0,behavior:'instant'})};
   const selectCluster=(id:string)=>{setSelectedId(id);setActivePhase(Number(id.split('.')[0]));open('clusters')};
   const selectPhase=(id:number)=>{setActivePhase(id);setSelectedId(String(id)+'.1');open('clusters')};
-  const selectBlueprintPart=(id:string)=>{setBlueprintPart(id);open('blueprint')};
+  const selectBlueprintPart=(id:string)=>{
+    setBlueprintPart(id);setFocusBlueprintPart(true);
+    if(view==='blueprint'&&id===blueprintPart){
+      document.getElementById('bp-part-'+id.replaceAll('.','-'))?.scrollIntoView({behavior:'smooth',block:'start'});
+    }else open('blueprint');
+  };
+  const openBlueprintOverview=()=>{setFocusBlueprintPart(false);open('blueprint')};
   const openLessonSection=(id:string)=>{
     setSectionRequest(old=>({id,nonce:old.nonce+1}));
     setView('lesson111');
@@ -136,7 +143,7 @@ function App() {
       {query&&<div className="sidebar-search-results">{matches.length?matches.slice(0,7).map(c=><button key={c.id} onClick={()=>{selectCluster(c.id);setQuery('')}}><strong>{c.id}</strong>{c.title}</button>):<span>No matching clusters.</span>}</div>}
       <div className="tree-scroll">
         <AcademyTreeNav currentView={view} currentBlueprintPart={blueprintPart} currentLessonSection={activeSection}
-          onPhase={selectPhase} onCluster={selectCluster} onBlueprint={()=>open('blueprint')}
+          onPhase={selectPhase} onCluster={selectCluster} onBlueprint={openBlueprintOverview}
           onBlueprintPart={selectBlueprintPart} onLesson={()=>open('lesson111')} onLessonSection={openLessonSection}/>
       </div>
       <details className="sidebar-resources"><summary>Reference documents <ChevronDown size={15}/></summary><nav aria-label="Reference documents">{resources.map(v=><button key={v} className={'nav-item '+(view===v?'active':'')} onClick={()=>open(v)}><IconFor view={v}/><span>{titles[v]}</span></button>)}</nav></details>
@@ -160,7 +167,7 @@ function App() {
           <div className="page-heading"><span className="eyebrow">SCOPE CONTRACT</span><h1>Concept cluster explorer</h1><p>Browse the mechanisms, experiments, failure cases, and evidence obligations for every roadmap cluster. These are specifications, not completed lessons.</p><button className="bp-cluster-access" onClick={()=>open('blueprint')}>Open Cluster 1.1 chapter & part blueprint <ArrowRight size={16}/></button><button className="bp-cluster-access" onClick={()=>open('lesson111')}>Open Part 1.1.1 complete lesson <ArrowRight size={16}/></button></div>
           <div className="cluster-layout"><div className="cluster-browser"><div className="phase-selector"><label htmlFor="phase">Engineering phase</label><select id="phase" value={activePhase} onChange={e=>selectPhase(Number(e.target.value))}>{roadmap.phases.map(p=><option key={p.id} value={p.id}>{p.id} — {p.title}</option>)}</select></div><div className="cluster-list" aria-label="Clusters in phase">{active?.clusters.map(c=><button className={selectedId===c.id?'selected':''} key={c.id} onClick={()=>setSelectedId(c.id)}><span>{c.id}</span>{c.title}<ChevronRight size={16}/></button>)}</div></div><div className="cluster-document"><ClusterDetail key={selected.id} cluster={selected} onSelect={selectCluster}/></div></div>
         </>}
-        {view==='blueprint'&&<Cluster11Blueprint key={blueprintPart} initialPart={blueprintPart} onOpenLesson={()=>open('lesson111')}/>}
+        {view==='blueprint'&&<Cluster11Blueprint key={blueprintPart} initialPart={blueprintPart} focusPart={focusBlueprintPart} onOpenLesson={()=>open('lesson111')}/>}
         {view==='lesson111'&&<Lesson111 sectionRequest={sectionRequest} onSectionVisible={onVisibleSection}/>}
         {view==='dependency'&&<><div className="page-heading"><span className="eyebrow">CAUSAL LEARNING ORDER</span><h1>Engineering dependencies</h1><p>Explore prerequisite relationships before starting a cluster. Networking, Linux, container isolation, control-plane semantics and delivery are intentionally sequenced.</p></div><DependencyView selectCluster={selectCluster}/></>}
         {documents[view]&&<><div className="page-heading"><span className="eyebrow">AUTHORITATIVE REPOSITORY DOCUMENT</span><h1>{titles[view]}</h1><p>{view==='roadmap'?'This is the complete Markdown specification, rendered directly from the tracked authoritative file. No content has been summarized or hidden.':'This document is rendered from its repository source; proposed outcomes are not presented as executed experiments.'}</p></div><div className="doc-toolbar"><span><FileText size={16}/> Read-only tracked source</span><span>{documents[view]!.split('\n').length.toLocaleString()} lines</span></div><DocumentViewer content={documents[view]!}/></>}

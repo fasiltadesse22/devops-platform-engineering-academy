@@ -1,3 +1,9 @@
+# UI checkpoint V0.4 — expandable tree, continuous reading and theme
+
+**Date:** 2026-11-10. The React academy has a left-sidebar Phase → Cluster → Chapter → Part → Lesson-section tree, full continuous Part 1.1.1 reading, continuous blueprint part specifications, persistent dark/light appearance and improved type hierarchy. No curriculum text has been removed and no additional lessons are claimed. PetClinic remains unchanged. CI verification is recorded in PR and workflow after completion.
+
+---
+
 # Course 3 Progress Ledger — V0.3
 
 **Date:** 2026-11-10.  

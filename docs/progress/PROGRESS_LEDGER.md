@@ -1,3 +1,26 @@
+# Course 3 checkpoint — Part 1.1.2 / Academy V0.6
+
+**Date:** 2026-11-10.  
+**Authoritative master roadmap:** `docs/roadmap/MASTER_ROADMAP_V1.md` unchanged.  
+**Cluster blueprint:** `docs/blueprints/CLUSTER_1_1_LINUX_EXECUTION_BLUEPRINT_V1.md` unchanged.  
+**Academy:** full 23-section Part 1.1.2 manuscript and interactive process/task identity explorer with existing V0.5 continuous editorial reading, light/dark themes, left-side navigation, actual lab source/evidence and diagnostic assessment.  
+**Completed authored lessons:** Parts 1.1.1 and 1.1.2 available; later 22 parts planned. **Learner independent mastery:** not assessed.  
+**PetClinic fork:** unchanged at `e8b747ab522721076cacb5cf688eb8a54ba8c5c9`, source-inspected only; no application change justified.  
+**Verified isolated Linux experiments:** GCC C fork/private values, process image exec same PID, pthread Linux TID/TGID, `ps -T`, procfs task enumeration, deterministic reparenting to a subreaper. Separate Java class compiled and observed on OpenJDK 21.  
+**Blocked/deferred:** No actual PetClinic build/startup or Gateway thread profile; no forced PID reuse; no pidfd, clone3 or physical COW measurement.  
+**Verification status:** Feature PR/CI results to be updated after actual GitHub Actions verification; never infer success from authored code.  
+**Next part:** **1.1.3 — Runnable, sleeping and blocked: CPU time versus latency**.
+
+### Source and experiment provenance
+
+- [Part 1.1.2 manuscript](../lessons/cluster-1-1/PART_1_1_2_PROCESS_IDENTITY_V1.md)
+- [Part 1.1.2 evidence](../../evidence/cluster-1-1/part-1-1-2/EXECUTION_EVIDENCE_V1.md)
+- [Bounded Linux companion lab](../../labs/1.1.2/run-local.sh)
+- PetClinic base SHA exactly `e8b747ab522721076cacb5cf688eb8a54ba8c5c9`. Engineering project untouched.
+- `ps` and `/proc` observations are snapshots; section examples with other PIDs are illustrative, not live gateway data.
+
+---
+
 # Academy reading-design checkpoint V0.5 — editorial technical learning
 
 **Date:** 2026-11-10. Improved readability of continuously rendered technical content without changing course scope. Shared Markdown presentation now distinguishes sections, paragraphs, technical notes, labs, code diagrams, lists, and tables through typography and semantic colors in both themes. The condensed definition paragraph in Part 1.1.1 was reformatted into five separate existing definitions; no conceptual content intentionally removed. All roadmap, blueprint, manuscript, experiments and sidebar navigation remain. PetClinic unchanged. [PR #5](https://github.com/fasiltadesse22/devops-platform-engineering-academy/pull/5) merged into `main` as squash commit `98e79df3236e99134a48f691d50f2edd1ee06ed9`. [GitHub Actions run 42826416981](https://github.com/fasiltadesse22/devops-platform-engineering-academy/actions/runs/42826416981) passed production build, lint, curriculum tests, isolated Linux lab and six desktop Chromium tests, including computed paragraph spacing, code/table/callout rendering and both dark/light screenshots.

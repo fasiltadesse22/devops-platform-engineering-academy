@@ -18,7 +18,8 @@
 - [x] Store real evidence separately from illustrative traces; strace not installed.
 - [x] Author full mechanism-level lesson with failure diagnoses, PetClinic boundary, safe labs and Senior/Staff oral challenges.
 - [x] Integrate structured diagrams, stage selection, shell-versus-exec paths, interactive quizzes and full manuscript source into React.
-- [ ] Record final PR/merged SHA and CI build/lint/desktop Chromium outcomes when verified.
+- [x] [PR #3](https://github.com/fasiltadesse22/devops-platform-engineering-academy/pull/3) merged to main as squash commit `13bfa1233b9ecd521faa0def44242f81aa26f6cb`.
+- [x] [GitHub Actions 42820430944](https://github.com/fasiltadesse22/devops-platform-engineering-academy/actions/runs/42820430944) passed TypeScript/Vite production build, lint, curriculum/unit tests, bounded Linux exec lab and desktop Chromium smoke.
 - [ ] Run strace on an owned Linux VM and complete PetClinic gateway baseline (not executed).
 
 ## Status taxonomy

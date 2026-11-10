@@ -88,3 +88,17 @@
  .study-prose .study-code pre{padding:14px;font-size:11.5px}
  .study-prose .study-code-bar{padding:7px 10px}
 }
+
+/* Applied after the legacy .markdown rules: enforce editorial type hierarchy. */
+.markdown.study-prose p{font-size:inherit;line-height:inherit;margin:0 0 1.65rem;color:var(--ink-soft);max-width:73ch}
+.markdown.study-prose p+p{margin-top:.2rem}
+.markdown.study-prose h1{font-size:clamp(23px,3vw,34px);line-height:1.4;margin:0 0 1.4rem;letter-spacing:-.025em}
+.markdown.study-prose h2{font-size:1.48rem;line-height:1.43;margin:3.4rem 0 1.2rem;border:0;padding:0;letter-spacing:-.025em}
+.markdown.study-prose h3{font-size:1.16rem;line-height:1.45;margin:2.8rem 0 1.1rem;padding:0 0 0 14px;border:0;border-left:3px solid var(--accent-line);letter-spacing:-.025em}
+.markdown.study-prose h4{font-size:1.02rem;margin:2rem 0 .8rem;color:var(--accent)}
+.markdown.study-prose ul,.markdown.study-prose ol{padding-left:1.75rem;margin:1.3rem 0 2rem;display:grid;gap:.63rem}
+.markdown.study-prose li{font-size:inherit;line-height:1.75;margin:0;color:var(--ink-soft)}
+.markdown.study-prose .study-note p{font-size:15px;line-height:1.78;margin:0;max-width:100%}
+.markdown.study-prose .study-code pre{margin:0;border:0;padding:19px 21px 22px;background:transparent}
+.markdown.study-prose .study-code pre code{font-size:inherit;background:transparent;border:0;padding:0;white-space:pre}
+@media(max-width:680px){.markdown.study-prose .study-note p{font-size:14px}.markdown.study-prose .study-code pre{padding:14px}}

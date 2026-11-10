@@ -1,5 +1,7 @@
 # Mandatory Coverage and Traceability Matrix V1
 
+**Cluster 1.1 blueprint mapping:** [Linux Execution and Diagnostic Primitives — 7 chapters / 24 parts](../blueprints/CLUSTER_1_1_LINUX_EXECUTION_BLUEPRINT_V1.md). This adds detailed learning coverage to the first Linux cluster without changing the 24-domain or 35-cluster master scope.
+
 **Scope:** All 24 explicit domains in the attached Phase 0 execution prompt. Mapping is to **curriculum ownership, planned experiment, expected evidence**, not to completed labs. The original historical Course 3 prompt text was not available in the examined repositories, so an exact historical diff is not asserted.
 
 | # | Mandatory domain | Owning clusters | Planned PetClinic or companion experiment / evidence |

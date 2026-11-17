@@ -5,6 +5,7 @@ import blueprint from '../data/cluster11Blueprint.json';
 import { lesson111Sections } from '../lesson111Sections';
 import { lesson112Sections } from '../lesson112Sections';
 import { lesson113Sections } from '../lesson113Sections';
+import { lesson114Sections } from '../lesson114Sections';
 
 type Props = {
   currentView: string;
@@ -17,6 +18,7 @@ type Props = {
   onLesson: () => void;
   onLesson112: () => void;
   onLesson113: () => void;
+  onLesson114: () => void;
   onLessonSection: (section: string) => void;
 };
 
@@ -24,7 +26,7 @@ const chapterPart = (chapter: string) => blueprint.chapters.find(c => c.id === c
 
 export default function AcademyTreeNav({
   currentView, currentBlueprintPart, currentLessonSection,
-  onPhase, onCluster, onBlueprint, onBlueprintPart, onLesson, onLesson112, onLesson113, onLessonSection
+  onPhase, onCluster, onBlueprint, onBlueprintPart, onLesson, onLesson112, onLesson113, onLesson114, onLessonSection
 }: Props) {
   const [expanded, setExpanded] = useState<Record<string, boolean>>({
     'phase-1': true,
@@ -32,7 +34,8 @@ export default function AcademyTreeNav({
     'chapter-C01': true,
     'part-1.1.1': true,
     'part-1.1.2': false,
-    'part-1.1.3': false
+    'part-1.1.3': false,
+    'part-1.1.4': false
   });
   const isOpen = (key: string) => Boolean(expanded[key]);
   const toggle = (key: string) => setExpanded(previous => ({ ...previous, [key]: !previous[key] }));
@@ -62,12 +65,12 @@ export default function AcademyTreeNav({
                 {chapter.parts.map(partId=>{
                   const part=blueprint.parts.find(p=>p.id===partId)!;
                   const available=part.status==='available';
-                  const currentLesson=partId==='1.1.3'?'lesson113':partId==='1.1.2'?'lesson112':'lesson111';
-                  const partSections=partId==='1.1.3'?lesson113Sections:partId==='1.1.2'?lesson112Sections:lesson111Sections;
+                  const currentLesson=partId==='1.1.4'?'lesson114':partId==='1.1.3'?'lesson113':partId==='1.1.2'?'lesson112':'lesson111';
+                  const partSections=partId==='1.1.4'?lesson114Sections:partId==='1.1.3'?lesson113Sections:partId==='1.1.2'?lesson112Sections:lesson111Sections;
                   return <div role="treeitem" aria-expanded={available?isOpen('part-'+partId):undefined} key={partId} className="tree-branch tree-part">
                     <div className="tree-node">
                       {available?<button className="tree-toggle" aria-label={(isOpen('part-'+partId)?'Collapse':'Expand')+' Part '+partId+' sections'} aria-expanded={isOpen('part-'+partId)} onClick={()=>toggle('part-'+partId)}>{isOpen('part-'+partId)?<ChevronDown size={13}/>:<ChevronRight size={13}/>}</button>:<span className="tree-toggle-placeholder"/>}
-                      <button className={'tree-text tree-part-name '+(currentView===currentLesson&&available||currentView==='blueprint'&&currentBlueprintPart===partId?'selected':'')} onClick={()=>available?(partId==='1.1.3'?onLesson113():partId==='1.1.2'?onLesson112():onLesson()):onBlueprintPart(partId)}>
+                      <button className={'tree-text tree-part-name '+(currentView===currentLesson&&available||currentView==='blueprint'&&currentBlueprintPart===partId?'selected':'')} onClick={()=>available?(partId==='1.1.4'?onLesson114():partId==='1.1.3'?onLesson113():partId==='1.1.2'?onLesson112():onLesson()):onBlueprintPart(partId)}>
                         <span className="tree-part-id">{partId}</span><span>{part.title}</span>{available?<CheckCircle2 aria-label="Lesson available" size={13} className="tree-ready"/>:<Circle aria-label="Planned part" size={10} className="tree-planned"/>}
                       </button>
                     </div>

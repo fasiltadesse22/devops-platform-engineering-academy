@@ -6,6 +6,7 @@ import Cluster11Blueprint from './components/Cluster11Blueprint';
 import Lesson111 from './components/Lesson111';
 import Lesson112 from './components/Lesson112';
 import Lesson113 from './components/Lesson113';
+import Lesson114 from './components/Lesson114';
 import AcademyTreeNav from './components/AcademyTreeNav';
 import masterRoadmap from '../docs/roadmap/MASTER_ROADMAP_V1.md?raw';
 import traceability from '../docs/roadmap/COVERAGE_TRACEABILITY_MATRIX_V1.md?raw';
@@ -14,7 +15,7 @@ import contract from '../docs/contracts/DUAL_REPOSITORY_EXECUTION_CONTRACT_V1.md
 import audit from '../docs/audits/PETCLINIC_BASELINE_AUDIT_V1.md?raw';
 import progress from '../docs/progress/PROGRESS_LEDGER.md?raw';
 
-type View = 'home' | 'roadmap' | 'clusters' | 'blueprint' | 'lesson111' | 'lesson112' | 'lesson113' | 'dependency' | 'evolution' | 'coverage' | 'audit' | 'contract' | 'progress';
+type View = 'home' | 'roadmap' | 'clusters' | 'blueprint' | 'lesson111' | 'lesson112' | 'lesson113' | 'lesson114' | 'dependency' | 'evolution' | 'coverage' | 'audit' | 'contract' | 'progress';
 type Status = 'planned' | 'source-inspected' | 'verified';
 const titles: Record<View, string> = {
   home: 'Learning command center',
@@ -24,6 +25,7 @@ const titles: Record<View, string> = {
   lesson111: 'Part 1.1.1 lesson',
   lesson112: 'Part 1.1.2 lesson',
   lesson113: 'Part 1.1.3 lesson',
+  lesson114: 'Part 1.1.4 lesson',
   dependency: 'Dependency explorer',
   evolution: 'PetClinic evolution',
   coverage: 'Curriculum coverage',
@@ -34,7 +36,7 @@ const titles: Record<View, string> = {
 const documents: Partial<Record<View, string>> = { roadmap: masterRoadmap, evolution, coverage: traceability, audit, contract, progress };
 
 function IconFor({ view }: { view: View }) {
-  const map = {home: Compass, roadmap: BookOpenText, clusters: Layers, blueprint: BookOpenText, lesson111: BookOpenText, lesson112: BookOpenText, lesson113: BookOpenText, dependency: Network, evolution: Server, coverage: CheckCircle2, audit: Search, contract: ShieldCheck, progress: ClipboardList};
+  const map = {home: Compass, roadmap: BookOpenText, clusters: Layers, blueprint: BookOpenText, lesson111: BookOpenText, lesson112: BookOpenText, lesson113: BookOpenText, lesson114: BookOpenText, dependency: Network, evolution: Server, coverage: CheckCircle2, audit: Search, contract: ShieldCheck, progress: ClipboardList};
   const Component = map[view];
   return <Component size={18} strokeWidth={1.9} />;
 }
@@ -132,7 +134,7 @@ function App() {
   const openBlueprintOverview=()=>{setFocusBlueprintPart(false);open('blueprint')};
   const openLessonSection=(id:string)=>{
     setSectionRequest(old=>({id,nonce:old.nonce+1}));
-    setView(id.startsWith('lesson113-')?'lesson113':id.startsWith('lesson112-')?'lesson112':'lesson111');
+    setView(id.startsWith('lesson114-')?'lesson114':id.startsWith('lesson113-')?'lesson113':id.startsWith('lesson112-')?'lesson112':'lesson111');
     setSidebarOpen(false);
   };
   const nav:View[]=['home','roadmap','clusters'];
@@ -147,19 +149,19 @@ function App() {
       <div className="tree-scroll">
         <AcademyTreeNav currentView={view} currentBlueprintPart={blueprintPart} currentLessonSection={activeSection}
           onPhase={selectPhase} onCluster={selectCluster} onBlueprint={openBlueprintOverview}
-          onBlueprintPart={selectBlueprintPart} onLesson={()=>open('lesson111')} onLesson112={()=>open('lesson112')} onLesson113={()=>open('lesson113')} onLessonSection={openLessonSection}/>
+          onBlueprintPart={selectBlueprintPart} onLesson={()=>open('lesson111')} onLesson112={()=>open('lesson112')} onLesson113={()=>open('lesson113')} onLesson114={()=>open('lesson114')} onLessonSection={openLessonSection}/>
       </div>
       <details className="sidebar-resources"><summary>Reference documents <ChevronDown size={15}/></summary><nav aria-label="Reference documents">{resources.map(v=><button key={v} className={'nav-item '+(view===v?'active':'')} onClick={()=>open(v)}><IconFor view={v}/><span>{titles[v]}</span></button>)}</nav></details>
-      <div className="sidebar-foot"><div className="footer-heading"><span className="alive"/> Curriculum V1.0</div><p>35 clusters · 1 blueprint · 3 authored lessons</p><a href="https://github.com/fasiltadesse22/devops-platform-engineering-academy" target="_blank" rel="noreferrer">GitHub academy <ExternalLink size={13}/></a></div>
+      <div className="sidebar-foot"><div className="footer-heading"><span className="alive"/> Curriculum V1.0</div><p>35 clusters · 1 blueprint · 4 authored lessons</p><a href="https://github.com/fasiltadesse22/devops-platform-engineering-academy" target="_blank" rel="noreferrer">GitHub academy <ExternalLink size={13}/></a></div>
     </aside>
     {sidebarOpen&&<button aria-label="Close navigation overlay" className="scrim" onClick={()=>setSidebarOpen(false)}/>}
     <main className="main">
       <header className="topbar"><button className="mobile-open" aria-label="Open menu" onClick={()=>setSidebarOpen(true)}><Menu size={22}/></button><span className="crumb">ACADEMY <span>/</span> {titles[view]}</span><div className="top-links"><button className="theme-switch" aria-label={theme==='dark'?'Switch to light mode':'Switch to dark mode'} title={theme==='dark'?'Switch to light mode':'Switch to dark mode'} onClick={()=>setTheme(old=>old==='dark'?'light':'dark')}>{theme==='dark'?<Sun size={17}/>:<Moon size={17}/>}<span>{theme==='dark'?'Light mode':'Dark mode'}</span></button><a href="https://github.com/fasiltadesse22/spring-petclinic-microservices" target="_blank" rel="noreferrer">PetClinic fork <ExternalLink size={13}/></a></div></header>
-      <div className={"content "+((view==="lesson111"||view==="lesson112"||view==="lesson113")?"reader-content":"")}>
+      <div className={"content "+((view==="lesson111"||view==="lesson112"||view==="lesson113"||view==="lesson114")?"reader-content":"")}>
         {view==='home'&&<>
-          <div className="hero"><span className="hero-label"><span className="alive"/> PRODUCTION ENGINEERING • INTERACTIVE ACADEMY V0.7</span><h1>Understand the mechanism.<br/><em>Engineer the system.</em></h1><p>From packets and processes to Kubernetes, EKS, GitOps, reliability and platform engineering. One grounded curriculum. One cumulative Spring PetClinic engineering project.</p><div className="hero-actions"><button className="primary-button" onClick={()=>open('roadmap')}>Read complete roadmap <ArrowRight size={18}/></button><button className="ghost-button" onClick={()=>selectCluster('1.1')}>Explore first cluster <ChevronRight size={18}/></button></div></div>
+          <div className="hero"><span className="hero-label"><span className="alive"/> PRODUCTION ENGINEERING • INTERACTIVE ACADEMY V0.8</span><h1>Understand the mechanism.<br/><em>Engineer the system.</em></h1><p>From packets and processes to Kubernetes, EKS, GitOps, reliability and platform engineering. One grounded curriculum. One cumulative Spring PetClinic engineering project.</p><div className="hero-actions"><button className="primary-button" onClick={()=>open('roadmap')}>Read complete roadmap <ArrowRight size={18}/></button><button className="ghost-button" onClick={()=>selectCluster('1.1')}>Explore first cluster <ChevronRight size={18}/></button></div></div>
           <div className="stats"><div><strong>08</strong><span>Engineering phases</span></div><div><strong>35</strong><span>Concept clusters</span></div><div><strong>24/24</strong><span>Required domains mapped</span></div><div><strong>0</strong><span>Lessons completed</span></div></div>
-          <div className="bp-home-invite"><div><span className="eyebrow">CLUSTER 1.1 · PARTS 1.1.1–1.1.3 AVAILABLE</span><h3>Linux execution and diagnostic primitives</h3><p>7 chapters · 24 scoped parts · three in-depth lessons and reproducible Linux experiments. Learner mastery is not automatically certified.</p></div><div className="v03-actions"><button onClick={()=>open('blueprint')}>Explore blueprint <ArrowRight size={17}/></button><button onClick={()=>open('lesson111')}>Part 1.1.1 <ArrowRight size={17}/></button><button onClick={()=>open('lesson112')}>Part 1.1.2 <ArrowRight size={17}/></button><button onClick={()=>open('lesson113')}>Part 1.1.3 <ArrowRight size={17}/></button></div></div>
+          <div className="bp-home-invite"><div><span className="eyebrow">CLUSTER 1.1 · PARTS 1.1.1–1.1.4 AVAILABLE</span><h3>Linux execution and diagnostic primitives</h3><p>7 chapters · 24 scoped parts · four in-depth lessons and reproducible Linux experiments. Learner mastery is not automatically certified.</p></div><div className="v03-actions"><button onClick={()=>open('blueprint')}>Explore blueprint <ArrowRight size={17}/></button><button onClick={()=>open('lesson111')}>Part 1.1.1 <ArrowRight size={17}/></button><button onClick={()=>open('lesson112')}>Part 1.1.2 <ArrowRight size={17}/></button><button onClick={()=>open('lesson113')}>Part 1.1.3 <ArrowRight size={17}/></button><button onClick={()=>open('lesson114')}>Part 1.1.4 <ArrowRight size={17}/></button></div></div>
           <div className="section-top"><div><span className="eyebrow">YOUR LEARNING PATH</span><h2>Eight progressive engineering phases</h2></div><button className="inline-link" onClick={()=>open('dependency')}>View prerequisites <ArrowRight size={16}/></button></div>
           <div className="phase-cards">{roadmap.phases.map(p=><button className="phase-card" key={p.id} onClick={()=>selectPhase(p.id)}><div className="phase-num">{String(p.id).padStart(2,'0')}</div><div className="phase-meta">PHASE {p.id} <span>·</span> {p.clusters.length} CLUSTERS</div><h3>{p.title}</h3><p>{p.outcome}</p><div className="phase-bottom"><StatusPill status="planned"/><ArrowRight size={19}/></div></button>)}</div>
           <div className="section-top"><div><span className="eyebrow">APPLICATION CONTEXT</span><h2>The inherited PetClinic system</h2></div><button className="inline-link" onClick={()=>open('audit')}>Read source audit <ArrowRight size={16}/></button></div>
@@ -167,16 +169,17 @@ function App() {
           <div className="bottom-message"><ShieldCheck size={21}/><div><strong>Evidence-first learning</strong><p>Architecture is source-inspected; no runtime verification is claimed. Every future lesson will link to real engineering checkpoints and diagnostics.</p></div></div>
         </>}
         {view==='clusters'&&<>
-          <div className="page-heading"><span className="eyebrow">SCOPE CONTRACT</span><h1>Concept cluster explorer</h1><p>Browse the mechanisms, experiments, failure cases, and evidence obligations for every roadmap cluster. These are specifications, not completed lessons.</p><button className="bp-cluster-access" onClick={()=>open('blueprint')}>Open Cluster 1.1 chapter & part blueprint <ArrowRight size={16}/></button><button className="bp-cluster-access" onClick={()=>open('lesson111')}>Open Part 1.1.1 complete lesson <ArrowRight size={16}/></button><button className="bp-cluster-access" onClick={()=>open('lesson112')}>Open Part 1.1.2 complete lesson <ArrowRight size={16}/></button><button className="bp-cluster-access" onClick={()=>open('lesson113')}>Open Part 1.1.3 complete lesson <ArrowRight size={16}/></button></div>
+          <div className="page-heading"><span className="eyebrow">SCOPE CONTRACT</span><h1>Concept cluster explorer</h1><p>Browse the mechanisms, experiments, failure cases, and evidence obligations for every roadmap cluster. These are specifications, not completed lessons.</p><button className="bp-cluster-access" onClick={()=>open('blueprint')}>Open Cluster 1.1 chapter & part blueprint <ArrowRight size={16}/></button><button className="bp-cluster-access" onClick={()=>open('lesson111')}>Open Part 1.1.1 complete lesson <ArrowRight size={16}/></button><button className="bp-cluster-access" onClick={()=>open('lesson112')}>Open Part 1.1.2 complete lesson <ArrowRight size={16}/></button><button className="bp-cluster-access" onClick={()=>open('lesson113')}>Open Part 1.1.3 complete lesson <ArrowRight size={16}/></button><button className="bp-cluster-access" onClick={()=>open('lesson114')}>Open Part 1.1.4 complete lesson <ArrowRight size={16}/></button></div>
           <div className="cluster-layout"><div className="cluster-browser"><div className="phase-selector"><label htmlFor="phase">Engineering phase</label><select id="phase" value={activePhase} onChange={e=>selectPhase(Number(e.target.value))}>{roadmap.phases.map(p=><option key={p.id} value={p.id}>{p.id} — {p.title}</option>)}</select></div><div className="cluster-list" aria-label="Clusters in phase">{active?.clusters.map(c=><button className={selectedId===c.id?'selected':''} key={c.id} onClick={()=>setSelectedId(c.id)}><span>{c.id}</span>{c.title}<ChevronRight size={16}/></button>)}</div></div><div className="cluster-document"><ClusterDetail key={selected.id} cluster={selected} onSelect={selectCluster}/></div></div>
         </>}
-        {view==='blueprint'&&<Cluster11Blueprint key={blueprintPart} initialPart={blueprintPart} focusPart={focusBlueprintPart} onOpenLesson={()=>open('lesson111')} onOpenLesson112={()=>open('lesson112')} onOpenLesson113={()=>open('lesson113')}/>}
+        {view==='blueprint'&&<Cluster11Blueprint key={blueprintPart} initialPart={blueprintPart} focusPart={focusBlueprintPart} onOpenLesson={()=>open('lesson111')} onOpenLesson112={()=>open('lesson112')} onOpenLesson113={()=>open('lesson113')} onOpenLesson114={()=>open('lesson114')}/>}
         {view==='lesson111'&&<Lesson111 sectionRequest={sectionRequest} onSectionVisible={onVisibleSection}/>}
         {view==='lesson112'&&<Lesson112 sectionRequest={sectionRequest} onSectionVisible={onVisibleSection}/>}
         {view==='lesson113'&&<Lesson113 sectionRequest={sectionRequest} onSectionVisible={onVisibleSection}/>}
+        {view==='lesson114'&&<Lesson114 sectionRequest={sectionRequest} onSectionVisible={onVisibleSection}/>}
         {view==='dependency'&&<><div className="page-heading"><span className="eyebrow">CAUSAL LEARNING ORDER</span><h1>Engineering dependencies</h1><p>Explore prerequisite relationships before starting a cluster. Networking, Linux, container isolation, control-plane semantics and delivery are intentionally sequenced.</p></div><DependencyView selectCluster={selectCluster}/></>}
         {documents[view]&&<><div className="page-heading"><span className="eyebrow">AUTHORITATIVE REPOSITORY DOCUMENT</span><h1>{titles[view]}</h1><p>{view==='roadmap'?'This is the complete Markdown specification, rendered directly from the tracked authoritative file. No content has been summarized or hidden.':'This document is rendered from its repository source; proposed outcomes are not presented as executed experiments.'}</p></div><div className="doc-toolbar"><span><FileText size={16}/> Read-only tracked source</span><span>{documents[view]!.split('\n').length.toLocaleString()} lines</span></div><DocumentViewer content={documents[view]!}/></>}
-        {view==='home'&&<footer className="app-footer">Source-grounded curriculum · Desktop-focused V0.7 · PetClinic engineering repository remains independent</footer>}
+        {view==='home'&&<footer className="app-footer">Source-grounded curriculum · Desktop-focused V0.8 · PetClinic engineering repository remains independent</footer>}
       </div>
     </main>
 

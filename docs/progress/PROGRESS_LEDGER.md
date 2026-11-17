@@ -1,3 +1,18 @@
+# Course 3 checkpoint — Part 1.1.4 / Academy V0.8
+
+**Date:** 2026-11-17. **Inherited academy SHA:** `97ba34404cef5bb970e01869f79b7024c2937cf2`. **PetClinic:** unchanged at `e8b747ab522721076cacb5cf688eb8a54ba8c5c9`, source-inspected only.
+**Authoritative roadmap and Cluster 1.1 blueprint:** unchanged; Part 1.1.4 is the exact lesson scope.
+**Academy:** 29 numbered deep manuscript sections; expandable Chapter C02 → Part 1.1.4 → section navigation; continuous V0.5 editorial reader; new V0.8 signal lifecycle, targeting, shutdown, exit decoder, masking, evidence and adversarial components in both themes.
+**Runtime evidence:** `evidence/cluster-1-1/part-1-1-4/EXECUTION_EVIDENCE_V1.md`. Disposable Linux 6.18.57/Debian 13/GCC 14.2.0 C/Python/PTy/shell signal and wait-status experiments executed on 2026-11-17; the lab does not prove PetClinic gateway shutdown.
+**Source-grounded application:** Dockerfile uses direct exec-form Java ENTRYPOINT, POM Spring Boot 4.0.1 Java 17, gateway application starts via SpringApplication.run, gateway local application.yml does not set explicit graceful timeout. Framework defaults and effective external Config Server configuration require runtime verification.
+**Project-first decision:** no PetClinic business/config change justified to teach foundational signal and exit semantics; safe isolated lab is more deterministic. Gateway shutdown/draining experiment deferred to later controlled runtime evolution.
+**Remaining:** no actual PetClinic startup or in-flight HTTP drain; no OOM cause measurement, PID 1, D-state kill delay, or verified Spring shutdown hooks.
+**Status:** Parts 1.1.1–1.1.4 authored/available; Parts 1.1.5–1.1.24 planned. Human mastery unassessed.
+**CI/merge:** verification pending; enter actual PR, merge SHA and CI run only after success.
+**Next:** Part 1.1.5 — PID 1, zombies, orphans and child reaping.
+
+---
+
 # Course 3 checkpoint — Part 1.1.3 / Academy V0.7
 
 **Date:** 2026-11-10.  

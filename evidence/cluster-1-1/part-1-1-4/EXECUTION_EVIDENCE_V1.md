@@ -118,6 +118,6 @@ exec-wrapper-after same_pid=636 executable_comm=sleep
 
 PetClinic's Dockerfile uses the exec-form \`ENTRYPOINT ["java","org.springframework.boot.loader.launch.JarLauncher"]\` (source-inspected); the API Gateway POM uses Java 17, Spring Boot 4.0.1. The actual container wasn't started, so no claim about live shutdown hooks, grace timeouts or in-flight HTTP draining is justified. No physical cleanup or datastore durability was measured.
 
-A full independent CI reproduction of **these committed sources** must be recorded only after the new GitHub Actions run succeeds; this document currently establishes the earlier **isolated runtime run**. Human learner mastery is not assessed.
+[GitHub Actions run 44061451785](https://github.com/fasiltadesse22/devops-platform-engineering-academy/actions/runs/44061451785) independently recompiled and executed the **committed** bounded signal suite successfully on Ubuntu Linux as part of the complete V0.8 quality gate. The exact sample PIDs, timestamps and waits above are from the earlier isolated Debian run, not from the GitHub runner. Production build, lint, curriculum tests and desktop Chromium checks also passed. This does **not** establish real PetClinic JVM shutdown behavior or application request draining. Human learner mastery is not assessed.
 
 **Next experiment boundary:** Part 1.1.5 handles PID 1, orphan/zombie reaping and child-lifecycle management in detail. This part intentionally avoids turning a signal lab into a supervision experiment.

@@ -8,7 +8,9 @@
 **Project-first decision:** no PetClinic business/config change justified to teach foundational signal and exit semantics; safe isolated lab is more deterministic. Gateway shutdown/draining experiment deferred to later controlled runtime evolution.
 **Remaining:** no actual PetClinic startup or in-flight HTTP drain; no OOM cause measurement, PID 1, D-state kill delay, or verified Spring shutdown hooks.
 **Status:** Parts 1.1.1–1.1.4 authored/available; Parts 1.1.5–1.1.24 planned. Human mastery unassessed.
-**CI/merge:** verification pending; enter actual PR, merge SHA and CI run only after success.
+**Integration:** [PR #8](https://github.com/fasiltadesse22/devops-platform-engineering-academy/pull/8) successfully squash-merged to `main` as commit `a36b81c9bc4a2026ed36364335fcec5ee73fe6c7`.  
+**Verified quality gate:** [GitHub Actions run 44061451785](https://github.com/fasiltadesse22/devops-platform-engineering-academy/actions/runs/44061451785) succeeded: TypeScript/Vite production build, lint, curriculum/unit checks, Parts 1.1.1–1.1.4 Linux labs, standalone Java step, and desktop Chromium smoke tests including sidebar/continuous reader, signal simulations, evidence, assessment, light/dark and earlier lesson regressions. A first candidate run found a missing `pthread_sigmask()` explanation in the manuscript; that omission was corrected and verified before merge.  
+**Evidence boundary:** CI success does not establish actual PetClinic gateway shutdown, HTTP draining, OOM origin, production signal sender or independent human mastery.
 **Next:** Part 1.1.5 — PID 1, zombies, orphans and child reaping.
 
 ---

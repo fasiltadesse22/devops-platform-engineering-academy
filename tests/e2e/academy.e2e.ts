@@ -73,8 +73,8 @@ test('dark/light palette is applied globally and persisted',async({page})=>{
 test('future parts have planned status, no manufactured lesson',async({page})=>{
   await page.goto('/');
   await page.getByRole('button',{name:'Expand C02'}).click();
-  await page.locator('.tree-part-name').filter({hasText:'1.1.4'}).click();
-  await expect(page.locator('.bp-flow-part.selected')).toContainText('Signals, termination');
+  await page.locator('.tree-part-name').filter({hasText:'1.1.5'}).click();
+  await expect(page.locator('.bp-flow-part.selected')).toContainText('PID 1');
   await expect(page.locator('.bp-flow-part.selected .bp-flow-status')).toContainText('Planned');
   await expect(page.locator('.bp-flow-part')).toHaveCount(24);
 });
@@ -163,12 +163,12 @@ test('Part 1.1.2 causal explorers, evidence, assessment and two themes',async({p
   }
 });
 
-test('Parts 1.1.1 and 1.1.2 remain intact and Part 1.1.4 stays planned',async({page})=>{
+test('Parts 1.1.1 and 1.1.2 remain intact and Part 1.1.5 stays planned',async({page})=>{
   await page.goto('/');
   await page.locator('.tree-part-name').filter({hasText:'1.1.1'}).click();
   await expect(page.locator('.l111-document-section')).toHaveCount(19);
   await page.getByRole('button',{name:'Expand C02'}).click();
-  await page.locator('.tree-part-name').filter({hasText:'1.1.4'}).click();
+  await page.locator('.tree-part-name').filter({hasText:'1.1.5'}).click();
   await expect(page.locator('.bp-flow-part.selected .bp-flow-status')).toContainText('Planned');
 });
 
@@ -236,6 +236,84 @@ test('Part 1.1.3 light and dark editorial readers preserve content and previous 
  await page.locator('.tree-part-name').filter({hasText:'1.1.2'}).click();
  await expect(page.locator('.l112 .l111-document-section')).toHaveCount(24);
  await page.getByRole('button',{name:'Expand C02'}).click();
-  await page.locator('.tree-part-name').filter({hasText:'1.1.4'}).click();
+  await page.locator('.tree-part-name').filter({hasText:'1.1.5'}).click();
+ await expect(page.locator('.bp-flow-part.selected .bp-flow-status')).toContainText('Planned');
+});
+
+
+test('Part 1.1.4 continuous technical reader and expandable C02 section tree',async({page})=>{
+ await page.goto('/');
+ await page.getByRole('button',{name:'Expand C02'}).click();
+ await page.locator('.tree-part-name').filter({hasText:'1.1.4'}).click();
+ await expect(page.locator('.l114-header h1')).toContainText('observable exit outcomes');
+ await expect(page.locator('.l114 .l111-document-section')).toHaveCount(30);
+ await expect(page.locator('.l114 .l111-essay-heading')).toHaveCount(29);
+ await page.getByRole('button',{name:'Expand Part 1.1.4 sections'}).click();
+ await page.locator('.tree-section').filter({hasText:'Signal generation versus delivery'}).click();
+ await expect.poll(async()=>page.locator('#lesson114-section-3').evaluate(el=>Math.abs(el.getBoundingClientRect().top))).toBeLessThan(170);
+ await expect(page.locator('.tree-section.selected')).toContainText('Signal generation versus delivery');
+ await expect(page.locator('#lesson114-section-29')).toContainText('handoff');
+});
+
+test('Part 1.1.4 signal lifecycle, targeting, shutdown, exit decoding and masks',async({page})=>{
+ await page.goto('/');
+ await page.getByRole('button',{name:'Expand C02'}).click();
+ await page.locator('.tree-part-name').filter({hasText:'1.1.4'}).click();
+ const tabs=page.locator('.l114 .l111-modes');
+ await tabs.getByRole('button',{name:'Signal lifecycle'}).click();
+ await page.getByRole('combobox',{name:'Signal'}).selectOption('KILL');
+ await expect(page.getByRole('combobox',{name:'Disposition'})).toBeDisabled();
+ await expect(page.locator('.l114-summary')).toContainText('No user-space cleanup hooks');
+ await page.getByRole('combobox',{name:'Signal'}).selectOption('TERM');
+ await page.getByRole('combobox',{name:'Disposition'}).selectOption('handled');
+ await page.getByRole('checkbox',{name:'Block in model receiver'}).check();
+ await expect(page.locator('.l114-summary')).toContainText('remains pending');
+ await tabs.getByRole('button',{name:'Targeting scope'}).click();
+ await page.getByRole('group',{name:'Signal targeting mode'}).getByRole('button',{name:'Process-group-directed'}).click();
+ await expect(page.locator('.l114-summary')).toContainText('process group');
+ await tabs.getByRole('button',{name:'Shutdown timeline'}).click();
+ await page.getByRole('group',{name:'Shutdown scenario'}).getByRole('button',{name:'Grace deadline exceeded'}).click();
+ await expect(page.locator('.l114-shutdown-timeline')).toContainText('Escalate to SIGKILL');
+ await tabs.getByRole('button',{name:'Exit decoder'}).click();
+ await page.getByRole('group',{name:'Wait status example'}).getByRole('button',{name:'SIGKILL termination'}).click();
+ await expect(page.locator('.l114-status-grid')).toContainText('137');
+ await page.getByRole('group',{name:'Wait status example'}).getByRole('button',{name:'Explicit exit(137)'}).click();
+ await expect(page.locator('.l114-status-grid')).toContainText('true');
+ await expect(page.locator('.l114-summary')).toContainText('different wait-status mechanism');
+ await tabs.getByRole('button',{name:'Masks & pending'}).click();
+ await expect(page.locator('.l114-mask-diagram')).toContainText('1 standard pending flag');
+ await page.getByRole('checkbox',{name:'Synchronously accept pending signal'}).check();
+ await expect(page.locator('.l114-mask-diagram')).toContainText('0 pending after sigwait');
+});
+
+test('Part 1.1.4 evidence, incident assessment, editorial themes and inherited parts',async({page})=>{
+ await page.goto('/');
+ await page.getByRole('button',{name:'Expand C02'}).click();
+ await page.locator('.tree-part-name').filter({hasText:'1.1.4'}).click();
+ for(const theme of ['light','dark']){
+  const active=await page.locator('html').getAttribute('data-theme');
+  if(active!==theme)await page.getByRole('button',{name:active==='dark'?'Switch to light mode':'Switch to dark mode'}).click();
+  await expect(page.locator('html')).toHaveAttribute('data-theme',theme);
+  await page.locator('#lesson114-section-11').scrollIntoViewIfNeeded();
+  await page.screenshot({path:'test-results/academy-114-'+theme+'.png',fullPage:false});
+ }
+ const tabs=page.locator('.l114 .l111-modes');
+ await tabs.getByRole('button',{name:'Actual evidence'}).click();
+ await page.locator('.l114 .l111-code-top').getByRole('button',{name:'Private terminal Ctrl-C'}).click();
+ await expect(page.locator('.l114 .l111-code-preview')).toContainText('pty.fork()');
+ await page.getByRole('button',{name:'Show complete actual experimental evidence'}).click();
+ await expect(page.locator('.l114 .study-prose')).toContainText('handler_noticed=15');
+ await tabs.getByRole('button',{name:'Incident assessment'}).click();
+ await page.locator('.l114 .l111-answers button').nth(1).click();
+ await expect(page.locator('.l114 .l111-feedback')).toContainText('Supported causal inference');
+ await tabs.getByRole('button',{name:'Full manuscript'}).click();
+ await expect(page.locator('.l114 .l111-full .study-prose')).toContainText('Independent exercises and adversarial assessment');
+ await page.locator('.tree-part-name').filter({hasText:'1.1.3'}).click();
+ await expect(page.locator('.l113 .l111-document-section')).toHaveCount(28);
+ await page.locator('.tree-part-name').filter({hasText:'1.1.2'}).click();
+ await expect(page.locator('.l112 .l111-document-section')).toHaveCount(24);
+ await page.locator('.tree-part-name').filter({hasText:'1.1.1'}).click();
+ await expect(page.locator('.l111-document-section')).toHaveCount(19);
+ await page.locator('.tree-part-name').filter({hasText:'1.1.5'}).click();
  await expect(page.locator('.bp-flow-part.selected .bp-flow-status')).toContainText('Planned');
 });

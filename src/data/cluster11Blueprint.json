@@ -2,9 +2,9 @@
   "version": "1.0",
   "cluster": "1.1",
   "title": "Linux Execution and Diagnostic Primitives",
-  "academyVersion": "0.7",
+  "academyVersion": "0.8",
   "petclinicBaseline": "e8b747ab522721076cacb5cf688eb8a54ba8c5c9",
-  "status": "blueprint-available-three-lessons-authored",
+  "status": "blueprint-available-four-lessons-authored",
   "chapters": [
     {
       "id": "C01",
@@ -168,7 +168,7 @@
       "evidence": "Signal sent, target PID/start time, wait exit status, timestamps, stderr and any child status; no sensitive data.",
       "boundary": "Contrast graceful vs immediate termination and note that HTTP draining is application-level behavior.",
       "mastery": "Identify signal vs application failure vs kernel kill from evidence and explain why abrupt kill sacrifices cleanup.",
-      "status": "planned",
+      "status": "available",
       "order": 4
     },
     {

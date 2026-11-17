@@ -136,6 +136,8 @@ Realtime signals: can retain multiple queued instances subject to limits
 
 Each native thread has a **signal mask** identifying which blockable signals it currently blocks. Process-wide signal dispositions and per-thread masks are different layers.
 
+Use **`pthread_sigmask()`** in multithreaded POSIX programs to establish and inspect the calling native thread's mask. A traditional single-threaded program can use **`sigprocmask()`**; the effects of `sigprocmask()` in a multithreaded process are not the portable way to coordinate masks. A safe synchronous handling design blocks the desired signal in the initial thread **before creating workers** (so they inherit the mask), then uses `sigwait()` or another documented synchronous acceptance interface in a designated receiver. The signal disposition remains process-wide, while each thread independently owns its mask.
+
 An arriving blocked signal can remain **pending** until delivery becomes eligible or it is accepted synchronously. A signal disposition of ignore, by contrast, can cause a signal to be discarded rather than held for later delivery. Standard signals normally coalesce while pending.
 
 ~~~text

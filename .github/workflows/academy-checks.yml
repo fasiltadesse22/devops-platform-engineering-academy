@@ -40,6 +40,8 @@ jobs:
         run: bash labs/1.1.3/run-local.sh
       - name: Reproduce bounded Linux signal and exit-status lab
         run: bash labs/1.1.4/run-local.sh
+      - name: Reproduce bounded Linux child lifecycle lab
+        run: bash labs/1.1.5/run-local.sh
       - name: Desktop browser smoke test
         run: npm run test:e2e
       - name: Upload desktop appearance screenshots

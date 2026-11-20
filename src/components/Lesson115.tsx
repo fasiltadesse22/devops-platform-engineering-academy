@@ -79,7 +79,6 @@ export default function Lesson115({sectionRequest,onSectionVisible}:{sectionRequ
   return ()=>{window.removeEventListener('scroll',onScroll);if(frame)window.cancelAnimationFrame(frame);};
  },[mode,visible]);
  const selected=stages.find(s=>s.id===stage)!;
- const parentLabel=parentExited?adoption==='subreaper'?'Supervisor / subreaper R':'Namespace init PID 1':'Intermediate parent P';
  const zombieLabels=['Create a child','Let the child exit','Inspect retained zombie','Call waitpid()','Reaped: no waitable record'];
  const waitDescription:Record<Wait,{name:string;result:string;state:string;meaning:string;limit:string}>={
   living:{name:'Child still executing',result:'waitpid(..., WNOHANG) → 0',state:'S/R (possible)',meaning:'No terminal status available yet; child continues executing or waiting.',limit:'A state snapshot cannot prove all future exits.'},

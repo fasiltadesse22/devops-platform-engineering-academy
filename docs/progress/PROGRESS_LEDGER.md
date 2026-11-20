@@ -11,7 +11,9 @@
 **Project-first decision:** no demonstrated PetClinic reaping defect and no justified code change. A container entrypoint line cannot prove live process behavior.  
 **Remaining limitations:** no running PetClinic gateway, real JVM child process, container PID1 instance, actual namespace init teardown, OOM or production child leak. Human mastery unassessed.  
 **Curriculum status:** Parts 1.1.1–1.1.5 authored/available; Parts 1.1.6–1.1.24 planned. Cluster 1.1 not complete.  
-**Integration:** PR #9 opened; final CI/merge reference must be updated only after complete successful verification.  
+**Integration:** [PR #9](https://github.com/fasiltadesse22/devops-platform-engineering-academy/pull/9) successfully squash-merged into `main` as commit `9fbf2351753fcc849e042e99872240dc90cc7d1d`.  
+**Verified complete V0.9 quality gate:** [GitHub Actions run 44727848050](https://github.com/fasiltadesse22/devops-platform-engineering-academy/actions/runs/44727848050) **success**: TypeScript/Vite build, lint, 8 unit test files (24 tests), previous Linux labs 1.1.1–1.1.4, Part 1.1.5 bounded lab A–F/H (G blocked as documented), standalone Java check and 19 desktop Chromium checks. Earlier candidate CI found C `-Werror` misleading indentation and an unused strict TypeScript variable; both were corrected and rerun before merge.  
+**Evidence boundary:** none of the green tests certifies real PetClinic gateway child lifecycle, a successfully created PID namespace, production leak remediation or independent human mastery.  
 **Next target:** Part 1.1.6 — systemd Supervision, Units and Restart Semantics.
 
 ---

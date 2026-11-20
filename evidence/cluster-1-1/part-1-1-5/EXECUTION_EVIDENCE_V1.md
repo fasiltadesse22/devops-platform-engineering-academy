@@ -154,7 +154,7 @@ H-postcleanup parent_native_threads=1
 | SIGCHLD may coalesce | E observed 2 notifications for 3 exits | Count is run-specific |
 | WNOWAIT does not reap | F observed `Z` after peek, ECHILD after final wait | Kernel-dependent interface |
 | PID namespace behavior | **BLOCKED** with explicit `Operation not permitted` | Conceptual source-documented only |
-| Prior four lessons preserved | Early CI run 44726126470 passed earlier lab/build/unit/browser regression | Final V0.9 UI still requires its own complete gate |
+| Prior four lessons preserved | [Full V0.9 run 44727848050](https://github.com/fasiltadesse22/devops-platform-engineering-academy/actions/runs/44727848050) passed build, lint, 24 unit tests, all five Linux lab steps and 19 desktop Chromium checks | Does not establish independent human mastery or PetClinic runtime |
 
 **No invented work:** the interactive models should use pedagogical numbers and label them as such. Only the lines transcribed here from the CI run can be cited as the above observed IDs and statuses. The source-inspected PetClinic Dockerfile is not live container PID1 evidence.
 

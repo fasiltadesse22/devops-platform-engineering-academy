@@ -169,7 +169,7 @@ export default function Lesson113({sectionRequest,onSectionVisible}:{sectionRequ
    <div className="l111-lab-protocol"><h3>Prediction → execution → observation → alternative → verification</h3><div className="l111-protocol-track">{['Predict','Set up','Execute','Observe','Interpret','Disprove','Verify','Conclude'].map((x,i)=><span key={x}><b>{i+1}</b>{x}</span>)}</div></div>
    <div className="l111-code-preview"><div className="l111-code-top"><span><Code2 size={17}/> Reproducible source</span><div>{[{name:'C lab',value:cSource},{name:'Safe runner',value:runnerSource}].map((x,i)=><button key={x.name} className={i===selectedCode?'active':''} aria-pressed={i===selectedCode} onClick={()=>setSelectedCode(i)}>{x.name}</button>)}</div></div><pre><code>{selectedCode===0?cSource:runnerSource}</code></pre></div>
    <button className="l111-evidence-toggle" aria-expanded={showEvidence} onClick={()=>setShowEvidence(x=>!x)}><FileText size={17}/>{showEvidence?'Hide':'Show'} complete actual Linux evidence <ChevronRight size={15}/></button>
-   {showEvidence&&<StudyMarkdown content={evidence}/>}
+   {showEvidence&&<StudyMarkdown content={evidence} sourcePath="evidence/cluster-1-1/part-1-1-3/EXECUTION_EVIDENCE_V1.md"/>}
   </section>}
   {mode==='quiz'&&<section className="l111-mode-content">
    <div className="l111-subhead"><div><span className="l111-kicker">SENIOR/STAFF MECHANISM ASSESSMENT</span><h2>Diagnose latency without guessing from CPU charts</h2><p>For every case, defend which observation would falsify your explanation. The assessment does not certify mastery.</p></div><span>CASE {selectedCase+1} / {cases.length}</span></div>

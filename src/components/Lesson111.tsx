@@ -38,7 +38,7 @@ const levels=[
 {id:'application',label:'Application readiness',description:'Even after the kernel successfully installs a Java image, services must initialize and respond.'}
 ];
 const sources=[{name:'C launcher source',text:launcherSource},{name:'C target source',text:targetSource},{name:'Safe runner script',text:runnerSource}];
-function Markdown({value}:{value:string}) {return <StudyMarkdown content={value} className="l111-markdown"/>;}
+function Markdown({value,sourcePath}:{value:string;sourcePath?:string}) {return <StudyMarkdown content={value} sourcePath={sourcePath} className="l111-markdown"/>;}
 export default function Lesson111({sectionRequest,onSectionVisible}:{sectionRequest?:{id:string;nonce:number};onSectionVisible?:(id:string)=>void}){
   const [mode,setMode]=useState<Mode>('guide');
   const activeSectionRef=useRef('lesson111-section-0');
@@ -159,7 +159,7 @@ export default function Lesson111({sectionRequest,onSectionVisible}:{sectionRequ
       <div className="l111-lab-protocol"><h3>Experiment contract</h3><div className="l111-protocol-track">{['Predict','Setup','Execute','Observe','Interpret','Disprove','Verify','Conclude'].map((s,i)=><span key={s}><b>{i+1}</b>{s}</span>)}</div><p>Each part of the lab should say what is planned, what was observed, and what remains unknown. An illustrative React model is never runtime verification.</p></div>
       <div className="l111-code-preview"><div className="l111-code-top"><span><Code2 size={17}/> Reproducible lab source</span><div>{sources.map((s,i)=><button key={s.name} className={sourceIndex===i?'active':''} onClick={()=>setSourceIndex(i)}>{s.name}</button>)}</div></div><pre><code>{sources[sourceIndex].text}</code></pre></div>
       <button className="l111-evidence-toggle" aria-expanded={showEvidence} onClick={()=>setShowEvidence(x=>!x)}><FileText size={17}/> {showEvidence?'Hide':'Read'} complete captured evidence <ChevronRight size={15}/></button>
-      {showEvidence&&<Markdown value={evidence}/>}
+      {showEvidence&&<Markdown value={evidence} sourcePath="evidence/cluster-1-1/part-1-1-1/EXECUTION_EVIDENCE_V1.md"/>}
       <div className="l111-caution"><TriangleAlert size={18}/><span>Run only in an owned Linux environment. The exact observed PID 473 and binary hashes are specific to the recorded environment, not universal expected output.</span></div>
     </div>}
     {mode==='quiz'&&<section className="l111-mode-content">

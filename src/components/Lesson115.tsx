@@ -156,7 +156,7 @@ export default function Lesson115({sectionRequest,onSectionVisible}:{sectionRequ
    <div className="l111-lab-protocol"><h3>Prediction → operation → observation → disproof → verification</h3><div className="l111-protocol-track">{['Predict','Create','Observe','Interpret','Challenge','Reap','Verify','Conclude'].map((x,i)=><span key={x}><b>{i+1}</b>{x}</span>)}</div></div>
    <div className="l111-code-preview"><div className="l111-code-top"><span><Code2 size={17}/> Reproducible source</span><div>{sourceFiles.map((f,i)=><button key={f.label} aria-pressed={sourceIndex===i} className={sourceIndex===i?'active':''} onClick={()=>setSourceIndex(i)}>{f.label}</button>)}</div></div><pre><code>{sourceFiles[sourceIndex].code}</code></pre></div>
    <button className="l111-evidence-toggle" aria-expanded={showEvidence} onClick={()=>setShowEvidence(v=>!v)}><FileText size={17}/>{showEvidence?'Hide':'Show'} complete actual lifecycle evidence <ChevronRight size={15}/></button>
-   {showEvidence&&<StudyMarkdown content={evidence}/>}
+   {showEvidence&&<StudyMarkdown content={evidence} sourcePath="evidence/cluster-1-1/part-1-1-5/EXECUTION_EVIDENCE_V1.md"/>}
   </section>}
   {mode==='diagnosis'&&<section className="l111-mode-content">
    <div className="l111-subhead"><div><span className="l111-kicker">SENIOR/STAFF · ADVERSE CASE ASSESSMENT</span><h2>Find the reaping owner before selecting a fix</h2><p>Challenge the same symptom with competing hypotheses and an evidence plan. Answering multiple choice is not the same as independent mastery.</p></div><span>CASE {caseIndex+1}/{cases.length}</span></div>

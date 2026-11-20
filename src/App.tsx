@@ -1,5 +1,5 @@
 import { Suspense, useCallback, useEffect, useMemo, useState } from 'react';
-import StudyMarkdown from './components/StudyMarkdown';
+import StudyMarkdown, {MarkdownSourceProvider} from './components/StudyMarkdown';
 import { Activity, ArrowLeft, ArrowRight, BookOpenText, CheckCircle2, ChevronDown, ChevronRight, CircleHelp, ClipboardList, Compass, ExternalLink, FileText, Layers, Menu, Moon, Network, Search, Server, ShieldCheck, Sun, X } from 'lucide-react';
 import { allClusters, getCluster, getPhase, roadmap, type Cluster } from './roadmap';
 import Cluster11Blueprint from './components/Cluster11Blueprint';
@@ -28,6 +28,7 @@ const titles: Record<View, string> = {
   progress: 'Progress and evidence'
 };
 const documents: Partial<Record<View, string>> = { roadmap: masterRoadmap, evolution, coverage: traceability, audit, contract, progress };
+const documentPaths:Partial<Record<View,string>>={roadmap:'docs/roadmap/MASTER_ROADMAP_V1.md',evolution:'docs/roadmap/PROJECT_EVOLUTION_MAP_V1.md',coverage:'docs/roadmap/COVERAGE_TRACEABILITY_MATRIX_V1.md',audit:'docs/audits/PETCLINIC_BASELINE_AUDIT_V1.md',contract:'docs/contracts/DUAL_REPOSITORY_EXECUTION_CONTRACT_V1.md',progress:'docs/progress/PROGRESS_LEDGER.md'};
 
 function IconFor({ view }: { view: View }) {
   const map = {home: Compass, roadmap: BookOpenText, clusters: Layers, blueprint: BookOpenText, ...Object.fromEntries(lessons.map(l=>[l.view,BookOpenText])), dependency: Network, evolution: Server, coverage: CheckCircle2, audit: Search, contract: ShieldCheck, progress: ClipboardList} as Record<View,typeof BookOpenText>;
@@ -37,8 +38,8 @@ function IconFor({ view }: { view: View }) {
 function StatusPill({status}:{status:Status}){
   return <span className={'status status-'+status}><span className="status-dot" />{status.replace('-', ' ')}</span>;
 }
-function DocumentViewer({ content }: {content:string}) {
-  return <StudyMarkdown content={content} className="study-reference-prose"/>;
+function DocumentViewer({ content, sourcePath }: {content:string;sourcePath?:string}) {
+  return <StudyMarkdown content={content} sourcePath={sourcePath} className="study-reference-prose"/>;
 }
 function Topology() {
   return <div className="topology" aria-label="Simplified PetClinic service dependency diagram">
@@ -172,9 +173,9 @@ function App() {
           <div className="cluster-layout"><div className="cluster-browser"><div className="phase-selector"><label htmlFor="phase">Engineering phase</label><select id="phase" value={activePhase} onChange={e=>selectPhase(Number(e.target.value))}>{roadmap.phases.map(p=><option key={p.id} value={p.id}>{p.id} — {p.title}</option>)}</select></div><div className="cluster-list" aria-label="Clusters in phase">{active?.clusters.map(c=><button className={selectedId===c.id?'selected':''} key={c.id} onClick={()=>setSelectedId(c.id)}><span>{c.id}</span>{c.title}<ChevronRight size={16}/></button>)}</div></div><div className="cluster-document"><ClusterDetail key={selected.id} cluster={selected} onSelect={selectCluster}/></div></div>
         </>}
         {view==='blueprint'&&<Cluster11Blueprint key={blueprintPart} initialPart={blueprintPart} focusPart={focusBlueprintPart} onOpenLessonPart={openLessonPart}/>}
-        {ActiveLessonComponent&&<Suspense fallback={<p role="status" className="small muted">Loading complete technical lesson…</p>}><ActiveLessonComponent sectionRequest={sectionRequest} onSectionVisible={onVisibleSection}/></Suspense>}
+        {ActiveLessonComponent&&activeLesson&&<MarkdownSourceProvider sourcePath={activeLesson.manuscriptPath}><Suspense fallback={<p role="status" className="small muted">Loading complete technical lesson…</p>}><ActiveLessonComponent sectionRequest={sectionRequest} onSectionVisible={onVisibleSection}/></Suspense></MarkdownSourceProvider>}
         {view==='dependency'&&<><div className="page-heading"><span className="eyebrow">CAUSAL LEARNING ORDER</span><h1>Engineering dependencies</h1><p>Explore prerequisite relationships before starting a cluster. Networking, Linux, container isolation, control-plane semantics and delivery are intentionally sequenced.</p></div><DependencyView selectCluster={selectCluster}/></>}
-        {documents[view]&&<><div className="page-heading"><span className="eyebrow">AUTHORITATIVE REPOSITORY DOCUMENT</span><h1>{titles[view]}</h1><p>{view==='roadmap'?'This is the complete Markdown specification, rendered directly from the tracked authoritative file. No content has been summarized or hidden.':'This document is rendered from its repository source; proposed outcomes are not presented as executed experiments.'}</p></div><div className="doc-toolbar"><span><FileText size={16}/> Read-only tracked source</span><span>{documents[view]!.split('\n').length.toLocaleString()} lines</span></div><DocumentViewer content={documents[view]!}/></>}
+        {documents[view]&&<><div className="page-heading"><span className="eyebrow">AUTHORITATIVE REPOSITORY DOCUMENT</span><h1>{titles[view]}</h1><p>{view==='roadmap'?'This is the complete Markdown specification, rendered directly from the tracked authoritative file. No content has been summarized or hidden.':'This document is rendered from its repository source; proposed outcomes are not presented as executed experiments.'}</p></div><div className="doc-toolbar"><span><FileText size={16}/> Read-only tracked source</span><span>{documents[view]!.split('\n').length.toLocaleString()} lines</span></div><DocumentViewer content={documents[view]!} sourcePath={documentPaths[view]}/></>}
         {view==='home'&&<footer className="app-footer">Source-grounded curriculum · Desktop-focused V0.9 · PetClinic engineering repository remains independent</footer>}
       </div>
     </main>

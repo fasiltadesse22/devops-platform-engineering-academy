@@ -129,7 +129,7 @@ export default function Lesson112({sectionRequest,onSectionVisible}:{sectionRequ
     <div className="l111-lab-protocol"><h3>Laboratory reasoning contract</h3><div className="l111-protocol-track">{['Prediction','Setup','Execution','Observation','Interpretation','Negative test','Verification','Conclusion'].map((label,i)=><span key={label}><b>{i+1}</b>{label}</span>)}</div></div>
     <div className="l111-code-preview"><div className="l111-code-top"><span><Code2 size={16}/> Checkable experiment source</span><div>{code.map((x,i)=><button key={x.label} aria-pressed={codeIndex===i} className={codeIndex===i?'active':''} onClick={()=>setCodeIndex(i)}>{x.label}</button>)}</div></div><pre><code>{code[codeIndex].source}</code></pre></div>
     <button className="l111-evidence-toggle" aria-expanded={showEvidence} onClick={()=>setShowEvidence(x=>!x)}><FileText size={16}/>{showEvidence?'Hide':'Show'} complete actual evidence <ChevronRight size={15}/></button>
-    {showEvidence&&<StudyMarkdown content={evidence}/>}
+    {showEvidence&&<StudyMarkdown content={evidence} sourcePath="evidence/cluster-1-1/part-1-1-2/EXECUTION_EVIDENCE_V1.md"/>}
     <div className="l111-caution"><TriangleAlert size={17}/><span>Run experiments only in an owned Linux environment. Exact PIDs in the record are ephemeral. A successful React visualization is not OS evidence.</span></div>
   </section>}
   {mode==='quiz'&&<section className="l111-mode-content">

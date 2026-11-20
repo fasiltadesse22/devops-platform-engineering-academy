@@ -71,7 +71,8 @@ static int orphan(const char *tag){
  int bad=collect("reap-intermediate",mid,17);
  char s[100]={0};int observed=state(gc,s,sizeof(s));long newparent=parent(gc);
  printf("%s-orphan observed_PID=%ld adopted_PPId=%ld subreaper_PID=%ld State=%s",tag,(long)gc,newparent,(long)getpid(),observed==0?s:"unavailable\n");
- if(write(ready[1],"x",1)!=1)bad=1;close(ready[1]);
+ if(write(ready[1],"x",1)!=1)bad=1;
+ close(ready[1]);
  bad|=collect("reap-adopted",gc,19);
  return bad||observed<0||newparent!=getpid()?38:0;
 }

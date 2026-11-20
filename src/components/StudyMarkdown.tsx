@@ -71,7 +71,8 @@ function CodePanel({children}: {children?:ReactNode}) {
 
 /** One source-based rendering contract for technical prose and evidence. */
 export default function StudyMarkdown({content,className='',sourcePath}: StudyMarkdownProps) {
-  const file=sourcePath??useContext(MarkdownSourceContext);
+  const inherited=useContext(MarkdownSourceContext);
+  const file=sourcePath??inherited;
   return <div className={'markdown study-prose '+className}>
     <ReactMarkdown remarkPlugins={[remarkGfm]} components={{
       pre: ({children})=><CodePanel>{children}</CodePanel>,

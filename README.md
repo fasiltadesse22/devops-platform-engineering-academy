@@ -11,7 +11,7 @@ React + TypeScript interactive learning academy (V0.9) for comprehensive Linux, 
 Requires Node.js 20.19+ or 22.12+ and npm.
 
 ```bash
-npm install
+npm ci
 npm run dev
 ```
 
@@ -31,7 +31,7 @@ If the first page looks blank, check browser devtools console and the Vite termi
 
 - [Authoritative roadmap](docs/roadmap/MASTER_ROADMAP_V1.md)
 - [Part 1.1.1 full manuscript](docs/lessons/cluster-1-1/PART_1_1_1_LINUX_EXECUTION_V1.md), [Linux execution evidence](evidence/cluster-1-1/part-1-1-1/EXECUTION_EVIDENCE_V1.md) and [reproducible C lab](labs/1.1.1/run-local.sh)
-- [Cluster 1.1 complete chapter-and-part blueprint](docs/blueprints/CLUSTER_1_1_LINUX_EXECUTION_BLUEPRINT_V1.md) (7 chapters, 24 scoped parts (first 3 lessons available); all full content also available in React)
+- [Cluster 1.1 complete chapter-and-part blueprint](docs/blueprints/CLUSTER_1_1_LINUX_EXECUTION_BLUEPRINT_V1.md) (7 chapters, 24 scoped parts; five authored lessons, nineteen planned; all full content available in React)
 - [Mandatory coverage matrix](docs/roadmap/COVERAGE_TRACEABILITY_MATRIX_V1.md)
 - [PetClinic evolution map](docs/roadmap/PROJECT_EVOLUTION_MAP_V1.md)
 - [PetClinic read-only baseline audit](docs/audits/PETCLINIC_BASELINE_AUDIT_V1.md)
@@ -81,3 +81,8 @@ If the first page looks blank, check browser devtools console and the Vite termi
 - Interactive lifecycle explorer, zombie/reaping simulator, orphan and child subreaper adoption, source-documented PID namespace model, wait-state workbench, source/evidence inspector and Senior/Staff diagnostic assessment.
 - Chapter C02 → Part 1.1.5 → individual sections in expandable sidebar; light/dark modes; existing lesson regressions and user-facing editorial style preserved.
 - **No PetClinic modification or runtime claim.** A source-inspected Dockerfile and Linux toy labs are not proof of actual JVM subprocess or container PID1 behavior. Authored ≠ mastered.
+
+
+## V0.9 stabilization (no additional authored lesson)
+
+The typed lesson registry drives authored status, navigation and lazy loading for Parts 1.1.1–1.1.5. Canonical manuscripts and Linux evidence are preserved. Source-relative manuscript/evidence links resolve against their tracked repository source path. The application distinguishes five authored lessons from unassessed learner mastery. Use Node.js 22 and npm ci from the committed package-lock.json. Desktop Chromium and existing interactive textbook behavior remain the verification target. The independent PetClinic fork has its own process-safety and Maven baseline verification; neither means that real gateway traffic was executed.

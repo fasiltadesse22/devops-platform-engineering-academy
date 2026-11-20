@@ -407,3 +407,16 @@ test('Part 1.1.5 desktop light/dark reader preserves all four earlier lessons',a
  await page.locator('.tree-part-name').filter({hasText:'1.1.6'}).click();
  await expect(page.locator('.bp-flow-part.selected .bp-flow-status')).toContainText('Planned');
 });
+
+
+test('Stabilization: manuscript source links lead to canonical tracked GitHub files',async({page})=>{
+ await page.goto('/');
+ await page.getByRole('button',{name:'Expand C02'}).click();
+ await page.locator('.tree-part-name').filter({hasText:'1.1.5'}).click();
+ const lab=page.locator('.l115 .study-prose a[href*="labs/1.1.5/run-local.sh"]').first();
+ await expect(lab).toHaveAttribute('href',/github\.com\/fasiltadesse22\/devops-platform-engineering-academy\/blob\/main\/labs\/1\.1\.5\/run-local\.sh/);
+ await page.locator('.tree-part-name').filter({hasText:'1.1.4'}).click();
+ const evidence=page.locator('.l114 .study-prose a[href*="evidence/cluster-1-1/part-1-1-4/EXECUTION_EVIDENCE_V1.md"]').first();
+ await expect(evidence).toHaveAttribute('href',/github\.com\/fasiltadesse22\/devops-platform-engineering-academy\/blob\/main\/evidence\/cluster-1-1/);
+ await expect(page.locator('.l114 .l111-document-section')).toHaveCount(30);
+});

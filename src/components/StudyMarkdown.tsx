@@ -1,10 +1,15 @@
-import { useRef, useState, type ReactNode, isValidElement } from 'react';
+import { createContext, useContext, useRef, useState, type ReactNode, isValidElement } from 'react';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import { Check, Copy, FileCode2, Info, Terminal } from 'lucide-react';
 import './studyMarkdown.css';
+import {resolveSourceHref} from '../sourceLinks';
 
-type StudyMarkdownProps = { content: string; className?: string };
+type StudyMarkdownProps = { content: string; className?: string; sourcePath?:string };
+const MarkdownSourceContext=createContext<string|undefined>(undefined);
+export function MarkdownSourceProvider({sourcePath,children}:{sourcePath:string;children:ReactNode}){
+ return <MarkdownSourceContext.Provider value={sourcePath}>{children}</MarkdownSourceContext.Provider>;
+}
 
 const noteLabels = [
   'Guiding question', 'Important', 'Exit criteria of this part', 'Prediction exercise',
@@ -65,12 +70,20 @@ function CodePanel({children}: {children?:ReactNode}) {
 }
 
 /** One source-based rendering contract for technical prose and evidence. */
-export default function StudyMarkdown({content,className=''}: StudyMarkdownProps) {
+export default function StudyMarkdown({content,className='',sourcePath}: StudyMarkdownProps) {
+  const inherited=useContext(MarkdownSourceContext);
+  const file=sourcePath??inherited;
   return <div className={'markdown study-prose '+className}>
     <ReactMarkdown remarkPlugins={[remarkGfm]} components={{
       pre: ({children})=><CodePanel>{children}</CodePanel>,
       table: ({children})=><div className="study-table-scroll" role="region" aria-label="Scrollable comparison table" tabIndex={0}><table>{children}</table></div>,
-      blockquote: ({children})=><aside className="study-note"><Info size={17} aria-hidden="true"/><div>{children}</div></aside>
+      blockquote: ({children})=><aside className="study-note"><Info size={17} aria-hidden="true"/><div>{children}</div></aside>,
+      a:({href,children})=>{
+        const url=resolveSourceHref(href,file);
+        if(!url)return <span>{children}</span>;
+        const external=/^https?:/i.test(url);
+        return <a href={url} target={external?'_blank':undefined} rel={external?'noopener noreferrer':undefined}>{children}</a>;
+      }
     }}>{emphasizeExistingNotes(content)}</ReactMarkdown>
   </div>;
 }

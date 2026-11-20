@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import StudyMarkdown from './StudyMarkdown';
 import { AlertTriangle, ArrowRight, BookOpenText, CheckCircle2, ChevronDown, ChevronRight, ClipboardCheck, FileText, GitBranch, Layers, ListTree, Search, Server, ShieldAlert, Terminal } from 'lucide-react';
 import data from '../data/cluster11Blueprint.json';
+import {getLesson,authoredCount} from '../lessonRegistry';
 import fullBlueprint from '../../docs/blueprints/CLUSTER_1_1_LINUX_EXECUTION_BLUEPRINT_V1.md?raw';
 import './cluster11.css';
 
@@ -44,7 +45,7 @@ const guide = [
   { title: 'Collect provenance and counterfactuals', text: 'Record environment, process start identity, cgroup path, timestamp and commands. Explain what evidence would reject your hypothesis.' },
   { title: 'Separate blueprint from execution', text: 'This academy stage supplies experiment contracts, not runtime output. No PetClinic process was started, stopped or altered here.' }
 ];
-export default function Cluster11Blueprint({onOpenLesson,onOpenLesson112,onOpenLesson113,onOpenLesson114,onOpenLesson115,initialPart='1.1.1',focusPart=false}:{onOpenLesson:()=>void;onOpenLesson112:()=>void;onOpenLesson113:()=>void;onOpenLesson114:()=>void;onOpenLesson115:()=>void;initialPart?:string;focusPart?:boolean}) {
+export default function Cluster11Blueprint({onOpenLessonPart,initialPart='1.1.1',focusPart=false}:{onOpenLessonPart:(id:string)=>void;initialPart?:string;focusPart?:boolean}) {
   const [mode,setMode] = useState<Page>('explore');
   const [activeChapter,setActiveChapter] = useState(data.parts.find(p=>p.id===initialPart)?.chapter??'C01');
   const [activePart,setActivePart] = useState(initialPart);
@@ -79,11 +80,11 @@ export default function Cluster11Blueprint({onOpenLesson,onOpenLesson112,onOpenL
       <div className="bp-eyebrow"><span className="bp-live-dot"/> CLUSTER 1.1 · DEEP-LEARNING BLUEPRINT V1.0</div>
       <h1>Linux execution & <span>diagnostic primitives</span></h1>
       <p>Understand how the kernel creates, schedules, supervises, constrains and terminates the processes behind a production Spring service. This is the complete learning plan—not executed lessons.</p>
-      <div className="bp-hero-meta"><span><Layers size={15}/> 7 chapters</span><span><BookOpenText size={15}/> 24 scoped parts</span><span><ShieldAlert size={15}/> 5 authored lessons · mastery unassessed</span></div>
+      <div className="bp-hero-meta"><span><Layers size={15}/> 7 chapters</span><span><BookOpenText size={15}/> 24 scoped parts</span><span><ShieldAlert size={15}/> {authoredCount} authored lessons · mastery unassessed</span></div>
       <div className="bp-switch" role="group" aria-label="Blueprint reading mode"><button className={mode==='explore'?'selected':''} onClick={()=>setMode('explore')}><ListTree size={16}/> Interactive explorer</button><button className={mode==='source'?'selected':''} onClick={()=>setMode('source')}><FileText size={16}/> Full authoritative blueprint</button></div>
     </header>
 
-    {mode==='source'?<section className="bp-source"><div className="bp-source-header"><span><FileText size={16}/> Complete source document</span><span>{fullBlueprint.split('\n').length.toLocaleString()} lines · no abridgement</span></div><StudyMarkdown content={fullBlueprint} className="blueprint-source-prose"/></section>:<>
+    {mode==='source'?<section className="bp-source"><div className="bp-source-header"><span><FileText size={16}/> Complete source document</span><span>{fullBlueprint.split('\n').length.toLocaleString()} lines · no abridgement</span></div><StudyMarkdown content={fullBlueprint} className="blueprint-source-prose" sourcePath="docs/blueprints/CLUSTER_1_1_LINUX_EXECUTION_BLUEPRINT_V1.md"/></section>:<>
       <section className="bp-overview" aria-label="Blueprint learning path">
         <div className="bp-section-head"><div><span className="bp-kicker">DEPENDENCY-FIRST DESIGN</span><h2>Seven chapters, one causal learning path</h2></div><span className="bp-planned-label">Scope ready · lessons planned</span></div>
         <div className="bp-chapter-rail">{data.chapters.map((ch,i)=><button key={ch.id} aria-pressed={activeChapter===ch.id} onClick={()=>chooseChapter(ch.id)} className={'bp-chapter-tile '+(ch.id===activeChapter?'active':'')}><span className="bp-chapter-number">{String(i+1).padStart(2,'0')}</span><span className="bp-chapter-name">{ch.title}</span><span className="bp-chapter-parts">{ch.parts.length} parts <ChevronRight size={14}/></span></button>)}</div>
@@ -97,8 +98,8 @@ export default function Cluster11Blueprint({onOpenLesson,onOpenLesson112,onOpenL
             const part=data.parts.find(p=>p.id===partId)!;
             const next=data.parts.filter(p=>p.prerequisites.includes(part.id));
             return <article key={part.id} id={'bp-part-'+part.id.replaceAll('.','-')} className={'bp-flow-part '+(selected.id===part.id?'selected':'')}>
-              <div className="bp-flow-title"><div><span className="bp-kicker">PART {part.id} · SCOPE CONTRACT</span><h3>{part.title}</h3></div><span className={'bp-flow-status '+(part.status==='available'?'available':'')}>{part.status==='available'?'Lesson available':'Planned'}</span></div>
-              {(['1.1.1','1.1.2','1.1.3','1.1.4','1.1.5'].includes(part.id))&&<div className="bp-flow-cta">The complete Part {part.id} manuscript and its bounded Linux evidence are available. PetClinic runtime remains unverified. <button onClick={part.id==='1.1.5'?onOpenLesson115:part.id==='1.1.4'?onOpenLesson114:part.id==='1.1.3'?onOpenLesson113:part.id==='1.1.2'?onOpenLesson112:onOpenLesson}>Read full interactive lesson <ArrowRight size={15}/></button></div>}
+              <div className="bp-flow-title"><div><span className="bp-kicker">PART {part.id} · SCOPE CONTRACT</span><h3>{part.title}</h3></div><span className={'bp-flow-status '+(getLesson(part.id)?'available':'')}>{getLesson(part.id)?'Lesson available':'Planned'}</span></div>
+              {getLesson(part.id)&&<div className="bp-flow-cta">The complete Part {part.id} manuscript and its bounded Linux evidence are available. PetClinic runtime remains unverified. <button onClick={()=>onOpenLessonPart(part.id)}>Read full interactive lesson <ArrowRight size={15}/></button></div>}
               <div className="bp-flow-sections">
                 <section><h4><Layers size={16}/> Internal mechanisms</h4><p>{part.mechanisms}</p></section>
                 <section><h4><Terminal size={16}/> Experiment specification</h4><p>{part.plannedExperiment}</p></section>

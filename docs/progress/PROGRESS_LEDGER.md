@@ -1,3 +1,21 @@
+# Stabilization checkpoint — Academy V0.9 (no new curriculum part)
+
+**Audit starting main:** `b53e91579d4c0dddf1c704f96ff84fc92cbd6681` (2026-11-20).
+**Tracked PetClinic fork baseline during this PR:** `e8b747ab522721076cacb5cf688eb8a54ba8c5c9`; independent PetClinic stabilization is PR #1, with separate CI and ownership.
+**PR:** [Academy stabilization #10](https://github.com/fasiltadesse22/devops-platform-engineering-academy/pull/10).
+**Verified feature-branch CI:** [Actions run 44798942826](https://github.com/fasiltadesse22/devops-platform-engineering-academy/actions/runs/44798942826) completed successfully: clean npm ci, TypeScript/Vite production build, ESLint, 28 unit tests in 9 test files, all five Linux laboratory stages, standalone Java sample and 19 desktop Chromium checks.
+**R03:** Committed npm lockfile generated with one-time branch-only workflow; removed temporary write-capable generator and changed regular CI to npm ci.
+**R04:** Typed lesson registry is canonical for the five authored part IDs, titles, chapters, section navigation, source/evidence paths and lazy component loader. Blueprint status and registry invariants verified; Part 1.1.6 onwards remains planned.
+**R05:** Repository-relative Markdown links resolve from original manuscript/evidence/blueprint paths to source-controlled GitHub destinations; unit checks verify every relative link in Parts 1.1.1–1.1.5 against tracked files. Homepage distinguishes authored lessons from learner mastery; stale README counts corrected.
+**R08:** Initial JavaScript chunk reduced from 1,141.69 kB (gzip 349.37 kB) to 703.08 kB (gzip 205.27 kB). The remaining chunk-size warning is real; further reference-document splitting is deferred to a separate measured improvement.
+**R09:** Additional registry/content/file integrity checks; not a proof of semantic completeness or learner mastery.
+**Preservation:** All five canonical manuscripts, laboratory source, previous evidence, roadmap and blueprint remain unchanged. Editorial long-form reading, interactive workbenches, and dark/light themes remain tested. Desktop primary; no mobile gate.
+**Deferred:** New permanent URL/deep-link routing, large shared lesson-shell extraction and further code-splitting are P2 and outside this minimal stabilization. GitHub branch-protection enforcement remains unverified through connector permissions.
+**Not proven:** PetClinic live Gateway requests, actual JVM/namespace PID 1 behavior, application readiness or learner mastery.
+**Merge/final main SHA:** record exact verified result only after PR checks and merge.
+**Next target:** Part 1.1.6 — systemd Supervision, Units and Restart Semantics. It remains planned.
+
+---
 # Course 3 checkpoint — Part 1.1.5 / Academy V0.9
 
 **Date:** 2026-11-20.  

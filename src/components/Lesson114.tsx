@@ -163,7 +163,7 @@ export default function Lesson114({sectionRequest,onSectionVisible}:{sectionRequ
    <div className="l111-lab-protocol"><h3>Evidence sequence</h3><div className="l111-protocol-track">{['Predict','Target','Generate','Observe','Interpret','Challenge','Verify','Decide'].map((x,i)=><span key={x}><b>{i+1}</b>{x}</span>)}</div></div>
    <div className="l111-code-preview"><div className="l111-code-top"><span><Code2 size={17}/> Reproducible source</span><div>{code.map((x,i)=><button key={x.label} aria-pressed={codeIndex===i} className={codeIndex===i?'active':''} onClick={()=>setCodeIndex(i)}>{x.label}</button>)}</div></div><pre><code>{code[codeIndex].content}</code></pre></div>
    <button className="l111-evidence-toggle" aria-expanded={showEvidence} onClick={()=>setShowEvidence(x=>!x)}><FileText size={17}/>{showEvidence?'Hide':'Show'} complete actual experimental evidence <ChevronRight size={15}/></button>
-   {showEvidence&&<StudyMarkdown content={evidence}/>}
+   {showEvidence&&<StudyMarkdown content={evidence} sourcePath="evidence/cluster-1-1/part-1-1-4/EXECUTION_EVIDENCE_V1.md"/>}
   </section>}
   {mode==='cases'&&<section className="l111-mode-content">
    <div className="l111-subhead"><div><span className="l111-kicker">ADVERSARIAL SENIOR / STAFF DIAGNOSIS</span><h2>Prove a shutdown cause, don't guess from an exit code</h2><p>Select an interpretation and inspect the evidence that would discriminate it. This exercise is practice—not certification of independent mastery.</p></div><span>CASE {caseIndex+1}/{cases.length}</span></div>

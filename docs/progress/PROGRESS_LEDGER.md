@@ -12,7 +12,7 @@
 **Preservation:** All five canonical manuscripts, laboratory source, previous evidence, roadmap and blueprint remain unchanged. Editorial long-form reading, interactive workbenches, and dark/light themes remain tested. Desktop primary; no mobile gate.
 **Deferred:** New permanent URL/deep-link routing, large shared lesson-shell extraction and further code-splitting are P2 and outside this minimal stabilization. GitHub branch-protection enforcement remains unverified through connector permissions.
 **Not proven:** PetClinic live Gateway requests, actual JVM/namespace PID 1 behavior, application readiness or learner mastery.
-**Merge/final main SHA:** record exact verified result only after PR checks and merge.
+**Verified integration:** [PR #10](https://github.com/fasiltadesse22/devops-platform-engineering-academy/pull/10) squash-merged into `main` as `8d3fc89bee02366f676e8ccc91452205c55227bf` after [successful Academy quality gate 44799896098](https://github.com/fasiltadesse22/devops-platform-engineering-academy/actions/runs/44799896098): clean npm ci, TypeScript/Vite, ESLint, 28/28 curriculum/unit tests, Parts 1.1.1–1.1.5 Linux labs, Java identity sample and **20/20 desktop Chromium tests**. CI verifies the published lesson links, not the correctness of every technical claim. PetClinic changes are tracked separately in its PR #1; its eventual merge SHA must be verified independently.
 **Next target:** Part 1.1.6 — systemd Supervision, Units and Restart Semantics. It remains planned.
 
 ---

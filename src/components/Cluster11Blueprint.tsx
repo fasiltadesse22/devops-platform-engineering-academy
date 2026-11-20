@@ -44,7 +44,7 @@ const guide = [
   { title: 'Collect provenance and counterfactuals', text: 'Record environment, process start identity, cgroup path, timestamp and commands. Explain what evidence would reject your hypothesis.' },
   { title: 'Separate blueprint from execution', text: 'This academy stage supplies experiment contracts, not runtime output. No PetClinic process was started, stopped or altered here.' }
 ];
-export default function Cluster11Blueprint({onOpenLesson,onOpenLesson112,onOpenLesson113,onOpenLesson114,initialPart='1.1.1',focusPart=false}:{onOpenLesson:()=>void;onOpenLesson112:()=>void;onOpenLesson113:()=>void;onOpenLesson114:()=>void;initialPart?:string;focusPart?:boolean}) {
+export default function Cluster11Blueprint({onOpenLesson,onOpenLesson112,onOpenLesson113,onOpenLesson114,onOpenLesson115,initialPart='1.1.1',focusPart=false}:{onOpenLesson:()=>void;onOpenLesson112:()=>void;onOpenLesson113:()=>void;onOpenLesson114:()=>void;onOpenLesson115:()=>void;initialPart?:string;focusPart?:boolean}) {
   const [mode,setMode] = useState<Page>('explore');
   const [activeChapter,setActiveChapter] = useState(data.parts.find(p=>p.id===initialPart)?.chapter??'C01');
   const [activePart,setActivePart] = useState(initialPart);
@@ -79,7 +79,7 @@ export default function Cluster11Blueprint({onOpenLesson,onOpenLesson112,onOpenL
       <div className="bp-eyebrow"><span className="bp-live-dot"/> CLUSTER 1.1 · DEEP-LEARNING BLUEPRINT V1.0</div>
       <h1>Linux execution & <span>diagnostic primitives</span></h1>
       <p>Understand how the kernel creates, schedules, supervises, constrains and terminates the processes behind a production Spring service. This is the complete learning plan—not executed lessons.</p>
-      <div className="bp-hero-meta"><span><Layers size={15}/> 7 chapters</span><span><BookOpenText size={15}/> 24 scoped parts</span><span><ShieldAlert size={15}/> 4 authored lessons · mastery unassessed</span></div>
+      <div className="bp-hero-meta"><span><Layers size={15}/> 7 chapters</span><span><BookOpenText size={15}/> 24 scoped parts</span><span><ShieldAlert size={15}/> 5 authored lessons · mastery unassessed</span></div>
       <div className="bp-switch" role="group" aria-label="Blueprint reading mode"><button className={mode==='explore'?'selected':''} onClick={()=>setMode('explore')}><ListTree size={16}/> Interactive explorer</button><button className={mode==='source'?'selected':''} onClick={()=>setMode('source')}><FileText size={16}/> Full authoritative blueprint</button></div>
     </header>
 
@@ -90,7 +90,7 @@ export default function Cluster11Blueprint({onOpenLesson,onOpenLesson112,onOpenL
       </section>
 
       <section className="bp-flow-reader" aria-label="Continuous chapter and part blueprint">
-        <div className="bp-flow-intro"><span className="bp-kicker">CONTINUOUS LEARNING CONTRACT</span><h2>All 24 part specifications, in reading order</h2><p>Use the expandable course tree in the left sidebar to jump to any chapter or part. Parts 1.1.1 through 1.1.4 are authored and available separately; later parts remain planned.</p></div>
+        <div className="bp-flow-intro"><span className="bp-kicker">CONTINUOUS LEARNING CONTRACT</span><h2>All 24 part specifications, in reading order</h2><p>Use the expandable course tree in the left sidebar to jump to any chapter or part. Parts 1.1.1 through 1.1.5 are authored and available separately; later parts remain planned.</p></div>
         {data.chapters.map((chapter,index)=><section key={chapter.id} id={'bp-chapter-'+chapter.id} className="bp-flow-chapter">
           <div className="bp-flow-chapter-head"><span>CHAPTER {String(index+1).padStart(2,'0')} · {chapter.id}</span><h2>{chapter.title}</h2><p>{chapter.question}</p><div className="bp-flow-outcome"><strong>Learning outcome:</strong> {chapter.outcome}</div></div>
           {chapter.parts.map(partId=>{
@@ -98,7 +98,7 @@ export default function Cluster11Blueprint({onOpenLesson,onOpenLesson112,onOpenL
             const next=data.parts.filter(p=>p.prerequisites.includes(part.id));
             return <article key={part.id} id={'bp-part-'+part.id.replaceAll('.','-')} className={'bp-flow-part '+(selected.id===part.id?'selected':'')}>
               <div className="bp-flow-title"><div><span className="bp-kicker">PART {part.id} · SCOPE CONTRACT</span><h3>{part.title}</h3></div><span className={'bp-flow-status '+(part.status==='available'?'available':'')}>{part.status==='available'?'Lesson available':'Planned'}</span></div>
-              {(['1.1.1','1.1.2','1.1.3','1.1.4'].includes(part.id))&&<div className="bp-flow-cta">The complete Part {part.id} manuscript and its bounded Linux evidence are available. PetClinic runtime remains unverified. <button onClick={part.id==='1.1.4'?onOpenLesson114:part.id==='1.1.3'?onOpenLesson113:part.id==='1.1.2'?onOpenLesson112:onOpenLesson}>Read full interactive lesson <ArrowRight size={15}/></button></div>}
+              {(['1.1.1','1.1.2','1.1.3','1.1.4','1.1.5'].includes(part.id))&&<div className="bp-flow-cta">The complete Part {part.id} manuscript and its bounded Linux evidence are available. PetClinic runtime remains unverified. <button onClick={part.id==='1.1.5'?onOpenLesson115:part.id==='1.1.4'?onOpenLesson114:part.id==='1.1.3'?onOpenLesson113:part.id==='1.1.2'?onOpenLesson112:onOpenLesson}>Read full interactive lesson <ArrowRight size={15}/></button></div>}
               <div className="bp-flow-sections">
                 <section><h4><Layers size={16}/> Internal mechanisms</h4><p>{part.mechanisms}</p></section>
                 <section><h4><Terminal size={16}/> Experiment specification</h4><p>{part.plannedExperiment}</p></section>
@@ -130,7 +130,7 @@ export default function Cluster11Blueprint({onOpenLesson,onOpenLesson112,onOpenL
         {showChecklist&&<div className="bp-checklist">{['I have a disposable owned Linux host or VM and identified effective privileges.','I know how to stop the experiment and preserve host headroom.','I have pinned PetClinic and external config revisions before any runtime claim.','I will distinguish source-inspected, planned and observed evidence.','I will avoid credentials, paid AI calls and dangerous global resource exhaustion.'].map((t,i)=><label key={t}><input type="checkbox" checked={checklist.includes(i)} onChange={e=>setChecklist(old=>e.target.checked?[...old,i]:old.filter(x=>x!==i))}/>{t}</label>)}<p>These ticks are **session-local planning notes**, not verified experiment evidence or lesson completion.</p></div>}
       </section>
 
-      <div className="bp-finish"><div><Server size={21}/><strong>Next executable part: 1.1.5</strong><p>Study PID 1, orphan/zombie process lifecycle and child reaping next; preserve the verified Part 1.1.4 signal/exit-status evidence.</p></div><button onClick={()=>{choosePart('1.1.5')}}>Review Part 1.1.5 scope <ArrowRight size={16}/></button></div>
+      <div className="bp-finish"><div><Server size={21}/><strong>Next executable part: 1.1.6</strong><p>Study systemd service supervision, units and restart semantics next; preserve the verified Part 1.1.5 child-lifecycle evidence.</p></div><button onClick={()=>{choosePart('1.1.6')}}>Review Part 1.1.6 scope <ArrowRight size={16}/></button></div>
     </>}
   </div>;
 }

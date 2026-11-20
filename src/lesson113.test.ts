@@ -15,8 +15,8 @@ describe('Part 1.1.3 complete scope and classified observations',()=>{
   }
  });
  it('preserves first three authored parts alongside Part 1.1.4, with later parts planned',()=>{
-  expect(blueprint.parts.filter(p=>p.status==='available').map(p=>p.id)).toEqual(['1.1.1','1.1.2','1.1.3','1.1.4']);
-  expect(blueprint.parts.slice(4).every(p=>p.status==='planned')).toBe(true);
+  expect(blueprint.parts.filter(p=>p.status==='available').map(p=>p.id)).toEqual(['1.1.1','1.1.2','1.1.3','1.1.4','1.1.5']);
+  expect(blueprint.parts.slice(5).every(p=>p.status==='planned')).toBe(true);
  });
  it('keeps real lab evidence distinct from illustrative PetClinic diagrams',()=>{
   expect(evidence).toContain('cpu-bound pid=459');

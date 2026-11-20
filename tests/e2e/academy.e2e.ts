@@ -73,8 +73,8 @@ test('dark/light palette is applied globally and persisted',async({page})=>{
 test('future parts have planned status, no manufactured lesson',async({page})=>{
   await page.goto('/');
   await page.getByRole('button',{name:'Expand C02'}).click();
-  await page.locator('.tree-part-name').filter({hasText:'1.1.5'}).click();
-  await expect(page.locator('.bp-flow-part.selected')).toContainText('PID 1');
+  await page.locator('.tree-part-name').filter({hasText:'1.1.6'}).click();
+  await expect(page.locator('.bp-flow-part.selected')).toContainText('systemd');
   await expect(page.locator('.bp-flow-part.selected .bp-flow-status')).toContainText('Planned');
   await expect(page.locator('.bp-flow-part')).toHaveCount(24);
 });
@@ -163,12 +163,12 @@ test('Part 1.1.2 causal explorers, evidence, assessment and two themes',async({p
   }
 });
 
-test('Parts 1.1.1 and 1.1.2 remain intact and Part 1.1.5 stays planned',async({page})=>{
+test('Parts 1.1.1 and 1.1.2 remain intact and Part 1.1.6 stays planned',async({page})=>{
   await page.goto('/');
   await page.locator('.tree-part-name').filter({hasText:'1.1.1'}).click();
   await expect(page.locator('.l111-document-section')).toHaveCount(19);
   await page.getByRole('button',{name:'Expand C02'}).click();
-  await page.locator('.tree-part-name').filter({hasText:'1.1.5'}).click();
+  await page.locator('.tree-part-name').filter({hasText:'1.1.6'}).click();
   await expect(page.locator('.bp-flow-part.selected .bp-flow-status')).toContainText('Planned');
 });
 
@@ -236,7 +236,7 @@ test('Part 1.1.3 light and dark editorial readers preserve content and previous 
  await page.locator('.tree-part-name').filter({hasText:'1.1.2'}).click();
  await expect(page.locator('.l112 .l111-document-section')).toHaveCount(24);
  await page.getByRole('button',{name:'Expand C02'}).click();
-  await page.locator('.tree-part-name').filter({hasText:'1.1.5'}).click();
+  await page.locator('.tree-part-name').filter({hasText:'1.1.6'}).click();
  await expect(page.locator('.bp-flow-part.selected .bp-flow-status')).toContainText('Planned');
 });
 
@@ -314,6 +314,96 @@ test('Part 1.1.4 evidence, incident assessment, editorial themes and inherited p
  await expect(page.locator('.l112 .l111-document-section')).toHaveCount(24);
  await page.locator('.tree-part-name').filter({hasText:'1.1.1'}).click();
  await expect(page.locator('.l111-document-section')).toHaveCount(19);
+ await page.locator('.tree-part-name').filter({hasText:'1.1.6'}).click();
+ await expect(page.locator('.bp-flow-part.selected .bp-flow-status')).toContainText('Planned');
+});
+
+
+test('Part 1.1.5 continuous reading and section anchor under Chapter C02',async({page})=>{
+ await page.goto('/');
+ await page.getByRole('button',{name:'Expand C02'}).click();
  await page.locator('.tree-part-name').filter({hasText:'1.1.5'}).click();
+ await expect(page.locator('.l115-header h1')).toContainText('child reaping');
+ await expect(page.locator('.l115 .l111-document-section')).toHaveCount(35);
+ await expect(page.locator('.l115 .l111-essay-heading')).toHaveCount(34);
+ await page.getByRole('button',{name:'Expand Part 1.1.5 sections'}).click();
+ await page.locator('.tree-section').filter({hasText:'waitid(WNOWAIT)'}).click();
+ await expect.poll(async()=>page.locator('#lesson115-section-8').evaluate(el=>Math.abs(el.getBoundingClientRect().top))).toBeLessThan(170);
+ await expect(page.locator('.tree-section.selected')).toContainText('waitid(WNOWAIT)');
+ await expect(page.locator('#lesson115-section-34')).toContainText('knowledge freeze');
+});
+
+test('Part 1.1.5 lifecycle, temporary zombie and orphan/subreaper simulations',async({page})=>{
+ await page.goto('/');
+ await page.getByRole('button',{name:'Expand C02'}).click();
+ await page.locator('.tree-part-name').filter({hasText:'1.1.5'}).click();
+ const tabs=page.locator('.l115 .l111-modes');
+ await tabs.getByRole('button',{name:'Lifecycle map'}).click();
+ await page.getByRole('group',{name:'Child lifecycle stage'}).getByRole('button',{name:/Exited, still waitable/}).click();
+ await expect(page.locator('.l115-detail')).toContainText('waitpid');
+ await tabs.getByRole('button',{name:'Zombie & reaping'}).click();
+ await page.getByRole('button',{name:/Create a child/}).click();
+ await page.getByRole('button',{name:/Let the child exit/}).click();
+ await expect(page.locator('.l115-child')).toContainText('Z · exited');
+ await page.getByRole('button',{name:/Inspect retained zombie/}).click();
+ await page.getByRole('button',{name:/Call waitpid/}).click();
+ await expect(page.locator('.l115-child')).toContainText('Reaped');
+ await expect(page.locator('.l115-metrics')).toContainText('Yes');
+ await tabs.getByRole('button',{name:'Orphans & subreapers'}).click();
+ await page.getByRole('button',{name:'Exit intermediate parent'}).click();
+ await expect(page.locator('.l115-adoption-tree')).toContainText('Orphaned and still alive');
+ await expect(page.locator('.l115-adoption-tree')).toContainText('PPID 70');
+ await page.getByRole('button',{name:'Let grandchild exit'}).click();
+ await page.getByRole('button',{name:'Adopter waitpid()'}).click();
+ await expect(page.locator('.l115-adoption-tree')).toContainText('Reaped');
+ await page.getByRole('group',{name:'Orphan adopter'}).getByRole('button',{name:'Namespace PID 1'}).click();
+ await page.getByRole('button',{name:'Exit intermediate parent'}).click();
+ await expect(page.locator('.l115-adoption-tree')).toContainText('PPID 1');
+});
+
+test('Part 1.1.5 namespace, WNOWAIT, actual evidence and diagnosis',async({page})=>{
+ await page.goto('/');
+ await page.getByRole('button',{name:'Expand C02'}).click();
+ await page.locator('.tree-part-name').filter({hasText:'1.1.5'}).click();
+ const tabs=page.locator('.l115 .l111-modes');
+ await tabs.getByRole('button',{name:'Namespace PID 1'}).click();
+ await page.getByRole('button',{name:'Simulate namespace init exit'}).click();
+ await expect(page.locator('.l115-namespace-columns')).toContainText('Kernel-terminated with namespace init exit');
+ await tabs.getByRole('button',{name:'Wait workbench'}).click();
+ await page.getByRole('group',{name:'Wait status observation'}).getByRole('button',{name:'WNOWAIT peek'}).click();
+ await expect(page.locator('.l115-detail')).toContainText('remains waitable');
+ await tabs.getByRole('button',{name:'Actual lab evidence'}).click();
+ await page.locator('.l115 .l111-code-top').getByRole('button',{name:'Optional namespace'}).click();
+ await expect(page.locator('.l115 .l111-code-preview')).toContainText('unshare');
+ await page.getByRole('button',{name:'Show complete actual lifecycle evidence'}).click();
+ await expect(page.locator('.l115 .study-prose')).toContainText('G-BLOCKED');
+ await expect(page.locator('.l115 .study-prose')).toContainText('delivered_notifications=2');
+ await tabs.getByRole('button',{name:'Incident assessment'}).click();
+ await page.locator('.l115 .l111-answers button').nth(1).click();
+ await expect(page.locator('.l115 .l111-feedback')).toContainText('Supported causal inference');
+ await tabs.getByRole('button',{name:'Full manuscript'}).click();
+ await expect(page.locator('.l115 .l111-full .study-prose')).toContainText('Independent mastery exercises');
+});
+
+test('Part 1.1.5 desktop light/dark reader preserves all four earlier lessons',async({page})=>{
+ await page.goto('/');
+ await page.getByRole('button',{name:'Expand C02'}).click();
+ await page.locator('.tree-part-name').filter({hasText:'1.1.5'}).click();
+ for(const theme of ['light','dark']){
+  const current=await page.locator('html').getAttribute('data-theme');
+  if(current!==theme)await page.getByRole('button',{name:current==='dark'?'Switch to light mode':'Switch to dark mode'}).click();
+  await expect(page.locator('html')).toHaveAttribute('data-theme',theme);
+  await page.locator('#lesson115-section-14').scrollIntoViewIfNeeded();
+  await page.screenshot({path:'test-results/academy-115-'+theme+'.png',fullPage:false});
+ }
+ await page.locator('.tree-part-name').filter({hasText:'1.1.4'}).click();
+ await expect(page.locator('.l114 .l111-document-section')).toHaveCount(30);
+ await page.locator('.tree-part-name').filter({hasText:'1.1.3'}).click();
+ await expect(page.locator('.l113 .l111-document-section')).toHaveCount(28);
+ await page.locator('.tree-part-name').filter({hasText:'1.1.2'}).click();
+ await expect(page.locator('.l112 .l111-document-section')).toHaveCount(24);
+ await page.locator('.tree-part-name').filter({hasText:'1.1.1'}).click();
+ await expect(page.locator('.l111-document-section')).toHaveCount(19);
+ await page.locator('.tree-part-name').filter({hasText:'1.1.6'}).click();
  await expect(page.locator('.bp-flow-part.selected .bp-flow-status')).toContainText('Planned');
 });

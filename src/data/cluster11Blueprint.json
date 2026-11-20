@@ -2,9 +2,9 @@
   "version": "1.0",
   "cluster": "1.1",
   "title": "Linux Execution and Diagnostic Primitives",
-  "academyVersion": "0.8",
+  "academyVersion": "0.9",
   "petclinicBaseline": "e8b747ab522721076cacb5cf688eb8a54ba8c5c9",
-  "status": "blueprint-available-four-lessons-authored",
+  "status": "blueprint-available-five-lessons-authored",
   "chapters": [
     {
       "id": "C01",
@@ -184,7 +184,7 @@
       "evidence": "ps task tree and state before/after parent wait; environment note on init and namespace assumptions.",
       "boundary": "Container PID 1/entrypoint semantics get fuller treatment in Cluster 2.2; teach just enough boundary here.",
       "mastery": "Account for a stuck shutdown or growing zombie count without conflating process count with thread count.",
-      "status": "planned",
+      "status": "available",
       "order": 5
     },
     {

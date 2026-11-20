@@ -46,3 +46,8 @@
 **24 of 24 mandatory domains mapped to one or more owning clusters.** This is text coverage validation, not evidence of mastery, live deployment or experimental success. Cross-cluster overlap is intentional when one subject deepens across network, runtime and cloud layers; the deep-learning blueprint must identify a primary owner and avoid repeating its entire explanation verbatim.
 
 For each future lesson, replace the planned evidence statement with actual source SHA, command/run result, runtime observations, negative-test outputs, and checkpoint references. Keep the missing historical input limitation open until the original prompt is supplied.
+
+
+## Part 1.1.5 evidence checkpoint (Academy V0.9)
+
+Child lifecycle / PID1 competency belongs to Cluster 1.1, Part 1.1.5. Its separate evidence record is [Part 1.1.5 actual Linux observations](../../evidence/cluster-1-1/part-1-1-5/EXECUTION_EVIDENCE_V1.md), including wait/reap, temporary zombie, live orphan, child subreaper, SIGCHLD coalescing, WNOWAIT and process-versus-thread distinctions. Optional PID-namespace runtime experiment **G remains blocked** by runner permission denial. This checkpoint does not change the authoritative 24-domain/35-cluster mapping, nor does it imply PetClinic execution or learning mastery.

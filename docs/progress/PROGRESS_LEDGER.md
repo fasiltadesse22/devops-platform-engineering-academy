@@ -1,3 +1,21 @@
+# Course 3 checkpoint — Part 1.1.5 / Academy V0.9
+
+**Date:** 2026-11-20.  
+**Inherited academy SHA:** `9d8f84b8fdf5e31aacf3966bf8bea788ff2f80a7`.  
+**PetClinic fork:** `e8b747ab522721076cacb5cf688eb8a54ba8c5c9`; inspected, unchanged and **not runtime-tested**.  
+**Roadmap & Cluster blueprint:** unchanged authoritative V1 specifications. Exact Part 1.1.5 scope retained.  
+**Manuscript:** 34 substantial numbered sections covering wait/waitpid/waitid, retained Z records, SIGCHLD coalescing, auto-reap nuances, orphan adoption, child subreapers, host/namespace PID1, process/thread distinction, incident diagnosis and Staff-level assessment.  
+**React Academy:** V0.9 continuous unabridged editorial reader, expandable Chapter C02 → Part 1.1.5 → section anchors, lifecycle/zombie/adoption/PID1/wait/evidence/assessment explorations, dark/light modes; previous Parts 1.1.1–1.1.4 preserved.  
+**Actual Linux lab evidence:** [GitHub Actions run 44726126470](https://github.com/fasiltadesse22/devops-platform-engineering-academy/actions/runs/44726126470) at `2026-11-20T11:16:45Z` on Linux 7.0.0-1020-azure, GCC 15.2, UID 1001. Modes A/B/C/D/E/F/H succeeded: owned child exit/reap, Z persists after SIGKILL attempt until wait, live orphan PPID changes to designated subreaper, two SIGCHLD notifications for three child exits, WNOWAIT retains status, three exited children differ from four native threads. All children reaped/joined.  
+**Optional lab G:** **BLOCKED**: `unshare: write failed /proc/self/uid_map: Operation not permitted`. No runtime namespace-PID1 claim; PID namespace discussion is source-documented and conceptual.  
+**Project-first decision:** no demonstrated PetClinic reaping defect and no justified code change. A container entrypoint line cannot prove live process behavior.  
+**Remaining limitations:** no running PetClinic gateway, real JVM child process, container PID1 instance, actual namespace init teardown, OOM or production child leak. Human mastery unassessed.  
+**Curriculum status:** Parts 1.1.1–1.1.5 authored/available; Parts 1.1.6–1.1.24 planned. Cluster 1.1 not complete.  
+**Integration:** PR #9 opened; final CI/merge reference must be updated only after complete successful verification.  
+**Next target:** Part 1.1.6 — systemd Supervision, Units and Restart Semantics.
+
+---
+
 # Course 3 checkpoint — Part 1.1.4 / Academy V0.8
 
 **Date:** 2026-11-17. **Inherited academy SHA:** `97ba34404cef5bb970e01869f79b7024c2937cf2`. **PetClinic:** unchanged at `e8b747ab522721076cacb5cf688eb8a54ba8c5c9`, source-inspected only.

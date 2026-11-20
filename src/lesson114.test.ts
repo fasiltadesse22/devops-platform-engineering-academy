@@ -16,8 +16,8 @@ describe('Part 1.1.4 signal lifecycle and provenance',()=>{
   }
  });
  it('marks only Parts 1.1.1–1.1.4 available and later parts planned',()=>{
-  expect(blueprint.parts.filter(x=>x.status==='available').map(x=>x.id)).toEqual(['1.1.1','1.1.2','1.1.3','1.1.4']);
-  expect(blueprint.parts.slice(4).every(x=>x.status==='planned')).toBe(true);
+  expect(blueprint.parts.filter(x=>x.status==='available').map(x=>x.id)).toEqual(['1.1.1','1.1.2','1.1.3','1.1.4','1.1.5']);
+  expect(blueprint.parts.slice(5).every(x=>x.status==='planned')).toBe(true);
  });
  it('links actual bounded signal experiments without claiming PetClinic runtime',()=>{
   for(const term of ['handler_noticed=15','SIGUSR1_pending=1','read_return=-1 errno=4','exit-seven','pty-ctrl-c child=629','exec-wrapper-after same_pid=636','no real gateway in-flight'])expect(evidence.toLowerCase()).toContain(term.toLowerCase());

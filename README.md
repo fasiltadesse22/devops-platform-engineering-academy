@@ -1,6 +1,6 @@
 # Production DevOps, Cloud & Platform Engineering Academy
 
-React + TypeScript interactive learning academy (V0.8) for comprehensive Linux, infrastructure networking, Docker, Kubernetes, AWS/EKS, Terraform, GitOps, SRE, security and platform engineering.
+React + TypeScript interactive learning academy (V0.9) for comprehensive Linux, infrastructure networking, Docker, Kubernetes, AWS/EKS, Terraform, GitOps, SRE, security and platform engineering.
 
 **Academy:** https://github.com/fasiltadesse22/devops-platform-engineering-academy  
 **Cumulative project:** https://github.com/fasiltadesse22/spring-petclinic-microservices  
@@ -38,13 +38,13 @@ If the first page looks blank, check browser devtools console and the Vite termi
 - [Dual-repository execution contract](docs/contracts/DUAL_REPOSITORY_EXECUTION_CONTRACT_V1.md)
 - [Progress ledger](docs/progress/PROGRESS_LEDGER.md)
 
-**Learning status:** V0.8 retains the Cluster 1.1 blueprint and four complete authored lessons (Parts 1.1.1–1.1.4). The isolated C lab was executed; the PetClinic application was not run and learner mastery is not certified. Existing PetClinic operational assets are not treated as mastered or successfully deployed. React academy and PetClinic remain separate repositories.
+**Learning status:** V0.9 retains the Cluster 1.1 blueprint and five complete authored lessons (Parts 1.1.1–1.1.5). The isolated C lab was executed; the PetClinic application was not run and learner mastery is not certified. Existing PetClinic operational assets are not treated as mastered or successfully deployed. React academy and PetClinic remain separate repositories.
 
-**UX:** V0.8 retains the expandable sidebar and uninterrupted manuscripts, adding an editorial reading style: numbered section openers, roomier paragraphs, semantic key-fact callouts, readable lists, formatted code/diagram panels with copy controls, improved tables, and consistent light/dark typography. The authored technical content and evidence remain intact.
+**UX:** V0.9 retains the expandable sidebar and uninterrupted manuscripts, adding an editorial reading style: numbered section openers, roomier paragraphs, semantic key-fact callouts, readable lists, formatted code/diagram panels with copy controls, improved tables, and consistent light/dark typography. The authored technical content and evidence remain intact.
 
 **Scope:** Academy focuses on desktop browser reading. No mobile test gate is required for the Phase 0 release. All dynamic lesson pages in future must cite actual experiment commits, rather than inventing results.
 
-## Part 1.1.2 — Linux task identity (Academy V0.8)
+## Part 1.1.2 — Linux task identity (Academy V0.9)
 
 - [Complete 23-section technical manuscript](docs/lessons/cluster-1-1/PART_1_1_2_PROCESS_IDENTITY_V1.md)
 - [Actual bounded process/thread laboratory evidence](evidence/cluster-1-1/part-1-1-2/EXECUTION_EVIDENCE_V1.md)
@@ -53,7 +53,7 @@ If the first page looks blank, check browser devtools console and the Vite termi
 - Linux C experiments verified in an isolated container; Java sample independently observed on OpenJDK 21. **No actual PetClinic gateway started and no user mastery is claimed.**
 
 
-## Part 1.1.3 — Linux task states, CPU time and latency (Academy V0.8)
+## Part 1.1.3 — Linux task states, CPU time and latency (Academy V0.9)
 
 - [Complete, unabridged 27-section manuscript](docs/lessons/cluster-1-1/PART_1_1_3_TASK_STATES_CPU_LATENCY_V1.md)
 - [Real bounded Linux evidence](evidence/cluster-1-1/part-1-1-3/EXECUTION_EVIDENCE_V1.md), [C companion source](labs/1.1.3/task_states.c) and [safe runner](labs/1.1.3/run-local.sh)
@@ -63,7 +63,7 @@ If the first page looks blank, check browser devtools console and the Vite termi
 - **Not PetClinic runtime evidence:** gateway not started; no request traces, cgroup throttling, deliberate D-state hang, or real service p99. No learner mastery certificate.
 
 
-## Part 1.1.4 — Signals, termination and observable exit outcomes (Academy V0.8)
+## Part 1.1.4 — Signals, termination and observable exit outcomes (Academy V0.9)
 
 - [Complete 29-section full-depth manuscript](docs/lessons/cluster-1-1/PART_1_1_4_SIGNALS_TERMINATION_V1.md).
 - [Actual bounded signal laboratory evidence](evidence/cluster-1-1/part-1-1-4/EXECUTION_EVIDENCE_V1.md) and [C/Python/PTY/shell source](labs/1.1.4/).
@@ -71,3 +71,13 @@ If the first page looks blank, check browser devtools console and the Vite termi
 - React visual learning: signal lifecycle and disposition, process/thread/group targeting, shutdown timeline, exit decoder including competing 137 causes, pending-mask model, source/evidence inspector and Senior/Staff scenarios.
 - Existing V0.5 editorial continuous reader and expandable C02 chapter/part/section navigation; consistent light/dark themes.
 - **PetClinic:** unchanged and source-inspected only; Dockerfile exec-form Java entrypoint documented, *not* runtime shutdown-verified. No unbounded process-group signals, D-state hangs, gateway measurements or certification of learner mastery.
+
+
+## Part 1.1.5 — PID 1, zombies, orphans and child reaping (Academy V0.9)
+
+- [Complete 34-section full-depth manuscript](docs/lessons/cluster-1-1/PART_1_1_5_PID1_ZOMBIES_ORPHANS_V1.md), directly integrated into the continuous editorial React reader.
+- [Actual Linux laboratory evidence](evidence/cluster-1-1/part-1-1-5/EXECUTION_EVIDENCE_V1.md); [bounded C source and optional namespace probe](labs/1.1.5/).
+- Verified on GitHub Actions Linux 7.0.0-1020-azure: normal wait/reap, temporary zombie and attempted SIGKILL, living orphan and subreaper adoption, SIGCHLD coalescing, WNOWAIT, zombie-versus-thread counts; all controlled children collected. **Namespace probe G BLOCKED** due uid_map permission denial.
+- Interactive lifecycle explorer, zombie/reaping simulator, orphan and child subreaper adoption, source-documented PID namespace model, wait-state workbench, source/evidence inspector and Senior/Staff diagnostic assessment.
+- Chapter C02 → Part 1.1.5 → individual sections in expandable sidebar; light/dark modes; existing lesson regressions and user-facing editorial style preserved.
+- **No PetClinic modification or runtime claim.** A source-inspected Dockerfile and Linux toy labs are not proof of actual JVM subprocess or container PID1 behavior. Authored ≠ mastered.

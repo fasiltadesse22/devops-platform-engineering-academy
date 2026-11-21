@@ -27,6 +27,10 @@ npm run preview
 
 If the first page looks blank, check browser devtools console and the Vite terminal. Verify `index.html` loads `/src/main.tsx`, the dev server is running and JSON/Markdown imports resolve.
 
+## Continuity for new AI sessions
+
+Start with [current state and governance](docs/governance/CURRENT_STATE.md), then read the current progress ledger, authoritative target blueprint and execution contract. The [historical lesson provenance index](docs/governance/LESSON_PROVENANCE.json) is validated against the canonical React registry, not a second source of authored status. Original Phase 0 and blueprint zero-authored language is historical, not a current completion claim. PetClinic has [later bounded JVM stabilization evidence](https://github.com/fasiltadesse22/spring-petclinic-microservices/blob/main/docs/stabilization/STABILIZATION_EVIDENCE_V1.md), which must not be attributed retroactively to earlier lessons.
+
 ## Documentation
 
 - [Authoritative roadmap](docs/roadmap/MASTER_ROADMAP_V1.md)

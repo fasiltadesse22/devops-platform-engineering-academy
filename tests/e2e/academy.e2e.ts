@@ -73,8 +73,8 @@ test('dark/light palette is applied globally and persisted',async({page})=>{
 test('future parts have planned status, no manufactured lesson',async({page})=>{
   await page.goto('/');
   await page.getByRole('button',{name:'Expand C02'}).click();
-  await page.locator('.tree-part-name').filter({hasText:'1.1.6'}).click();
-  await expect(page.locator('.bp-flow-part.selected')).toContainText('systemd');
+  await page.locator('.tree-part-name').filter({hasText:'1.1.7'}).click();
+  await expect(page.locator('.bp-flow-part.selected')).toContainText('Startup readiness');
   await expect(page.locator('.bp-flow-part.selected .bp-flow-status')).toContainText('Planned');
   await expect(page.locator('.bp-flow-part')).toHaveCount(24);
 });
@@ -163,12 +163,12 @@ test('Part 1.1.2 causal explorers, evidence, assessment and two themes',async({p
   }
 });
 
-test('Parts 1.1.1 and 1.1.2 remain intact and Part 1.1.6 stays planned',async({page})=>{
+test('Parts 1.1.1 and 1.1.2 remain intact and Part 1.1.7 stays planned',async({page})=>{
   await page.goto('/');
   await page.locator('.tree-part-name').filter({hasText:'1.1.1'}).click();
   await expect(page.locator('.l111-document-section')).toHaveCount(19);
   await page.getByRole('button',{name:'Expand C02'}).click();
-  await page.locator('.tree-part-name').filter({hasText:'1.1.6'}).click();
+  await page.locator('.tree-part-name').filter({hasText:'1.1.7'}).click();
   await expect(page.locator('.bp-flow-part.selected .bp-flow-status')).toContainText('Planned');
 });
 
@@ -236,7 +236,7 @@ test('Part 1.1.3 light and dark editorial readers preserve content and previous 
  await page.locator('.tree-part-name').filter({hasText:'1.1.2'}).click();
  await expect(page.locator('.l112 .l111-document-section')).toHaveCount(24);
  await page.getByRole('button',{name:'Expand C02'}).click();
-  await page.locator('.tree-part-name').filter({hasText:'1.1.6'}).click();
+  await page.locator('.tree-part-name').filter({hasText:'1.1.7'}).click();
  await expect(page.locator('.bp-flow-part.selected .bp-flow-status')).toContainText('Planned');
 });
 
@@ -314,7 +314,7 @@ test('Part 1.1.4 evidence, incident assessment, editorial themes and inherited p
  await expect(page.locator('.l112 .l111-document-section')).toHaveCount(24);
  await page.locator('.tree-part-name').filter({hasText:'1.1.1'}).click();
  await expect(page.locator('.l111-document-section')).toHaveCount(19);
- await page.locator('.tree-part-name').filter({hasText:'1.1.6'}).click();
+ await page.locator('.tree-part-name').filter({hasText:'1.1.7'}).click();
  await expect(page.locator('.bp-flow-part.selected .bp-flow-status')).toContainText('Planned');
 });
 
@@ -404,7 +404,7 @@ test('Part 1.1.5 desktop light/dark reader preserves all four earlier lessons',a
  await expect(page.locator('.l112 .l111-document-section')).toHaveCount(24);
  await page.locator('.tree-part-name').filter({hasText:'1.1.1'}).click();
  await expect(page.locator('.l111-document-section')).toHaveCount(19);
- await page.locator('.tree-part-name').filter({hasText:'1.1.6'}).click();
+ await page.locator('.tree-part-name').filter({hasText:'1.1.7'}).click();
  await expect(page.locator('.bp-flow-part.selected .bp-flow-status')).toContainText('Planned');
 });
 
@@ -419,4 +419,38 @@ test('Stabilization: manuscript source links lead to canonical tracked GitHub fi
  const evidence=page.locator('.l114 .study-prose a[href*="evidence/cluster-1-1/part-1-1-4/EXECUTION_EVIDENCE_V1.md"]').first();
  await expect(evidence).toHaveAttribute('href',/github\.com\/fasiltadesse22\/devops-platform-engineering-academy\/blob\/main\/evidence\/cluster-1-1/);
  await expect(page.locator('.l114 .l111-document-section')).toHaveCount(30);
+});
+
+test('Part 1.1.6 full manuscript, dependency and restart workbenches, evidence and previous lessons',async({page})=>{
+ await page.goto('/');
+ await page.getByRole('button',{name:'Expand C02'}).click();
+ await page.locator('.tree-part-name').filter({hasText:'1.1.6'}).click();
+ await expect(page.locator('.l116-header h1')).toContainText('systemd supervision');
+ await expect(page.locator('.l116 .l111-document-section')).toHaveCount(27);
+ await expect(page.locator('.l116 .l111-essay-heading')).toHaveCount(26);
+ await page.getByRole('button',{name:'Expand Part 1.1.6 sections'}).click();
+ await page.locator('.tree-section').filter({hasText:'Restart= is a conditional policy'}).click();
+ await expect.poll(async()=>page.locator('#lesson116-section-9').evaluate(el=>Math.abs(el.getBoundingClientRect().top))).toBeLessThan(185);
+ await page.locator('.l116 .l111-modes').getByRole('button',{name:'Dependency graph'}).click();
+ await page.getByLabel('Dependency relationship').selectOption('wants');
+ await page.locator('.l116-control-row').getByLabel('After=discovery.service').check();
+ await expect(page.locator('.l116-conclusion')).toContainText('ordering is configured');
+ await expect(page.locator('.l116-conclusion')).toContainText('readiness is unknown');
+ await page.locator('.l116 .l111-modes').getByRole('button',{name:'Restart policy'}).click();
+ await expect(page.locator('.l116-invocations .occurred')).toHaveCount(1);
+ await page.getByRole('button',{name:'Simulate next start'}).click();
+ await expect(page.locator('.l116-invocations .occurred')).toHaveCount(2);
+ await page.getByLabel('Program exit status').selectOption('0');
+ await expect(page.locator('.l116-conclusion')).toContainText('No automatic restart');
+ await page.locator('.l116 .l111-modes').getByRole('button',{name:'Evidence & source'}).click();
+ await expect(page.locator('.l116 .study-prose')).toContainText('BLOCKED');
+ await page.locator('.l116-control-row').getByRole('button',{name:'Bounded runner'}).click();
+ await expect(page.locator('.l116-code')).toContainText('RUN_SYSTEMD_LAB');
+ await page.locator('.l116 .l111-modes').getByRole('button',{name:'Incident cases'}).click();
+ await page.locator('.l116 .l111-answers button').nth(1).click();
+ await expect(page.locator('.l116 .l111-feedback')).toContainText('Supported answer');
+ await page.locator('.l116 .l111-modes').getByRole('button',{name:'Complete manuscript'}).click();
+ await expect(page.locator('.l116 .l111-full .study-prose')).toContainText('Staff-level service policy');
+ await page.locator('.tree-part-name').filter({hasText:'1.1.5'}).click();
+ await expect(page.locator('.l115 .l111-document-section')).toHaveCount(35);
 });

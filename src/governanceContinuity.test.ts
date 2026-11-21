@@ -41,7 +41,7 @@ describe('long-term continuity governance',()=>{
    expect(x.petclinic.changed).toBe(false);
    expect(x.petclinic.runtimeVerified).toBe(false);
    expect(x.petclinic.evidence).toBe('source-inspected');
-   expect(x.experiment.classification).toBe('runtime-verified');
+   expect(x.experiment.classification).toBe(x.partId==='1.1.6'?'blocked':'runtime-verified');
    visit(x.partId);
   }
  });

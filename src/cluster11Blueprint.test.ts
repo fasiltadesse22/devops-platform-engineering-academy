@@ -20,7 +20,7 @@ describe('Cluster 1.1 blueprint coverage', () => {
   it('uses only earlier, resolvable prerequisites and keeps lessons planned', () => {
     const indices=new Map(blueprint.parts.map((p,i)=>[p.id,i]));
     blueprint.parts.forEach((p,i)=>{
-      expect(p.status).toBe(['1.1.1','1.1.2','1.1.3','1.1.4','1.1.5'].includes(p.id)?'available':'planned');
+      expect(p.status).toBe(['1.1.1','1.1.2','1.1.3','1.1.4','1.1.5','1.1.6'].includes(p.id)?'available':'planned');
       p.prerequisites.forEach(dep=>{expect(indices.has(dep)).toBe(true); expect(indices.get(dep)!).toBeLessThan(i);});
       for(const key of ['mechanisms','plannedExperiment','failureTest','evidence','boundary','mastery'] as const)expect(p[key].length).toBeGreaterThan(55);
     });

@@ -35,16 +35,16 @@ Start with [current state and governance](docs/governance/CURRENT_STATE.md), the
 
 - [Authoritative roadmap](docs/roadmap/MASTER_ROADMAP_V1.md)
 - [Part 1.1.1 full manuscript](docs/lessons/cluster-1-1/PART_1_1_1_LINUX_EXECUTION_V1.md), [Linux execution evidence](evidence/cluster-1-1/part-1-1-1/EXECUTION_EVIDENCE_V1.md) and [reproducible C lab](labs/1.1.1/run-local.sh)
-- [Cluster 1.1 complete chapter-and-part blueprint](docs/blueprints/CLUSTER_1_1_LINUX_EXECUTION_BLUEPRINT_V1.md) (7 chapters, 24 scoped parts; five authored lessons, nineteen planned; all full content available in React)
+- [Cluster 1.1 complete chapter-and-part blueprint](docs/blueprints/CLUSTER_1_1_LINUX_EXECUTION_BLUEPRINT_V1.md) (7 chapters, 24 scoped parts; six authored lessons, eighteen planned; all authored content available in React)
 - [Mandatory coverage matrix](docs/roadmap/COVERAGE_TRACEABILITY_MATRIX_V1.md)
 - [PetClinic evolution map](docs/roadmap/PROJECT_EVOLUTION_MAP_V1.md)
 - [PetClinic read-only baseline audit](docs/audits/PETCLINIC_BASELINE_AUDIT_V1.md)
 - [Dual-repository execution contract](docs/contracts/DUAL_REPOSITORY_EXECUTION_CONTRACT_V1.md)
 - [Progress ledger](docs/progress/PROGRESS_LEDGER.md)
 
-**Learning status:** V0.9 retains the Cluster 1.1 blueprint and five complete authored lessons (Parts 1.1.1–1.1.5). The isolated C lab was executed; the PetClinic application was not run and learner mastery is not certified. Existing PetClinic operational assets are not treated as mastered or successfully deployed. React academy and PetClinic remain separate repositories.
+**Learning status:** V0.10 retains the Cluster 1.1 blueprint and six authored lessons (Parts 1.1.1–1.1.6). The isolated C lab was executed; the PetClinic application was not run and learner mastery is not certified. Existing PetClinic operational assets are not treated as mastered or successfully deployed. React academy and PetClinic remain separate repositories.
 
-**UX:** V0.9 retains the expandable sidebar and uninterrupted manuscripts, adding an editorial reading style: numbered section openers, roomier paragraphs, semantic key-fact callouts, readable lists, formatted code/diagram panels with copy controls, improved tables, and consistent light/dark typography. The authored technical content and evidence remain intact.
+**UX:** V0.10 retains the expandable sidebar and uninterrupted manuscripts, adding an editorial reading style: numbered section openers, roomier paragraphs, semantic key-fact callouts, readable lists, formatted code/diagram panels with copy controls, improved tables, and consistent light/dark typography. The authored technical content and evidence remain intact.
 
 **Scope:** Academy focuses on desktop browser reading. No mobile test gate is required for the Phase 0 release. All dynamic lesson pages in future must cite actual experiment commits, rather than inventing results.
 
@@ -87,6 +87,12 @@ Start with [current state and governance](docs/governance/CURRENT_STATE.md), the
 - **No PetClinic modification or runtime claim.** A source-inspected Dockerfile and Linux toy labs are not proof of actual JVM subprocess or container PID1 behavior. Authored ≠ mastered.
 
 
-## V0.9 stabilization (no additional authored lesson)
+## Part 1.1.6 — systemd supervision (Academy V0.10)
+
+- [Complete mechanism-level manuscript](docs/lessons/cluster-1-1/PART_1_1_6_SYSTEMD_SUPERVISION_V1.md), [bounded opt-in systemd lab](labs/1.1.6/run-local.sh), and [honest evidence ledger](evidence/cluster-1-1/part-1-1-6/EXECUTION_EVIDENCE_V1.md).
+- Interactive dependency graph, restart budget model, evidence viewer, incident assessment and continuous manuscript reader in Chapter C02.
+- Live user-systemd service tests remain **blocked/not executed** unless independently run on a Linux VM with the appropriate user manager. The default offline test is not evidence of a manager restart. No PetClinic changes.
+
+## V0.9 stabilization (historical; no additional authored lesson)
 
 The typed lesson registry drives authored status, navigation and lazy loading for Parts 1.1.1–1.1.5. Canonical manuscripts and Linux evidence are preserved. Source-relative manuscript/evidence links resolve against their tracked repository source path. The application distinguishes five authored lessons from unassessed learner mastery. Use Node.js 22 and npm ci from the committed package-lock.json. Desktop Chromium and existing interactive textbook behavior remain the verification target. The independent PetClinic fork has its own process-safety and Maven baseline verification; neither means that real gateway traffic was executed.

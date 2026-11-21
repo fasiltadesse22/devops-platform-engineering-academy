@@ -1,7 +1,7 @@
 # Cluster 1.1 — Linux Execution and Diagnostic Primitives
 ## Authoritative Deep-Learning Blueprint V1.0 · React Academy V0.2
 
-> **Status: blueprint specified; 0 lessons authored, implemented, verified or marked complete.** This document is the chapter/part *scope contract*, not the lessons themselves and not an executed experiment report.
+> **Historical Phase 0 status (at blueprint creation): blueprint specified; 0 lessons authored, implemented, verified or marked complete.** For the **current** authored lesson state, consult [PROGRESS_LEDGER](../progress/PROGRESS_LEDGER.md), [current-state recovery](../governance/CURRENT_STATE.md) and the live typed lesson registry. Do not treat this dated sentence as the present lesson count. This document is the chapter/part *scope contract*, not the lessons themselves and not an executed experiment report.
 
 - **Roadmap:** [Master Roadmap V1](../roadmap/MASTER_ROADMAP_V1.md), Phase 1, Cluster 1.1 (existing cluster ID preserved).
 - **Execution policy:** [Dual-Repository Execution Contract V1](../contracts/DUAL_REPOSITORY_EXECUTION_CONTRACT_V1.md).

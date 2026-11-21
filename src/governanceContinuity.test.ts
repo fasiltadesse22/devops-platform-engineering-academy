@@ -34,7 +34,7 @@ describe('long-term continuity governance',()=>{
    active.delete(id);seen.add(id);
   };
   for(const x of provenance.lessons){
-   expect(/^\\d+\\.\\d+\\.\\d+$/.test(x.partId)).toBe(true);
+   expect(/^\d+\.\d+\.\d+$/.test(x.partId)).toBe(true);
    for(const path of [x.manuscriptPath,x.labPath,x.evidencePath]){
     expect(tracked.has(path),x.partId+': '+path).toBe(true);
    }

@@ -74,7 +74,7 @@ test('future parts have planned status, no manufactured lesson',async({page})=>{
   await page.goto('/');
   await page.getByRole('button',{name:'Expand C02'}).click();
   await page.locator('.tree-part-name').filter({hasText:'1.1.7'}).click();
-  await expect(page.locator('.bp-flow-part.selected')).toContainText('systemd');
+  await expect(page.locator('.bp-flow-part.selected')).toContainText('Startup readiness');
   await expect(page.locator('.bp-flow-part.selected .bp-flow-status')).toContainText('Planned');
   await expect(page.locator('.bp-flow-part')).toHaveCount(24);
 });

@@ -2,9 +2,9 @@
   "version": "1.0",
   "cluster": "1.1",
   "title": "Linux Execution and Diagnostic Primitives",
-  "academyVersion": "0.9",
+  "academyVersion": "0.10",
   "petclinicBaseline": "e8b747ab522721076cacb5cf688eb8a54ba8c5c9",
-  "status": "blueprint-available-five-lessons-authored",
+  "status": "blueprint-available-six-lessons-authored",
   "chapters": [
     {
       "id": "C01",
@@ -201,7 +201,7 @@
       "evidence": "systemctl cat/show/status, systemctl list-dependencies, journalctl -u, failure counter, unit file digest and timestamped restarts.",
       "boundary": "Compare systemd-based host supervision to Compose/Kubernetes in later clusters; avoid adopting systemd as application architecture.",
       "mastery": "Defend service type and restart/backoff for a fault scenario, including safeguards against thrash.",
-      "status": "planned",
+      "status": "available",
       "order": 6
     },
     {

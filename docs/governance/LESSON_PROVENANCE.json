@@ -125,6 +125,32 @@
         "classification": "runtime-verified",
         "limitations": "Optional PID namespace probe G blocked: uid_map permission denied"
       }
+    },
+    {
+      "partId": "1.1.6",
+      "cluster": "1.1",
+      "chapter": "C02",
+      "authoredAtCheckpoint": true,
+      "learnerMastery": "unassessed",
+      "prerequisites": [
+        "1.1.4",
+        "1.1.5"
+      ],
+      "manuscriptPath": "docs/lessons/cluster-1-1/PART_1_1_6_SYSTEMD_SUPERVISION_V1.md",
+      "labPath": "labs/1.1.6/run-local.sh",
+      "evidencePath": "evidence/cluster-1-1/part-1-1-6/EXECUTION_EVIDENCE_V1.md",
+      "academyLessonCommit": "pending-final-merge",
+      "petclinic": {
+        "changed": false,
+        "baselineCommit": "2135a56aae986e292dd91761ff4a2ad549447354",
+        "evidence": "source-inspected",
+        "runtimeVerified": false
+      },
+      "experiment": {
+        "scope": "offline disposable process verification; opt-in user-systemd lab blocked until verified",
+        "classification": "blocked",
+        "limitations": "Live systemd user-manager restart / journal observations not performed; offline checks do not prove restart semantics"
+      }
     }
   ]
 }

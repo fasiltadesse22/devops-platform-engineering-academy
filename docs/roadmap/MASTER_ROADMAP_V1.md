@@ -1,6 +1,6 @@
 # Production DevOps, Cloud & Platform Engineering — Master Roadmap V1.0
 
-**Status:** Authoritative Phase 0 curriculum specification. Deep-learning parts are **not yet executed**.  
+**Status:** Authoritative Phase 0 *curriculum specification* (original drafting status, not current implementation progress). For executed parts see the [current progress ledger](../progress/PROGRESS_LEDGER.md) and [session recovery entry](../governance/CURRENT_STATE.md).  
 **Revised for:** parallel study with Course 2; Spring PetClinic Microservices as independent cumulative platform project.  
 **Application baseline:** `fasiltadesse22/spring-petclinic-microservices@e8b747ab522721076cacb5cf688eb8a54ba8c5c9` (source-inspected only).  
 **Reference:** https://www.udemy.com/course/aws-eks-kubernetes-karpenter-devops-production/ — practical reference, not copied syllabus or assumed paid content.

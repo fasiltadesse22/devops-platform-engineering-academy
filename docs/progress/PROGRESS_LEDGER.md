@@ -1,3 +1,27 @@
+# Course 3 checkpoint — Part 1.1.6 / Academy V0.10
+
+**Date:** 2026-11-21. **Requested part:** 1.1.6 — systemd supervision, units and restart semantics. **Blueprint:** `docs/blueprints/CLUSTER_1_1_LINUX_EXECUTION_BLUEPRINT_V1.md`, Chapter C02. **Prerequisites:** 1.1.4 and 1.1.5.
+
+**Initial Academy main:** `0e1d9e7673e9aad3647dec594553b43e60ee0811`; **initial and unchanged PetClinic main:** `2135a56aae986e292dd91761ff4a2ad549447354`.
+
+**Delivered Academy:** Unabridged 26-section mechanism-level manuscript `docs/lessons/cluster-1-1/PART_1_1_6_SYSTEMD_SUPERVISION_V1.md`, continuous reader and chapter/part/section navigation; interactive dependency/ordering model, restart/rate-limit conceptual workbench, actual evidence/source viewer and Staff-level incident assessment. All five earlier manuscripts, React architecture, visual textbook conventions, dark/light mode and desktop target preserved. Academy version/lockfile aligned at 0.10.0. Six authored parts 1.1.1–1.1.6; 18 later parts planned. Human learner mastery unassessed.
+
+**PetClinic engineering decision:** No source or configuration change, no systemd installation. Its owned-process local launcher and 2026-11-20 JVM smoke remain intact. A host supervisor migration would require a separate justified deployment and readiness verification. The fork's final SHA for this part is unchanged: `2135a56aae986e292dd91761ff4a2ad549447354`.
+
+**Bounded lab:** `labs/1.1.6/lab_worker.py`, offline Python test and `run-local.sh` with explicit `RUN_SYSTEMD_LAB=1` opt-in for disposable Linux VM user manager. Offline exit/retry fixture verification succeeded in CI. **Live systemd user-manager restart, rate-limit and journal proof is BLOCKED / NOT EXECUTED** in this checkpoint; the default CI deliberately prints that distinction. Neither PetClinic systemd supervision nor HTTP readiness under restart was measured.
+
+**Verified merge:** [Academy PR #12](https://github.com/fasiltadesse22/devops-platform-engineering-academy/pull/12) squash merged to `main` as `db3026f2428319fad4aafa85e88dbb9b64c684e9`.
+
+**Verified quality gate:** [GitHub Actions run 44912415763](https://github.com/fasiltadesse22/devops-platform-engineering-academy/actions/runs/44912415763) on PR head `53289fe21fb733a889d4d6d59b09f0defb1e9737` SUCCESS: clean npm ci, TypeScript/Vite build, ESLint, **30/30 unit/curriculum tests**, earlier Linux lab regression, Java sample, Part 1.1.6 offline helper/safety checks and **21/21 desktop Chromium tests** including Part 1.1.6 interactive components. Historical 1.1.5 namespace G remains blocked.
+
+**Post-merge context freeze:** Evidence record augmented with verified CI and blocked-runtime boundaries; `docs/governance/LESSON_PROVENANCE.json` pins the actual lesson merge SHA. The progress ledger is an append-only-in-meaning top checkpoint. Final main SHA is resolved from the live repository head *after* these post-merge documentation commits and must not be embedded circularly in its own commit.
+
+**Remaining:** Real user-systemd restart and journal evidence requires a controlled Linux VM with an accessible user manager. Application readiness and graceful shutdown belong to the next part; no Kubernetes, Compose PID1, production load or human mastery claim was made.
+
+**Next:** Part **1.1.7 — Startup readiness, crash loops and graceful shutdown contracts**. Start with a new repository-first preflight of both main branches.
+
+---
+
 # Continuity & AI Execution Governance V2 checkpoint — no new lesson
 
 **Date:** 2026-11-21. **Scope:** governance-only changes in two independent repositories, Part 1.1.6 not implemented.

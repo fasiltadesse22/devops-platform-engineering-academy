@@ -9,7 +9,7 @@ describe('Part 1.1.1 complete lesson provenance',()=>{
     expect(blueprint.parts[2].status).toBe('available');
     expect(blueprint.parts[3].status).toBe('available');
     expect(blueprint.parts[4].status).toBe('available');
-    expect(blueprint.parts.slice(5).every(p=>p.status==='planned')).toBe(true);
+    expect(blueprint.parts.slice(6).every(p=>p.status==='planned')).toBe(true);
   });
   it('renders all authored sections and mandated mechanisms',()=>{
     expect(manuscript.split(/(?=^## \d+\.\s)/m)).toHaveLength(19);

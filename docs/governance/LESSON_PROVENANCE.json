@@ -1,0 +1,130 @@
+{
+  "schemaVersion": 1,
+  "notes": "Historical, immutable-in-meaning provenance index; lessonRegistry.ts owns authored status and UI. 'runtime-verified' below means isolated Linux lab, NOT PetClinic runtime. Latest state belongs to progress ledger and current source.",
+  "blueprint": "docs/blueprints/CLUSTER_1_1_LINUX_EXECUTION_BLUEPRINT_V1.md",
+  "lessons": [
+    {
+      "partId": "1.1.1",
+      "cluster": "1.1",
+      "chapter": "C01",
+      "authoredAtCheckpoint": true,
+      "learnerMastery": "unassessed",
+      "prerequisites": [],
+      "manuscriptPath": "docs/lessons/cluster-1-1/PART_1_1_1_LINUX_EXECUTION_V1.md",
+      "labPath": "labs/1.1.1/run-local.sh",
+      "evidencePath": "evidence/cluster-1-1/part-1-1-1/EXECUTION_EVIDENCE_V1.md",
+      "academyLessonCommit": "unknown",
+      "petclinic": {
+        "changed": false,
+        "baselineCommit": "e8b747ab522721076cacb5cf688eb8a54ba8c5c9",
+        "evidence": "source-inspected",
+        "runtimeVerified": false
+      },
+      "experiment": {
+        "scope": "disposable Linux companion lab",
+        "classification": "runtime-verified",
+        "limitations": "Does not establish PetClinic runtime behavior"
+      }
+    },
+    {
+      "partId": "1.1.2",
+      "cluster": "1.1",
+      "chapter": "C01",
+      "authoredAtCheckpoint": true,
+      "learnerMastery": "unassessed",
+      "prerequisites": [
+        "1.1.1"
+      ],
+      "manuscriptPath": "docs/lessons/cluster-1-1/PART_1_1_2_PROCESS_IDENTITY_V1.md",
+      "labPath": "labs/1.1.2/run-local.sh",
+      "evidencePath": "evidence/cluster-1-1/part-1-1-2/EXECUTION_EVIDENCE_V1.md",
+      "academyLessonCommit": "c341ffe9da3e2c5d5e8a1fb1b8dbc4c3a5f2b825",
+      "petclinic": {
+        "changed": false,
+        "baselineCommit": "e8b747ab522721076cacb5cf688eb8a54ba8c5c9",
+        "evidence": "source-inspected",
+        "runtimeVerified": false
+      },
+      "experiment": {
+        "scope": "disposable Linux companion lab",
+        "classification": "runtime-verified",
+        "limitations": "Does not establish PetClinic runtime behavior"
+      }
+    },
+    {
+      "partId": "1.1.3",
+      "cluster": "1.1",
+      "chapter": "C01",
+      "authoredAtCheckpoint": true,
+      "learnerMastery": "unassessed",
+      "prerequisites": [
+        "1.1.2"
+      ],
+      "manuscriptPath": "docs/lessons/cluster-1-1/PART_1_1_3_TASK_STATES_CPU_LATENCY_V1.md",
+      "labPath": "labs/1.1.3/run-local.sh",
+      "evidencePath": "evidence/cluster-1-1/part-1-1-3/EXECUTION_EVIDENCE_V1.md",
+      "academyLessonCommit": "30dbf2b4d3f4d970dd79873150fa39ffd08a8548",
+      "petclinic": {
+        "changed": false,
+        "baselineCommit": "e8b747ab522721076cacb5cf688eb8a54ba8c5c9",
+        "evidence": "source-inspected",
+        "runtimeVerified": false
+      },
+      "experiment": {
+        "scope": "disposable Linux companion lab",
+        "classification": "runtime-verified",
+        "limitations": "Does not establish PetClinic runtime behavior"
+      }
+    },
+    {
+      "partId": "1.1.4",
+      "cluster": "1.1",
+      "chapter": "C02",
+      "authoredAtCheckpoint": true,
+      "learnerMastery": "unassessed",
+      "prerequisites": [
+        "1.1.3"
+      ],
+      "manuscriptPath": "docs/lessons/cluster-1-1/PART_1_1_4_SIGNALS_TERMINATION_V1.md",
+      "labPath": "labs/1.1.4/run-local.sh",
+      "evidencePath": "evidence/cluster-1-1/part-1-1-4/EXECUTION_EVIDENCE_V1.md",
+      "academyLessonCommit": "a36b81c9bc4a2026ed36364335fcec5ee73fe6c7",
+      "petclinic": {
+        "changed": false,
+        "baselineCommit": "e8b747ab522721076cacb5cf688eb8a54ba8c5c9",
+        "evidence": "source-inspected",
+        "runtimeVerified": false
+      },
+      "experiment": {
+        "scope": "disposable Linux companion lab",
+        "classification": "runtime-verified",
+        "limitations": "Does not establish PetClinic runtime behavior"
+      }
+    },
+    {
+      "partId": "1.1.5",
+      "cluster": "1.1",
+      "chapter": "C02",
+      "authoredAtCheckpoint": true,
+      "learnerMastery": "unassessed",
+      "prerequisites": [
+        "1.1.4"
+      ],
+      "manuscriptPath": "docs/lessons/cluster-1-1/PART_1_1_5_PID1_ZOMBIES_ORPHANS_V1.md",
+      "labPath": "labs/1.1.5/run-local.sh",
+      "evidencePath": "evidence/cluster-1-1/part-1-1-5/EXECUTION_EVIDENCE_V1.md",
+      "academyLessonCommit": "9fbf2351753fcc849e042e99872240dc90cc7d1d",
+      "petclinic": {
+        "changed": false,
+        "baselineCommit": "e8b747ab522721076cacb5cf688eb8a54ba8c5c9",
+        "evidence": "source-inspected",
+        "runtimeVerified": false
+      },
+      "experiment": {
+        "scope": "disposable Linux companion lab",
+        "classification": "runtime-verified",
+        "limitations": "Optional PID namespace probe G blocked: uid_map permission denied"
+      }
+    }
+  ]
+}

@@ -1,5 +1,5 @@
 import {useCallback,useEffect,useRef,useState} from 'react';
-import {ArrowLeft,ArrowRight,BookOpenText,CheckCircle2,ClipboardList,FileText,GitBranch,RotateCcw,ShieldCheck,TerminalSquare,TriangleAlert} from 'lucide-react';
+import {ArrowLeft,ArrowRight,BookOpenText,CheckCircle2,ClipboardList,FileText,GitBranch,RotateCcw,ShieldCheck,TriangleAlert} from 'lucide-react';
 import StudyMarkdown from './StudyMarkdown';
 import {lesson116Manuscript as manuscript,lesson116Sections as sections} from '../lesson116Sections';
 import evidence from '../../evidence/cluster-1-1/part-1-1-6/EXECUTION_EVIDENCE_V1.md?raw';

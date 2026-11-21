@@ -1,3 +1,17 @@
+# Continuity & AI Execution Governance V2 checkpoint — no new lesson
+
+**Date:** 2026-11-21. **Scope:** governance-only changes in two independent repositories, Part 1.1.6 not implemented.
+**Starting main:** Academy `2db6b0f45a21238cd98f36bf5d6e7682e15ce0d3`, PetClinic `dfd02b0c2328288937b47e4a0c67e10f1119f8f1`.
+**Verified independent merges:** Academy [PR #11](https://github.com/fasiltadesse22/devops-platform-engineering-academy/pull/11), merge SHA `b2c2b50b70cf230cc096ce7afa784868906c1f70`; PetClinic [PR #2](https://github.com/fasiltadesse22/spring-petclinic-microservices/pull/2), merge SHA `2135a56aae986e292dd91761ff4a2ad549447354`.
+**Academy gate:** [Actions 44910645428](https://github.com/fasiltadesse22/devops-platform-engineering-academy/actions/runs/44910645428) SUCCESS: clean npm ci, TypeScript/Vite build, lint, registry/provenance unit checks, Linux lab regression, standalone Java sample, desktop Chromium.
+**PetClinic gates:** [Process safety 44910643727](https://github.com/fasiltadesse22/spring-petclinic-microservices/actions/runs/44910643727) SUCCESS including new governance check and previous ownership tests; [Maven 44910643700](https://github.com/fasiltadesse22/spring-petclinic-microservices/actions/runs/44910643700) SUCCESS.
+**Recoverability:** Academy `docs/governance/CURRENT_STATE.md` is new-session entry, `docs/governance/LESSON_PROVENANCE.json` is a historical index validated against the existing typed lesson registry (not an additional status authority), `src/governanceContinuity.test.ts` checks paths, prerequisite graph and explicit evidence boundaries. PetClinic `docs/governance/CURRENT_STATE.md` links current source and actual CI, with `scripts/test_governance.py` invoked in the existing process-safety workflow.
+**Preservation:** Five canonical manuscripts, React visual textbook, Linux experiments, Java/domain code and operational scripts unchanged. No systemd, Docker, Kubernetes or AWS features added.
+**Limitations:** Continuity checks verify structure, not technical truth or independent human mastery. CI URLs and older observations require actual run verification for new claims; branch protection API access remains unavailable (403), enforcement **unknown**. The bounded JVM smoke belongs to 2026-11-20 stabilization, not the original 1.1.1–1.1.5 labs.
+**Next planned:** Part 1.1.6 — systemd Supervision, Units and Restart Semantics. Must start with repository-first scoped preflight.
+
+---
+
 # Stabilization checkpoint — Academy V0.9 (no new curriculum part)
 
 **Audit starting main:** `b53e91579d4c0dddf1c704f96ff84fc92cbd6681` (2026-11-20).

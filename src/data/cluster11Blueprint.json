@@ -2,9 +2,9 @@
   "version": "1.0",
   "cluster": "1.1",
   "title": "Linux Execution and Diagnostic Primitives",
-  "academyVersion": "0.10",
+  "academyVersion": "0.11",
   "petclinicBaseline": "e8b747ab522721076cacb5cf688eb8a54ba8c5c9",
-  "status": "blueprint-available-six-lessons-authored",
+  "status": "blueprint-available-seven-lessons-authored",
   "chapters": [
     {
       "id": "C01",
@@ -217,7 +217,7 @@
       "evidence": "Readiness probes, HTTP timestamps, process and unit lifecycle evidence (future runtime); record failures and external config revision.",
       "boundary": "Domain retry/idempotency belongs to Course 2; here diagnose process supervision and health boundaries.",
       "mastery": "Write an operational startup/shutdown specification with a falsifiable readiness criterion.",
-      "status": "planned",
+      "status": "available",
       "order": 7
     },
     {

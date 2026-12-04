@@ -23,7 +23,7 @@ const files=new Set(Object.keys(import.meta.glob(['../docs/**/*','../labs/**/*',
 describe('Academy stabilization invariants',()=>{
  it('registry mirrors every authored canonical section list',()=>{
   expect(authoredCount).toBe(7);
-  expect(new Set(lessons.map(x=>x.partId)).size).toBe(6);
+  expect(new Set(lessons.map(x=>x.partId)).size).toBe(7);
   lessons.forEach((lesson,i)=>{
    expect(lesson.sections).toEqual(actual[i].map(x=>({id:x.id,number:x.number,title:x.title})));
    expect(new Set(lesson.sections.map(x=>x.id)).size).toBe(lesson.sections.length);

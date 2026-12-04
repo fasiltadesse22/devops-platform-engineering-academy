@@ -95,6 +95,7 @@ def main():
     state=State()
     server=ThreadingHTTPServer((ns.host,ns.port),handler_factory(state))
     server.daemon_threads=False
+    server.timeout=0.12
     print(f"PORT={server.server_address[1]}",flush=True)
     def stop(_sig,_frame):
         state.drain()

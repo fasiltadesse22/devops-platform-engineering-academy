@@ -542,7 +542,6 @@ test('desktop course-first navigation gives contents space, searches sections, a
  await page.setViewportSize({width:1440,height:900});
  await page.goto('/');
  const sidebar=page.locator('.sidebar');
- const outline=page.locator('.tree-scroll');
  const metrics=await page.evaluate(()=>{
   const side=document.querySelector('.sidebar')!.getBoundingClientRect();
   const tree=document.querySelector('.tree-scroll')!.getBoundingClientRect();

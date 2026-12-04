@@ -36,3 +36,31 @@ Run `bash labs/1.1.8/run-local.sh` in an ordinary unprivileged Linux shell with 
 ## Rebuilding decision (V3.1)
 
 Do **not** remove PetClinic's Java networking, existing inherited Docker networking, launcher or process safety code to demonstrate OS descriptors. There is no course-owned infrastructure configuration to rebuild at this scope; independent file-descriptor mechanics belong in a disposable lab. This preserves the existing verified PetClinic baseline and makes rollback unnecessary for PetClinic. Future Parts 1.1.9 and 1.1.10 can evaluate real service limits and socket ownership with safe measurements without rewriting domain services.
+
+## Verified execution checkpoint — 2026-12-04
+
+**Source:** [Academy PR #14](https://github.com/fasiltadesse22/devops-platform-engineering-academy/pull/14) successfully squash-merged as `aae1b16f24ed3d9472deae3ce558b48e4f542960`.
+
+**Feature-branch commit actually tested:** `32d46be1b96ff275f164caf52a854109aa04a781`; [GitHub Actions run 47281626734](https://github.com/fasiltadesse22/devops-platform-engineering-academy/actions/runs/47281626734) **SUCCESS**. Runner reported Linux `7.0.0-1020-azure` and Python `3.14.4`.
+
+**Commands:** `npm ci --no-audit --no-fund`, `npm run build`, `npm run lint`, `npm test`, existing bounded Linux and Java labs, `bash labs/1.1.8/run-local.sh`, `npm run test:e2e`.
+
+**Measured outcomes from the exact CI log:**
+
+| Scenario | Actual captured observation |
+| --- | --- |
+| `dup` and independent `open` | Shared offset after two 2-byte reads = **4**; alias offset after original closed/read = **6**; separate open offset = **2**; alias FD 4 and independent FD 5 in this run |
+| `fork` | Parent PID **3133**, child PID **3134**, inherited FD number **3**; child reads `AB` and parent next reads `CD`, parent offset **4** |
+| `exec` | `cloexec_closed=true`, explicitly inherited FD confirmed open; target `pipe:[20163]` |
+| Pipe | Both ends referenced `pipe:[20168]`; read alias survived original close; **EOF** after last writer closed and data drained |
+| Loopback sockets | Distinct `socket:[20169]`, `socket:[20170]`, `socket:[20171]` targets for listener/client/accepted; **two** byte operations through same accepted FD |
+| `/proc/PID/fdinfo` and `lsof` | Owned FD 3 reported offset **0**, octal flags **02100000**, mount ID **28**, inode **8295180**; PID-scoped `lsof_status=observed` |
+| Cleanup | `owned_tempdir_removed=true` |
+
+**Automated quality gates:** **33/33 Vitest tests in 11 files**, **6/6 new Python FD ownership tests**, **23/23 desktop Chromium tests** including the new lesson's graph, inheritance and pipe/socket interactions, and existing Linux lab regressions all passed.
+
+**Evidence interpretation:** This verifies precise mechanisms in **disposable Linux lab processes**, not an inventory of PetClinic's Java file descriptors. `lsof` happened to be available on this runner; it is still an optional capability in other environments. The example PID/FD/inode values above belong only to that immutable run and must not be repeated as predicted universal values.
+
+**Not measured:** PetClinic Gateway or Eureka actual FD mapping, JVM open-file-description sharing, FD exhaustion/EMFILE/ENFILE, system-wide file table pressure, Kubernetes container networking and detailed TCP state. Part 1.1.5's optional namespace probe and Part 1.1.6's user-systemd runtime remain historically blocked.
+
+**Post-merge evidence control:** This record and the progress/provenance freeze are later documentation commits; distinguish the above fully successful feature-head CI from any subsequent `main` CI run. No prior experiment record has been retroactively promoted.

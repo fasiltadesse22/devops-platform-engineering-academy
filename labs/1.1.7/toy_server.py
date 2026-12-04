@@ -102,12 +102,18 @@ def main():
     signal.signal(signal.SIGTERM,stop)
     signal.signal(signal.SIGINT,stop)
     try:
-        while not state.draining:
+        deadline=None
+        completed_at=None
+        while True:
             server.handle_request()
-        # Existing accepted requests may finish; new ones are refused until parent terminates.
-        deadline=time.monotonic()+3
-        while not state.drained.is_set() and time.monotonic()<deadline:
-            server.handle_request() if False else time.sleep(.02)
+            if state.draining:
+                now=time.monotonic()
+                if deadline is None:deadline=now+3
+                if state.drained.is_set():
+                    if completed_at is None:completed_at=now
+                    # Keep rejecting newly arriving requests briefly after drain for observable admission closure.
+                    if now-completed_at>=.35:break
+                if now>=deadline:break
         print("DRAIN_RESULT="+("completed" if state.drained.is_set() else "deadline"),flush=True)
     finally:
         server.server_close()

@@ -1,3 +1,27 @@
+# Course 3 checkpoint — Part 1.1.7 / Academy V0.11
+
+**Date:** 2026-12-04. **Scope:** Part 1.1.7 — Startup readiness, crash loops and graceful shutdown contracts, Chapter C02. **Prerequisite:** Part 1.1.6. **Authoritative blueprint:** `docs/blueprints/CLUSTER_1_1_LINUX_EXECUTION_BLUEPRINT_V1.md`.
+
+**Starting main:** Academy `4e808f15bee599a642ecfa512a7446cf801716da`; PetClinic `2135a56aae986e292dd91761ff4a2ad549447354`. The PetClinic fork was source inspected; **unchanged** for this part, including its hardened PID/JAR/starttime ownership safety and preexisting bounded JVM smoke.
+
+**Academy implementation:** 25-numbered-section / complete canonical manuscript `docs/lessons/cluster-1-1/PART_1_1_7_READINESS_SHUTDOWN_V1.md` teaches startup vs liveness vs readiness vs route success, Config→Eureka→Gateway timeline, retry/backoff/crash loops, SIGTERM and bounded in-flight drain, HTTP health, differential incidents and Staff-level operational contract. Interactive React continuous reader, chapter/section navigation, startup milestone model, drain state machine, source/evidence viewer and six adversarial cases added. Seven authored parts (1.1.1–1.1.7); later 1.1.8 planned. Academy version/lockfile updated to 0.11.0. Learner mastery **unassessed**.
+
+**Engineering rationale:** No application Java or process-launcher change: the exact scope is to establish and test readiness/drain contracts safely, with PetClinic source-grounded interpretation. Arbitrary JVM interruption or an unverified shutdown configuration would expand scope without evidence. No cloud, Docker, systemd or shared PetClinic services were modified.
+
+**Actual laboratory:** `labs/1.1.7/run-local.sh` executes real unprivileged localhost HTTP experiments against a disposable Python server with owned PID and bounded cleanup. Verified (A) live PID and HTTP liveness 200 while readiness initially 503, then readiness 200 under same instance; (B) simulated dependency outage causing readiness and transaction 503 while liveness 200 and PID persists; (C) bounded drain refusing new admission while an already-admitted request completes. **Only the toy HTTP service was runtime-verified.** PetClinic JVM actual restart, route readiness during restart and production/Spring graceful drain are **NOT EXECUTED / UNVERIFIED**. Live systemd user manager exercise from Part 1.1.6 remains BLOCKED.
+
+**Git integration:** [Academy PR #13](https://github.com/fasiltadesse22/devops-platform-engineering-academy/pull/13) safely squash merged to `main`, exact merge SHA `2f084848f2cf52c2a356534e813c0380bd3f314c`. PetClinic unchanged SHA `2135a56aae986e292dd91761ff4a2ad549447354`; no PetClinic PR created.
+
+**Verification:** [GitHub Actions 47278390755](https://github.com/fasiltadesse22/devops-platform-engineering-academy/actions/runs/47278390755) SUCCESS on exact feature head `15988cf23a3da64922d8d181d9f51b9da935d9c0`: clean install, production TypeScript build, lint, **30/30 Vitest across 10 files**, previous Linux labs, **3/3 new actual toy HTTP runtime scenarios**, and **22/22 desktop Chromium browser tests**. Browser checks included Part 1.1.7 and previous lesson regression. No mobile tests. Evidence file appended after merge; `docs/governance/LESSON_PROVENANCE.json` now pins actual merge commit.
+
+**Context freeze:** historical experiment records and earlier lesson implementations preserved, classifications unchanged. Current-state recovery entry still directs agents to top of this progress ledger and current registry. Later checkpoint commits on `main` must be verified separately from PR gate; the final main SHA must be read live after this ledger commit (not embedded circularly in the commit itself).
+
+**Remaining uncertainty:** PetClinic's specific effective Spring Actuator probes, gateway behavior during a controlled JVM restart, Eureka convergence timing and in-flight HTTP drain are not established by the toy lab. Before any real PetClinic experiment, pin exact runtime environment, external config revision, authorization, workload safety and cleanup.
+
+**Next part:** **1.1.8 — File descriptor tables, shared open files, pipes and sockets**. Resume from latest repository heads, Governance V2 and the canonical cluster blueprint.
+
+---
+
 # Course 3 checkpoint — Part 1.1.6 / Academy V0.10
 
 **Date:** 2026-11-21. **Requested part:** 1.1.6 — systemd supervision, units and restart semantics. **Blueprint:** `docs/blueprints/CLUSTER_1_1_LINUX_EXECUTION_BLUEPRINT_V1.md`, Chapter C02. **Prerequisites:** 1.1.4 and 1.1.5.

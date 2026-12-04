@@ -1,6 +1,6 @@
 # Production DevOps, Cloud & Platform Engineering Academy
 
-React + TypeScript interactive learning academy (V0.9) for comprehensive Linux, infrastructure networking, Docker, Kubernetes, AWS/EKS, Terraform, GitOps, SRE, security and platform engineering.
+React + TypeScript interactive learning academy (V0.12) for comprehensive Linux, infrastructure networking, Docker, Kubernetes, AWS/EKS, Terraform, GitOps, SRE, security and platform engineering.
 
 **Academy:** https://github.com/fasiltadesse22/devops-platform-engineering-academy  
 **Cumulative project:** https://github.com/fasiltadesse22/spring-petclinic-microservices  
@@ -35,18 +35,25 @@ Start with [current state and governance](docs/governance/CURRENT_STATE.md), the
 
 - [Authoritative roadmap](docs/roadmap/MASTER_ROADMAP_V1.md)
 - [Part 1.1.1 full manuscript](docs/lessons/cluster-1-1/PART_1_1_1_LINUX_EXECUTION_V1.md), [Linux execution evidence](evidence/cluster-1-1/part-1-1-1/EXECUTION_EVIDENCE_V1.md) and [reproducible C lab](labs/1.1.1/run-local.sh)
-- [Cluster 1.1 complete chapter-and-part blueprint](docs/blueprints/CLUSTER_1_1_LINUX_EXECUTION_BLUEPRINT_V1.md) (7 chapters, 24 scoped parts; seven authored lessons, seventeen planned; all authored content available in React)
+- [Cluster 1.1 complete chapter-and-part blueprint](docs/blueprints/CLUSTER_1_1_LINUX_EXECUTION_BLUEPRINT_V1.md) (7 chapters, 24 scoped parts; eight authored lessons, sixteen planned; all authored content available in React)
 - [Mandatory coverage matrix](docs/roadmap/COVERAGE_TRACEABILITY_MATRIX_V1.md)
 - [PetClinic evolution map](docs/roadmap/PROJECT_EVOLUTION_MAP_V1.md)
 - [PetClinic read-only baseline audit](docs/audits/PETCLINIC_BASELINE_AUDIT_V1.md)
 - [Dual-repository execution contract](docs/contracts/DUAL_REPOSITORY_EXECUTION_CONTRACT_V1.md)
 - [Progress ledger](docs/progress/PROGRESS_LEDGER.md)
 
-**Learning status:** V0.10 retains the Cluster 1.1 blueprint and seven authored lessons (Parts 1.1.1–1.1.7). The isolated C lab was executed; the PetClinic application was not run and learner mastery is not certified. Existing PetClinic operational assets are not treated as mastered or successfully deployed. React academy and PetClinic remain separate repositories.
+**Learning status:** V0.12 retains the Cluster 1.1 blueprint and eight authored lessons (Parts 1.1.1–1.1.8). The Part 1.1.8 disposable Linux FD lab is independently verified when the corresponding CI evidence is recorded; PetClinic was not run for this part and learner mastery is unassessed. Existing PetClinic operational assets are not treated as mastered or successfully deployed. React academy and PetClinic remain separate repositories.
 
-**UX:** V0.10 retains the expandable sidebar and uninterrupted manuscripts, adding an editorial reading style: numbered section openers, roomier paragraphs, semantic key-fact callouts, readable lists, formatted code/diagram panels with copy controls, improved tables, and consistent light/dark typography. The authored technical content and evidence remain intact.
+**UX:** V0.12 retains the expandable sidebar and uninterrupted manuscripts, adding an editorial reading style: numbered section openers, roomier paragraphs, semantic key-fact callouts, readable lists, formatted code/diagram panels with copy controls, improved tables, and consistent light/dark typography. The authored technical content and evidence remain intact.
 
 **Scope:** Academy focuses on desktop browser reading. No mobile test gate is required for the Phase 0 release. All dynamic lesson pages in future must cite actual experiment commits, rather than inventing results.
+
+## Part 1.1.8 — File descriptors, shared open files, pipes and sockets (Academy V0.12)
+
+- [Complete 29-section first-principles manuscript](docs/lessons/cluster-1-1/PART_1_1_8_FD_OWNERSHIP_V1.md) and [bounded Linux procfs laboratory](labs/1.1.8/run-local.sh) with [evidence classification](evidence/cluster-1-1/part-1-1-8/EXECUTION_EVIDENCE_V1.md).
+- Lab probes per-process FD tables, alias sharing via dup and fork, CLOEXEC across exec, pipe lifetime, accepted socket identity, fdinfo and optional PID-scoped lsof.
+- React Academy adds continuous reading, dynamic descriptor graph, fork/exec explorer, pipe/socket models, source/evidence view and Senior/Staff diagnostic assessment.
+- Controlled rebuilding strategy C: an isolated kernel-ownership experiment is appropriate; no PetClinic Java/Docker/Compose replacement or domain change. FD exhaustion and deeper TCP are future parts.
 
 ## Part 1.1.2 — Linux task identity (Academy V0.9)
 

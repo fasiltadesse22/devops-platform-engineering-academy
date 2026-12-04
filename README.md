@@ -35,14 +35,14 @@ Start with [current state and governance](docs/governance/CURRENT_STATE.md), the
 
 - [Authoritative roadmap](docs/roadmap/MASTER_ROADMAP_V1.md)
 - [Part 1.1.1 full manuscript](docs/lessons/cluster-1-1/PART_1_1_1_LINUX_EXECUTION_V1.md), [Linux execution evidence](evidence/cluster-1-1/part-1-1-1/EXECUTION_EVIDENCE_V1.md) and [reproducible C lab](labs/1.1.1/run-local.sh)
-- [Cluster 1.1 complete chapter-and-part blueprint](docs/blueprints/CLUSTER_1_1_LINUX_EXECUTION_BLUEPRINT_V1.md) (7 chapters, 24 scoped parts; six authored lessons, eighteen planned; all authored content available in React)
+- [Cluster 1.1 complete chapter-and-part blueprint](docs/blueprints/CLUSTER_1_1_LINUX_EXECUTION_BLUEPRINT_V1.md) (7 chapters, 24 scoped parts; seven authored lessons, seventeen planned; all authored content available in React)
 - [Mandatory coverage matrix](docs/roadmap/COVERAGE_TRACEABILITY_MATRIX_V1.md)
 - [PetClinic evolution map](docs/roadmap/PROJECT_EVOLUTION_MAP_V1.md)
 - [PetClinic read-only baseline audit](docs/audits/PETCLINIC_BASELINE_AUDIT_V1.md)
 - [Dual-repository execution contract](docs/contracts/DUAL_REPOSITORY_EXECUTION_CONTRACT_V1.md)
 - [Progress ledger](docs/progress/PROGRESS_LEDGER.md)
 
-**Learning status:** V0.10 retains the Cluster 1.1 blueprint and six authored lessons (Parts 1.1.1–1.1.6). The isolated C lab was executed; the PetClinic application was not run and learner mastery is not certified. Existing PetClinic operational assets are not treated as mastered or successfully deployed. React academy and PetClinic remain separate repositories.
+**Learning status:** V0.10 retains the Cluster 1.1 blueprint and seven authored lessons (Parts 1.1.1–1.1.7). The isolated C lab was executed; the PetClinic application was not run and learner mastery is not certified. Existing PetClinic operational assets are not treated as mastered or successfully deployed. React academy and PetClinic remain separate repositories.
 
 **UX:** V0.10 retains the expandable sidebar and uninterrupted manuscripts, adding an editorial reading style: numbered section openers, roomier paragraphs, semantic key-fact callouts, readable lists, formatted code/diagram panels with copy controls, improved tables, and consistent light/dark typography. The authored technical content and evidence remain intact.
 
@@ -86,6 +86,13 @@ Start with [current state and governance](docs/governance/CURRENT_STATE.md), the
 - Chapter C02 → Part 1.1.5 → individual sections in expandable sidebar; light/dark modes; existing lesson regressions and user-facing editorial style preserved.
 - **No PetClinic modification or runtime claim.** A source-inspected Dockerfile and Linux toy labs are not proof of actual JVM subprocess or container PID1 behavior. Authored ≠ mastered.
 
+
+## Part 1.1.7 — Startup readiness and shutdown contracts (Academy V0.11)
+
+- [Complete deep manuscript](docs/lessons/cluster-1-1/PART_1_1_7_READINESS_SHUTDOWN_V1.md) includes boot/ready distinction, HTTP transactions, retry budgets, graceful drain, failure investigations, and PetClinic topology.
+- [Bounded localhost lab](labs/1.1.7/run-local.sh) demonstrates process alive while unready, dependency loss without process death, and new admission rejection while an already-admitted transaction completes. [Evidence classification](evidence/cluster-1-1/part-1-1-7/EXECUTION_EVIDENCE_V1.md).
+- React Academy includes continuous lesson navigation, startup-stage timeline, shutdown state machine, source/evidence panel, and Staff-level incident assessment.
+- No PetClinic runtime modification; actual Gateway drain and restart semantics still require isolated JVM evidence.
 
 ## Part 1.1.6 — systemd supervision (Academy V0.10)
 

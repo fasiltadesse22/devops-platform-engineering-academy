@@ -151,6 +151,31 @@
         "classification": "blocked",
         "limitations": "Live systemd user-manager restart / journal observations not performed; offline checks do not prove restart semantics"
       }
+    },
+    {
+      "partId": "1.1.7",
+      "cluster": "1.1",
+      "chapter": "C02",
+      "authoredAtCheckpoint": true,
+      "learnerMastery": "unassessed",
+      "prerequisites": [
+        "1.1.6"
+      ],
+      "manuscriptPath": "docs/lessons/cluster-1-1/PART_1_1_7_READINESS_SHUTDOWN_V1.md",
+      "labPath": "labs/1.1.7/run-local.sh",
+      "evidencePath": "evidence/cluster-1-1/part-1-1-7/EXECUTION_EVIDENCE_V1.md",
+      "academyLessonCommit": "pending-final-merge",
+      "petclinic": {
+        "changed": false,
+        "baselineCommit": "2135a56aae986e292dd91761ff4a2ad549447354",
+        "evidence": "source-inspected",
+        "runtimeVerified": false
+      },
+      "experiment": {
+        "scope": "bounded disposable localhost Python HTTP readiness and graceful drain laboratory",
+        "classification": "runtime-verified",
+        "limitations": "Only toy HTTP runtime; PetClinic JVM restart, readiness and graceful shutdown not re-tested"
+      }
     }
   ]
 }

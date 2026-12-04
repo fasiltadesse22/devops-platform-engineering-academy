@@ -1,4 +1,4 @@
-import { Suspense, useCallback, useEffect, useMemo, useState } from 'react';
+import { Suspense, useCallback, useEffect, useState } from 'react';
 import StudyMarkdown, {MarkdownSourceProvider} from './components/StudyMarkdown';
 import { Activity, ArrowLeft, ArrowRight, BookOpenText, CheckCircle2, ChevronDown, ChevronRight, CircleHelp, ClipboardList, Compass, ExternalLink, FileText, Layers, Menu, Moon, Network, Search, Server, ShieldCheck, Sun, X } from 'lucide-react';
 import { allClusters, getCluster, getPhase, roadmap, type Cluster } from './roadmap';
@@ -114,10 +114,9 @@ function App() {
   },[theme]);
   const onVisibleSection=useCallback((id:string)=>setActiveSection(id),[]);
 
-  const matches=useMemo(()=>allClusters.filter(c=>[c.id,c.title,c.mechanisms,c.project,c.failures,c.evidence].join(' ').toLowerCase().includes(query.trim().toLowerCase())),[query]);
   const active=getPhase(activePhase);
   const selected=getCluster(selectedId) ?? allClusters[0];
-  const open=(next:View)=>{setView(next);setSidebarOpen(false);window.scrollTo({top:0,behavior:'instant'})};
+  const open=(next:View)=>{setQuery('');setView(next);setSidebarOpen(false);window.scrollTo({top:0,behavior:'instant'})};
   const selectCluster=(id:string)=>{setSelectedId(id);setActivePhase(Number(id.split('.')[0]));open('clusters')};
   const selectPhase=(id:number)=>{setActivePhase(id);setSelectedId(String(id)+'.1');open('clusters')};
   const selectBlueprintPart=(id:string)=>{
@@ -141,18 +140,26 @@ function App() {
   const resources:View[]=['dependency','evolution','coverage','audit','contract','progress'];
   return <div className="app">
     <aside className={'sidebar '+(sidebarOpen?'sidebar-open':'')}>
-      <div className="brand"><div className="brand-logo"><Network size={24}/></div><div><strong>Engineering Academy</strong><span>DevOps · Cloud · Platform</span></div><button className="mobile-close" onClick={()=>setSidebarOpen(false)} aria-label="Close navigation"><X size={19}/></button></div>
-      <div className="side-section-label">WORKSPACE</div>
-      <nav aria-label="Main navigation">{nav.map(v=><button key={v} className={'nav-item '+(view===v?'active':'')} onClick={()=>open(v)}><IconFor view={v}/><span>{titles[v]}</span>{view===v&&<span className="nav-active-mark"/>}</button>)}</nav>
-      <div className="sidebar-search-box"><Search size={16}/><input aria-label="Search clusters" value={query} onChange={event=>setQuery(event.target.value)} placeholder="Find a cluster..." />{query&&<button aria-label="Clear search" onClick={()=>setQuery('')}><X size={15}/></button>}</div>
-      {query&&<div className="sidebar-search-results">{matches.length?matches.slice(0,7).map(c=><button key={c.id} onClick={()=>{selectCluster(c.id);setQuery('')}}><strong>{c.id}</strong>{c.title}</button>):<span>No matching clusters.</span>}</div>}
+      <div className="brand"><div className="brand-logo"><Network size={22}/></div><div><strong>Engineering Academy</strong><span>DevOps · Cloud · Platform</span></div><button className="mobile-close" onClick={()=>setSidebarOpen(false)} aria-label="Close navigation"><X size={19}/></button></div>
+      <nav aria-label="Main navigation" className="sidebar-quicklinks">
+        {nav.map(v=><button key={v} aria-label={titles[v]} title={titles[v]} className={'nav-item '+(view===v?'active':'')} onClick={()=>open(v)}>
+          <IconFor view={v}/><span>{v==='home'?'Home':v==='roadmap'?'Roadmap':'Clusters'}</span>
+        </button>)}
+      </nav>
+      <div className="sidebar-course-search">
+        <label htmlFor="course-search-input">Find a lesson or section</label>
+        <div className="sidebar-search-box"><Search size={16}/><input id="course-search-input" aria-label="Search course contents" value={query} onChange={event=>setQuery(event.target.value)} onKeyDown={event=>{if(event.key==='Escape')setQuery('')}} placeholder="Search parts, sections, concepts…" />{query&&<button aria-label="Clear course search" onClick={()=>setQuery('')}><X size={15}/></button>}</div>
+      </div>
       <div className="tree-scroll">
         <AcademyTreeNav currentView={view} currentBlueprintPart={blueprintPart} currentLessonSection={activeSection}
+          searchQuery={query} onSearchClear={()=>setQuery('')}
           onPhase={selectPhase} onCluster={selectCluster} onBlueprint={openBlueprintOverview}
           onBlueprintPart={selectBlueprintPart} onLessonPart={openLessonPart} onLessonSection={openLessonSection}/>
       </div>
-      <details className="sidebar-resources"><summary>Reference documents <ChevronDown size={15}/></summary><nav aria-label="Reference documents">{resources.map(v=><button key={v} className={'nav-item '+(view===v?'active':'')} onClick={()=>open(v)}><IconFor view={v}/><span>{titles[v]}</span></button>)}</nav></details>
-      <div className="sidebar-foot"><div className="footer-heading"><span className="alive"/> Curriculum V1.0</div><p>35 clusters · 1 blueprint · {authoredCount} authored lessons</p><a href="https://github.com/fasiltadesse22/devops-platform-engineering-academy" target="_blank" rel="noreferrer">GitHub academy <ExternalLink size={13}/></a></div>
+      <div className="sidebar-secondary">
+        <details className="sidebar-resources"><summary>Library &amp; references <ChevronDown size={15}/></summary><nav aria-label="Reference documents">{resources.map(v=><button key={v} className={'nav-item '+(view===v?'active':'')} onClick={()=>open(v)}><IconFor view={v}/><span>{titles[v]}</span></button>)}</nav></details>
+        <div className="sidebar-foot"><span><span className="alive"/> {authoredCount} lessons · {roadmap.phases.length} phases</span><a href="https://github.com/fasiltadesse22/devops-platform-engineering-academy" target="_blank" rel="noreferrer">GitHub <ExternalLink size={12}/></a></div>
+      </div>
     </aside>
     {sidebarOpen&&<button aria-label="Close navigation overlay" className="scrim" onClick={()=>setSidebarOpen(false)}/>}
     <main className="main">

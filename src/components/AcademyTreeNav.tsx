@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { BookOpenText, CheckCircle2, ChevronDown, ChevronRight, Circle, Layers, ListTree } from 'lucide-react';
 import { roadmap } from '../roadmap';
 import blueprint from '../data/cluster11Blueprint.json';
@@ -8,6 +8,8 @@ type Props = {
   currentView: string;
   currentBlueprintPart: string;
   currentLessonSection: string;
+  searchQuery: string;
+  onSearchClear: () => void;
   onPhase: (phase: number) => void;
   onCluster: (cluster: string) => void;
   onBlueprint: () => void;
@@ -18,8 +20,36 @@ type Props = {
 
 const chapterPart = (chapter: string) => blueprint.chapters.find(c => c.id === chapter)?.parts[0] ?? '1.1.1';
 
+type SearchHit = {
+  key: string;
+  kind: 'phase'|'cluster'|'chapter'|'part'|'section';
+  id: string;
+  title: string;
+  context: string;
+  partId?: string;
+  available?: boolean;
+};
+// This index reuses the roadmap, blueprint and canonical lesson registry; it does not duplicate curriculum status.
+const courseSearchIndex:SearchHit[] = [
+  ...roadmap.phases.flatMap(phase => [
+    {key:'phase-'+phase.id,kind:'phase' as const,id:String(phase.id),title:phase.title,context:'Phase '+phase.id},
+    ...phase.clusters.map(cluster=>({key:'cluster-'+cluster.id,kind:'cluster' as const,id:cluster.id,title:cluster.title,context:'Phase '+phase.id}))
+  ]),
+  ...blueprint.chapters.map(chapter=>({key:'chapter-'+chapter.id,kind:'chapter' as const,id:chapter.id,title:chapter.title,context:'Cluster 1.1 · Chapter '+chapter.id})),
+  ...blueprint.parts.map(part=>({
+    key:'part-'+part.id,kind:'part' as const,id:part.id,title:part.title,
+    context:'Chapter '+part.chapter+' · '+(getLesson(part.id)?'Lesson available':'Blueprint only'),
+    available:Boolean(getLesson(part.id))
+  })),
+  ...lessons.flatMap(lesson=>lesson.sections.map(section=>({
+    key:section.id,kind:'section' as const,id:section.id,title:section.title,
+    context:'Part '+lesson.partId+' · Section '+(section.number===0?'Overview':section.number),
+    partId:lesson.partId,available:true
+  })))
+];
+
 export default function AcademyTreeNav({
-  currentView, currentBlueprintPart, currentLessonSection,
+  currentView, currentBlueprintPart, currentLessonSection, searchQuery, onSearchClear,
   onPhase, onCluster, onBlueprint, onBlueprintPart, onLessonPart, onLessonSection
 }: Props) {
   const [expanded, setExpanded] = useState<Record<string, boolean>>({
@@ -30,8 +60,78 @@ export default function AcademyTreeNav({
   });
   const isOpen = (key: string) => Boolean(expanded[key]);
   const toggle = (key: string) => setExpanded(previous => ({ ...previous, [key]: !previous[key] }));
+  const currentLesson=lessons.find(lesson=>lesson.view===currentView);
+  const activePartId=currentLesson?.partId ?? currentBlueprintPart;
+  const activePart=blueprint.parts.find(part=>part.id===activePartId);
+  const revealKeys=()=>({
+    'phase-1':true,
+    'cluster-1.1':true,
+    ...(activePart?{['chapter-'+activePart.chapter]:true}:{}),
+    ...(currentLesson?{['part-'+currentLesson.partId]:true}:{})
+  });
+  // Keep the location of the selected lesson visible when navigating from other Academy surfaces.
+  useEffect(()=>{
+    if(!currentLesson)return;
+    setExpanded(previous=>({
+      ...previous,'phase-1':true,'cluster-1.1':true,
+      ['chapter-'+currentLesson.chapter]:true
+    }));
+  },[currentLesson]);
+
+  const revealCurrent=()=>{
+    setExpanded(revealKeys());
+    window.requestAnimationFrame(()=>{
+      const selected=document.querySelector('.academy-tree .tree-section.selected, .academy-tree .tree-part-name.selected');
+      selected?.scrollIntoView({block:'nearest',behavior:'smooth'});
+    });
+  };
+  const find=searchQuery.trim().toLocaleLowerCase();
+  const hits=find?courseSearchIndex.filter(hit=>[
+    hit.id,hit.title,hit.context,hit.partId??''
+  ].join(' ').toLocaleLowerCase().includes(find)).sort((a,b)=>{
+    const score=(h:SearchHit)=>h.id.toLowerCase()===find?0:h.id.toLowerCase().startsWith(find)?1:h.title.toLowerCase().startsWith(find)?2:h.kind==='part'?3:h.kind==='section'?4:5;
+    return score(a)-score(b);
+  }):[];
+  const jumpTo=(hit:SearchHit)=>{
+    onSearchClear();
+    if(hit.kind==='phase'){onPhase(Number(hit.id));setExpanded(previous=>({...previous,['phase-'+hit.id]:true}));return;}
+    if(hit.kind==='cluster'){
+      setExpanded(previous=>({...previous,'phase-1':true,'cluster-1.1':true}));
+      if(hit.id==='1.1')onBlueprint();else onCluster(hit.id);
+      return;
+    }
+    if(hit.kind==='chapter'){
+      setExpanded(previous=>({...previous,'phase-1':true,'cluster-1.1':true,['chapter-'+hit.id]:true}));
+      onBlueprintPart(chapterPart(hit.id));return;
+    }
+    const partId=hit.kind==='section'?hit.partId!:hit.id;
+    const part=blueprint.parts.find(item=>item.id===partId);
+    if(part)setExpanded(previous=>({
+      ...previous,'phase-1':true,'cluster-1.1':true,['chapter-'+part.chapter]:true,
+      ...(hit.kind==='section'?{['part-'+partId]:true}:{})
+    }));
+    if(hit.kind==='section')onLessonSection(hit.id);
+    else if(hit.available)onLessonPart(partId);
+    else onBlueprintPart(partId);
+  };
+
   return <div className="academy-tree" role="tree" aria-label="Course phase, cluster, chapter and part navigation">
-    <div className="tree-heading"><ListTree size={16}/> Course contents <span>{roadmap.phases.length} phases</span></div>
+    <div className="tree-toolbar">
+      <div className="tree-heading"><ListTree size={16}/> <strong>Course contents</strong><span>{lessons.length} lessons</span></div>
+      <div className="tree-actions">
+        <button type="button" onClick={()=>setExpanded({})} aria-label="Collapse all course branches">Collapse all</button>
+        <button type="button" onClick={revealCurrent} aria-label="Reveal current lesson in course contents">Show current</button>
+      </div>
+    </div>
+    {find?<div className="tree-search-results" role="group" aria-label="Course search results">
+      <div className="tree-search-count">{hits.length} matching topics{hits.length>65?' · first 65 shown':''}</div>
+      {hits.slice(0,65).map(hit=><button key={hit.key} type="button" className="tree-search-result" onClick={()=>jumpTo(hit)}>
+        <span className="tree-search-kind">{hit.kind==='section'?'Section':hit.kind==='part'?'Part':hit.kind==='chapter'?'Chapter':hit.kind==='cluster'?'Cluster':'Phase'}</span>
+        <span className="tree-search-result-copy"><strong>{hit.title}</strong><small>{hit.context}</small></span>
+        <ChevronRight size={14} aria-hidden="true"/>
+      </button>)}
+      {!hits.length&&<p className="tree-no-results">No course content matches. Try a part number, chapter or lesson concept.</p>}
+    </div>:<>
     {roadmap.phases.map(phase => <div key={phase.id} role="treeitem" aria-expanded={isOpen('phase-'+phase.id)} className="tree-branch tree-phase">
       <div className="tree-node">
         <button className="tree-toggle" aria-label={(isOpen('phase-'+phase.id)?'Collapse':'Expand')+' Phase '+phase.id} aria-expanded={isOpen('phase-'+phase.id)} onClick={() => toggle('phase-'+phase.id)}>{isOpen('phase-'+phase.id)?<ChevronDown size={15}/>:<ChevronRight size={15}/>}</button>
@@ -79,5 +179,6 @@ export default function AcademyTreeNav({
       </div>}
     </div>)}
     <div className="tree-legend"><span><CheckCircle2 size={13}/> Lesson available</span><span><Circle size={11}/> Blueprint only</span></div>
+    </>}
   </div>;
 }

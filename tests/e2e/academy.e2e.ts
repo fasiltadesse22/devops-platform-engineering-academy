@@ -537,3 +537,46 @@ test('Part 1.1.8 full reading and FD ownership workbenches with prior lesson reg
  await page.locator('.tree-part-name').filter({hasText:'1.1.7'}).click();
  await expect(page.locator('.l117 .l111-document-section')).toHaveCount(26);
 });
+
+test('desktop course-first navigation gives contents space, searches sections, and restores current position',async({page})=>{
+ await page.setViewportSize({width:1440,height:900});
+ await page.goto('/');
+ const sidebar=page.locator('.sidebar');
+ const metrics=await page.evaluate(()=>{
+  const side=document.querySelector('.sidebar')!.getBoundingClientRect();
+  const tree=document.querySelector('.tree-scroll')!.getBoundingClientRect();
+  return {sidebar:side.height,contents:tree.height};
+ });
+ expect(metrics.sidebar).toBeGreaterThanOrEqual(850);
+ expect(metrics.contents).toBeGreaterThan(510);
+ await expect(sidebar.getByRole('navigation',{name:'Main navigation'}).getByRole('button',{name:'Complete master roadmap'})).toBeVisible();
+ await expect(page.getByRole('button',{name:'Collapse all course branches'})).toBeVisible();
+ const search=page.getByRole('textbox',{name:'Search course contents'});
+ await search.fill('dup2');
+ const results=page.getByRole('group',{name:'Course search results'});
+ await expect(results.locator('.tree-search-result')).toContainText(['dup(), dup2(), dup3()']);
+ await results.locator('.tree-search-result').first().click();
+ await expect(search).toHaveValue('');
+ await expect(page.locator('.l118-header h1')).toContainText('File descriptors');
+ await expect(page.getByRole('button',{name:'Collapse C03'})).toBeVisible();
+ await expect(page.getByRole('button',{name:'Collapse Part 1.1.8 sections'})).toBeVisible();
+ await expect(page.locator('.tree-section.selected')).toContainText('dup(), dup2(), dup3()');
+ await page.getByRole('button',{name:'Collapse all course branches'}).click();
+ await expect(page.getByRole('button',{name:'Expand Phase 1'})).toBeVisible();
+ await page.getByRole('button',{name:'Reveal current lesson in course contents'}).click();
+ await expect(page.getByRole('button',{name:'Collapse Phase 1'})).toBeVisible();
+ await expect(page.getByRole('button',{name:'Collapse C03'})).toBeVisible();
+ await expect(page.getByRole('button',{name:'Collapse Part 1.1.8 sections'})).toBeVisible();
+ await search.fill('1.1.9');
+ await results.locator('.tree-search-result').first().click();
+ await expect(page.locator('.bp-flow-part.selected .bp-flow-status')).toContainText('Planned');
+ await search.fill('socket');
+ await expect(results.locator('.tree-search-result').first()).toBeVisible();
+ await search.press('Escape');
+ await expect(search).toHaveValue('');
+ for(const theme of ['light','dark']){
+  const actual=await page.locator('html').getAttribute('data-theme');
+  if(actual!==theme)await page.getByRole('button',{name:actual==='dark'?'Switch to light mode':'Switch to dark mode'}).click();
+  await page.screenshot({path:'test-results/academy-navigation-'+theme+'.png',fullPage:false});
+ }
+});

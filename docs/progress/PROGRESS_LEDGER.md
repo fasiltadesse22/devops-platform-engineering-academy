@@ -1,3 +1,27 @@
+# Course 3 checkpoint — Part 1.1.8 / Academy V0.12
+
+**Date:** 2026-12-04. **Exact scope:** Part 1.1.8 — File descriptor tables, shared open files, pipes and sockets, Chapter C03, prerequisite 1.1.2, current `docs/blueprints/CLUSTER_1_1_LINUX_EXECUTION_BLUEPRINT_V1.md`.
+
+**Starting repos:** Academy main `14ca1dd192dfca10ebe132a868fe12af4f65bd0e`; PetClinic main `2135a56aae986e292dd91761ff4a2ad549447354`. **PetClinic unchanged**, no business-domain or inherited deployment modifications.
+
+**V3.1 capability and rebuilding assessment:** Inherited PetClinic Java/Spring Gateway and microservice networking already use OS socket resources; `scripts/run_all.sh` and `scripts/managed_process.py` have prior course-verified ownership safety. Kernel FD tables, `dup`, `fork`, `exec`, `pipe` and `socket` are operating-system primitives, not infrastructure configurations that need removal/reimplementation. **Selected Strategy C — isolated first-principles Linux experiments**; no controlled replacement, superseded deployment files or PetClinic PR. Existing upstream and course-developed architecture preserved; rollback of PetClinic not applicable.
+
+**Academy implementation:** [29 numbered-section canonical manuscript](../lessons/cluster-1-1/PART_1_1_8_FD_OWNERSHIP_V1.md) explains per-process descriptor tables vs shared open-file descriptions vs underlying inode/socket/pipe objects, FD numbering, dup/dup2/dup3, offset/status versus descriptor flags, reference lifetimes, fork and exec/CLOEXEC, pipe EOF, socket listener/accepted ownership, procfs fd/fdinfo, optional lsof, select/poll preview, troubleshooting and Staff-level diagnostic reasoning. React V0.12 continuous manuscript, C03 sidebar tree, interactive FD-to-description-to-inode graph, fork/exec explorer, pipe/socket model, source/evidence inspector and adversarial assessment. Seven previous manuscripts preserved, eight authored parts now 1.1.1–1.1.8, 16 future parts planned. Learner mastery unassessed.
+
+**Reproducible experiment:** `labs/1.1.8/run-local.sh` invokes a bounded disposable Linux Python/procfs laboratory, own temporary file, fork child, explicit child exec probe, pipe, loopback socket, fdinfo and optional filtered lsof. All owned FDs/processes/files close/clean without global signals, limits manipulation or privileged infrastructure. The [evidence record](../../evidence/cluster-1-1/part-1-1-8/EXECUTION_EVIDENCE_V1.md) contains exact CI observations, including `dup` shared offset 4 then 6 after closing original, independent offset 2, fork child inherited offset, CLOEXEC blocked then allowed, pipe EOF after writer closure, separate listener/accepted/client socket objects, procfs fdinfo and **lsof observed**.
+
+**Git integration:** [Academy PR #14](https://github.com/fasiltadesse22/devops-platform-engineering-academy/pull/14) squash merged successfully; precise implementation merge SHA `aae1b16f24ed3d9472deae3ce558b48e4f542960`. PetClinic unchanged SHA `2135a56aae986e292dd91761ff4a2ad549447354`.
+
+**Verification:** [GitHub Actions run 47281626734](https://github.com/fasiltadesse22/devops-platform-engineering-academy/actions/runs/47281626734) SUCCESS against exact feature head `32d46be1b96ff275f164caf52a854109aa04a781`: `npm ci`, TypeScript/Vite production build, lint, **33/33 Vitest tests (11 files)**, previous Linux and standalone Java labs, **6/6 actual Linux FD experiment tests**, and **23/23 desktop Chromium tests** including new UI controls and existing lesson regression. Captured kernel `7.0.0-1020-azure`, Python `3.14.4`. Light/dark desktop screenshots recorded. No mobile tests. A GitHub Actions Node 20 deprecation warning did not invalidate the successful job.
+
+**Provenance freeze:** `docs/governance/LESSON_PROVENANCE.json` pins the actual implementation merge; `src/lessonRegistry.ts` remains sole authored/UI authority; blueprint now marks 1.1.8 available. Post-merge evidence and this ledger checkpoint are later documentation commits. Resolve final `main` SHA from live repository; do not embed its future value circularly. Earlier part evidence remains historically accurate.
+
+**Unverified/deferred:** This lab did not inspect PetClinic JVM FD tables, real Gateway route sockets, leaks, or limits. FD exhaustion/EMFILE vs ENFILE is **Part 1.1.9**; PetClinic request-path socket/FD ownership **Part 1.1.10**, deep TCP states **Cluster 1.3**. Previously blocked optional namespace/systemd experiments remain separately blocked. No infrastructure rebuild should be conflated with the kernel lab.
+
+**Next planned part:** **1.1.9 — Limits, ulimit inheritance and FD exhaustion**; start a fresh Governance V2 repository-first preflight with V3.1 controlled-rebuild decision.
+
+---
+
 # Course 3 checkpoint — Part 1.1.7 / Academy V0.11
 
 **Date:** 2026-12-04. **Scope:** Part 1.1.7 — Startup readiness, crash loops and graceful shutdown contracts, Chapter C02. **Prerequisite:** Part 1.1.6. **Authoritative blueprint:** `docs/blueprints/CLUSTER_1_1_LINUX_EXECUTION_BLUEPRINT_V1.md`.

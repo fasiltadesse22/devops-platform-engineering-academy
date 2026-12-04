@@ -189,7 +189,7 @@
       "manuscriptPath": "docs/lessons/cluster-1-1/PART_1_1_8_FD_OWNERSHIP_V1.md",
       "labPath": "labs/1.1.8/run-local.sh",
       "evidencePath": "evidence/cluster-1-1/part-1-1-8/EXECUTION_EVIDENCE_V1.md",
-      "academyLessonCommit": "pending-final-merge",
+      "academyLessonCommit": "aae1b16f24ed3d9472deae3ce558b48e4f542960",
       "petclinic": {
         "changed": false,
         "baselineCommit": "2135a56aae986e292dd91761ff4a2ad549447354",

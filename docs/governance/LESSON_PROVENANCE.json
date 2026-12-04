@@ -176,6 +176,31 @@
         "classification": "runtime-verified",
         "limitations": "Only toy HTTP runtime; PetClinic JVM restart, readiness and graceful shutdown not re-tested"
       }
+    },
+    {
+      "partId": "1.1.8",
+      "cluster": "1.1",
+      "chapter": "C03",
+      "authoredAtCheckpoint": true,
+      "learnerMastery": "unassessed",
+      "prerequisites": [
+        "1.1.2"
+      ],
+      "manuscriptPath": "docs/lessons/cluster-1-1/PART_1_1_8_FD_OWNERSHIP_V1.md",
+      "labPath": "labs/1.1.8/run-local.sh",
+      "evidencePath": "evidence/cluster-1-1/part-1-1-8/EXECUTION_EVIDENCE_V1.md",
+      "academyLessonCommit": "pending-final-merge",
+      "petclinic": {
+        "changed": false,
+        "baselineCommit": "2135a56aae986e292dd91761ff4a2ad549447354",
+        "evidence": "source-inspected",
+        "runtimeVerified": false
+      },
+      "experiment": {
+        "scope": "isolated unprivileged Linux procfs, dup/open, fork/exec, pipe, loopback socket observations; optional lsof",
+        "classification": "runtime-verified",
+        "limitations": "Only disposable Linux process objects; PetClinic JVM descriptors and FD exhaustion not measured; lsof optional"
+      }
     }
   ]
 }

@@ -16,8 +16,8 @@ describe('Part 1.1.5 process lifecycle and evidence integrity',()=>{
   }
  });
  it('preserves Part 1.1.5 while tracking newer authored parts',()=>{
-  expect(blueprint.parts.filter(x=>x.status==='available').map(x=>x.id)).toEqual(['1.1.1','1.1.2','1.1.3','1.1.4','1.1.5','1.1.6','1.1.7']);
-  expect(blueprint.parts.slice(7).every(x=>x.status==='planned')).toBe(true);
+  expect(blueprint.parts.filter(x=>x.status==='available').map(x=>x.id)).toEqual(['1.1.1','1.1.2','1.1.3','1.1.4','1.1.5','1.1.6','1.1.7','1.1.8']);
+  expect(blueprint.parts.slice(8).every(x=>x.status==='planned')).toBe(true);
  });
  it('ties every laboratory scenario to actual CI evidence and explicitly blocked namespace',()=>{
   for(const x of ['A-waitpid child=2829','B-kill-zombie attempted=0','adopted_PPId=2834','D-subreaper','delivered_notifications=2','si_status=33','G-BLOCKED','Operation not permitted','parent_native_threads=4','H-postcleanup parent_native_threads=1','source-inspected only']){

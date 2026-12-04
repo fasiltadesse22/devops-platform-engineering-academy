@@ -74,8 +74,8 @@ test('future parts have planned status, no manufactured lesson',async({page})=>{
   await page.goto('/');
   await page.getByRole('button',{name:'Expand C02'}).click();
   await page.getByRole('button',{name:'Expand C03'}).click();
-  await page.locator('.tree-part-name').filter({hasText:'1.1.8'}).click();
-  await expect(page.locator('.bp-flow-part.selected')).toContainText('File descriptor');
+  await page.locator('.tree-part-name').filter({hasText:'1.1.9'}).click();
+  await expect(page.locator('.bp-flow-part.selected')).toContainText('Limits');
   await expect(page.locator('.bp-flow-part.selected .bp-flow-status')).toContainText('Planned');
   await expect(page.locator('.bp-flow-part')).toHaveCount(24);
 });
@@ -164,13 +164,13 @@ test('Part 1.1.2 causal explorers, evidence, assessment and two themes',async({p
   }
 });
 
-test('Parts 1.1.1 and 1.1.2 remain intact and Part 1.1.8 stays planned',async({page})=>{
+test('Parts 1.1.1 and 1.1.2 remain intact and Part 1.1.9 stays planned',async({page})=>{
   await page.goto('/');
   await page.locator('.tree-part-name').filter({hasText:'1.1.1'}).click();
   await expect(page.locator('.l111-document-section')).toHaveCount(19);
   await page.getByRole('button',{name:'Expand C02'}).click();
   await page.getByRole('button',{name:'Expand C03'}).click();
-  await page.locator('.tree-part-name').filter({hasText:'1.1.8'}).click();
+  await page.locator('.tree-part-name').filter({hasText:'1.1.9'}).click();
   await expect(page.locator('.bp-flow-part.selected .bp-flow-status')).toContainText('Planned');
 });
 
@@ -239,7 +239,7 @@ test('Part 1.1.3 light and dark editorial readers preserve content and previous 
  await expect(page.locator('.l112 .l111-document-section')).toHaveCount(24);
  await page.getByRole('button',{name:'Expand C02'}).click();
   await page.getByRole('button',{name:'Expand C03'}).click();
-  await page.locator('.tree-part-name').filter({hasText:'1.1.8'}).click();
+  await page.locator('.tree-part-name').filter({hasText:'1.1.9'}).click();
  await expect(page.locator('.bp-flow-part.selected .bp-flow-status')).toContainText('Planned');
 });
 
@@ -318,7 +318,7 @@ test('Part 1.1.4 evidence, incident assessment, editorial themes and inherited p
  await page.locator('.tree-part-name').filter({hasText:'1.1.1'}).click();
  await expect(page.locator('.l111-document-section')).toHaveCount(19);
  await page.getByRole('button',{name:'Expand C03'}).click();
-  await page.locator('.tree-part-name').filter({hasText:'1.1.8'}).click();
+  await page.locator('.tree-part-name').filter({hasText:'1.1.9'}).click();
  await expect(page.locator('.bp-flow-part.selected .bp-flow-status')).toContainText('Planned');
 });
 
@@ -409,7 +409,7 @@ test('Part 1.1.5 desktop light/dark reader preserves all four earlier lessons',a
  await page.locator('.tree-part-name').filter({hasText:'1.1.1'}).click();
  await expect(page.locator('.l111-document-section')).toHaveCount(19);
  await page.getByRole('button',{name:'Expand C03'}).click();
-  await page.locator('.tree-part-name').filter({hasText:'1.1.8'}).click();
+  await page.locator('.tree-part-name').filter({hasText:'1.1.9'}).click();
  await expect(page.locator('.bp-flow-part.selected .bp-flow-status')).toContainText('Planned');
 });
 
@@ -490,4 +490,50 @@ test('Part 1.1.7 continuous reading, readiness and shutdown interactions preserv
  await expect(page.locator('.l117 .l111-full .study-prose')).toContainText('falsifiable startup/shutdown');
  await page.locator('.tree-part-name').filter({hasText:'1.1.6'}).click();
  await expect(page.locator('.l116 .l111-document-section')).toHaveCount(27);
+});
+
+test('Part 1.1.8 full reading and FD ownership workbenches with prior lesson regression',async({page})=>{
+ await page.goto('/');
+ await page.getByRole('button',{name:'Expand C03'}).click();
+ await page.locator('.tree-part-name').filter({hasText:'1.1.8'}).click();
+ await expect(page.locator('.l118-header h1')).toContainText('File descriptors');
+ await expect(page.locator('.l118 .l111-document-section')).toHaveCount(30);
+ await expect(page.locator('.l118 .l111-essay-heading')).toHaveCount(29);
+ await page.getByRole('button',{name:'Expand Part 1.1.8 sections'}).click();
+ await page.locator('.tree-section').filter({hasText:'dup(), dup2(), dup3()'}).click();
+ await expect.poll(async()=>page.locator('#lesson118-section-6').evaluate(el=>Math.abs(el.getBoundingClientRect().top))).toBeLessThan(185);
+ await page.locator('.l118 .l111-modes').getByRole('button',{name:'FD ownership graph'}).click();
+ await page.getByRole('group',{name:'Descriptor operations'}).getByRole('button',{name:/dup\(A\)/}).click();
+ await expect(page.locator('.l118-graph')).toContainText('FD 8');
+ await expect(page.locator('.l118-graph')).toContainText('description X');
+ await page.getByRole('group',{name:'Descriptor operations'}).getByRole('button',{name:/close FD 3/}).click();
+ await expect(page.locator('.l118-explanation')).toContainText('FD 8 still references');
+ await page.locator('.l118 .l111-modes').getByRole('button',{name:'Fork / exec explorer'}).click();
+ await page.getByRole('group',{name:'Process boundary'}).getByRole('button',{name:'execve() replaces image'}).click();
+ await expect(page.locator('.l118-inheritance')).toContainText('FD 7 is closed');
+ await page.getByRole('checkbox',{name:'Set FD_CLOEXEC on this descriptor'}).uncheck();
+ await expect(page.locator('.l118-inheritance')).toContainText('FD 7 remains open');
+ await page.locator('.l118 .l111-modes').getByRole('button',{name:'Pipes & sockets'}).click();
+ await page.getByRole('checkbox',{name:'At least one writer reference remains open'}).uncheck();
+ await expect(page.locator('.l118-explanation')).toContainText('EOF after buffered bytes drain');
+ await page.getByRole('group',{name:'Kernel object type'}).getByRole('button',{name:'TCP listener and accept'}).click();
+ await expect(page.locator('.l118-inheritance')).toContainText('ACCEPTED CONNECTION');
+ await page.locator('.l118 .l111-modes').getByRole('button',{name:'Lab & evidence'}).click();
+ await expect(page.locator('.l118 .study-prose')).toContainText('PetClinic');
+ await page.getByRole('group',{name:'Evidence source'}).getByRole('button',{name:'CI lab runner'}).click();
+ await expect(page.locator('.l118-code')).toContainText('test_fd_lab.py');
+ await page.locator('.l118 .l111-modes').getByRole('button',{name:'Incident diagnosis'}).click();
+ await page.locator('.l118 .l111-answers button').nth(1).click();
+ await expect(page.locator('.l118 .l111-feedback')).toContainText('Supported by FD ownership semantics');
+ await page.locator('.l118 .l111-modes').getByRole('button',{name:'Full manuscript'}).click();
+ await expect(page.locator('.l118 .l111-full .study-prose')).toContainText('Staff-level architecture decision');
+ for(const theme of ['light','dark']){
+  const current=await page.locator('html').getAttribute('data-theme');
+  if(current!==theme)await page.getByRole('button',{name:current==='dark'?'Switch to light mode':'Switch to dark mode'}).click();
+  await expect(page.locator('html')).toHaveAttribute('data-theme',theme);
+  await page.screenshot({path:'test-results/academy-118-'+theme+'.png',fullPage:false});
+ }
+ await page.getByRole('button',{name:'Expand C02'}).click();
+ await page.locator('.tree-part-name').filter({hasText:'1.1.7'}).click();
+ await expect(page.locator('.l117 .l111-document-section')).toHaveCount(26);
 });

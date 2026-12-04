@@ -2,9 +2,9 @@
   "version": "1.0",
   "cluster": "1.1",
   "title": "Linux Execution and Diagnostic Primitives",
-  "academyVersion": "0.11",
+  "academyVersion": "0.12",
   "petclinicBaseline": "e8b747ab522721076cacb5cf688eb8a54ba8c5c9",
-  "status": "blueprint-available-seven-lessons-authored",
+  "status": "blueprint-available-eight-lessons-authored",
   "chapters": [
     {
       "id": "C01",
@@ -233,7 +233,7 @@
       "evidence": "/proc fd/fdinfo listing, inode targets, lsof filtered by PID; source/target process relationship and permissions.",
       "boundary": "Deep socket states and TCP belong to Cluster 1.3; this part stays in process resource ownership.",
       "mastery": "Predict what survives fork/exec and how FD leakage can occur across subprocess boundaries.",
-      "status": "planned",
+      "status": "available",
       "order": 8
     },
     {

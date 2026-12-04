@@ -73,6 +73,7 @@ test('dark/light palette is applied globally and persisted',async({page})=>{
 test('future parts have planned status, no manufactured lesson',async({page})=>{
   await page.goto('/');
   await page.getByRole('button',{name:'Expand C02'}).click();
+  await page.getByRole('button',{name:'Expand C03'}).click();
   await page.locator('.tree-part-name').filter({hasText:'1.1.8'}).click();
   await expect(page.locator('.bp-flow-part.selected')).toContainText('File descriptor');
   await expect(page.locator('.bp-flow-part.selected .bp-flow-status')).toContainText('Planned');
@@ -168,6 +169,7 @@ test('Parts 1.1.1 and 1.1.2 remain intact and Part 1.1.8 stays planned',async({p
   await page.locator('.tree-part-name').filter({hasText:'1.1.1'}).click();
   await expect(page.locator('.l111-document-section')).toHaveCount(19);
   await page.getByRole('button',{name:'Expand C02'}).click();
+  await page.getByRole('button',{name:'Expand C03'}).click();
   await page.locator('.tree-part-name').filter({hasText:'1.1.8'}).click();
   await expect(page.locator('.bp-flow-part.selected .bp-flow-status')).toContainText('Planned');
 });
@@ -236,6 +238,7 @@ test('Part 1.1.3 light and dark editorial readers preserve content and previous 
  await page.locator('.tree-part-name').filter({hasText:'1.1.2'}).click();
  await expect(page.locator('.l112 .l111-document-section')).toHaveCount(24);
  await page.getByRole('button',{name:'Expand C02'}).click();
+  await page.getByRole('button',{name:'Expand C03'}).click();
   await page.locator('.tree-part-name').filter({hasText:'1.1.8'}).click();
  await expect(page.locator('.bp-flow-part.selected .bp-flow-status')).toContainText('Planned');
 });
@@ -314,7 +317,8 @@ test('Part 1.1.4 evidence, incident assessment, editorial themes and inherited p
  await expect(page.locator('.l112 .l111-document-section')).toHaveCount(24);
  await page.locator('.tree-part-name').filter({hasText:'1.1.1'}).click();
  await expect(page.locator('.l111-document-section')).toHaveCount(19);
- await page.locator('.tree-part-name').filter({hasText:'1.1.8'}).click();
+ await page.getByRole('button',{name:'Expand C03'}).click();
+  await page.locator('.tree-part-name').filter({hasText:'1.1.8'}).click();
  await expect(page.locator('.bp-flow-part.selected .bp-flow-status')).toContainText('Planned');
 });
 
@@ -404,7 +408,8 @@ test('Part 1.1.5 desktop light/dark reader preserves all four earlier lessons',a
  await expect(page.locator('.l112 .l111-document-section')).toHaveCount(24);
  await page.locator('.tree-part-name').filter({hasText:'1.1.1'}).click();
  await expect(page.locator('.l111-document-section')).toHaveCount(19);
- await page.locator('.tree-part-name').filter({hasText:'1.1.8'}).click();
+ await page.getByRole('button',{name:'Expand C03'}).click();
+  await page.locator('.tree-part-name').filter({hasText:'1.1.8'}).click();
  await expect(page.locator('.bp-flow-part.selected .bp-flow-status')).toContainText('Planned');
 });
 
